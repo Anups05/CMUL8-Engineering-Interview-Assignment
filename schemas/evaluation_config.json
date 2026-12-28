@@ -1,0 +1,84 @@
+
+{
+  "evaluation_version": "1.0",
+  "primary_dataset_split": "test",
+  "development_dataset_split": "development",
+  "expected_test_documents": 150,
+  "expected_development_documents": 200,
+  "selected_fields_source": "schemas/field_config.json",
+  "prediction_schema": "schemas/prediction.schema.json",
+  "normalization_module": "src/normalize_fields.py",
+  "annotation_page_assumption": 1,
+  "extraction_scope": {
+    "page_numbers": [1],
+    "same_scope_for_all_methods": true,
+    "out_of_scope_predictions": "reject_before_evaluation"
+  },
+  "bounding_box_format": "xyxy",
+  "coordinate_space": "rendered_page_pixels",
+  "coordinate_origin": "top_left",
+  "iou_threshold": 0.5,
+  "matching_policy": {
+    "same_document_required": true,
+    "same_field_required": true,
+    "one_to_one_matching": true,
+    "maximize_valid_matches": true,
+    "independent_matching_per_metric": true,
+    "allow_multiple_ground_truth_occurrences": true,
+    "allow_multiple_predicted_occurrences": true,
+    "text_match": "normalized_exact_match_with_raw_fallback",
+    "localization_match": "same_page_and_iou_at_least_threshold",
+    "joint_match": "text_and_localization_match",
+    "recompute_normalized_text_during_evaluation": true
+  },
+  "metrics": {
+    "text_precision_recall_f1": true,
+    "localization_precision_recall_f1": true,
+    "joint_precision_recall_f1": true,
+    "per_field_metrics": true,
+    "micro_average": true,
+    "macro_average": true,
+    "document_failure_rate": true,
+    "processing_time_statistics": true,
+    "report_ground_truth_support": true,
+    "report_prediction_support": true,
+    "report_document_status_counts": true,
+    "zero_denominator_policy": "return_zero_and_report_support",
+    "macro_average_policy": "include_all_selected_fields"
+  },
+  "missing_field_policy": {
+    "missing_prediction_for_annotated_field": "false_negative",
+    "prediction_without_matching_annotation": "false_positive",
+    "absent_prediction_and_absent_annotation": "no_tp_fp_fn",
+    "incorrect_text": "false_positive_and_false_negative_for_text",
+    "incorrect_localization": "false_positive_and_false_negative_for_localization"
+  },
+  "failed_document_policy": {
+    "retain_prediction_record": true,
+    "count_missing_annotated_fields_as_false_negatives": true,
+    "include_in_document_failure_rate": true,
+    "include_in_processing_time_statistics": true
+  },
+  "annotation_quality_policy": {
+    "preserve_original_ground_truth": true,
+    "primary_text_evaluation_uses_original_labels": true,
+    "invalid_ground_truth_bbox": "retain_for_text_evaluation_and_report_as_unscorable_for_localization",
+    "invalid_bbox_localization_policy": "exclude_affected_document_field_group_from_localization_and_joint_metrics",
+    "unresolved_coordinate_mismatch": "report_separately_without_silent_exclusion",
+    "unresolved_coordinate_mismatch_policy": "exclude_affected_document_field_group_from_localization_and_joint_metrics",
+    "report_excluded_localization_instances": true,
+    "report_excluded_ground_truth_count": true,
+    "report_excluded_prediction_count": true,
+    "human_reviewed_development_annotations_stored_separately": true,
+    "silently_correct_test_annotations": false
+  },
+  "test_integrity": {
+    "freeze_final_method_before_test": true,
+    "generate_all_baseline_predictions_before_test_evaluation": true,
+    "generate_all_final_predictions_before_test_evaluation": true,
+    "require_complete_test_prediction_coverage": true,
+    "use_test_annotations_for_tuning": false,
+    "use_test_annotations_for_field_selection": false,
+    "allow_human_corrected_test_predictions": false
+  }
+}

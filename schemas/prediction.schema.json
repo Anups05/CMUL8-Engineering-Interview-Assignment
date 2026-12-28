@@ -1,0 +1,210 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CMUL8 Invoice Extraction Prediction",
+  "description": "Standardized per-document invoice extraction output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "dataset_split",
+    "method",
+    "status",
+    "processing_time_seconds",
+    "pages_processed",
+    "fields",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "dataset_split": {
+      "enum": [
+        "development",
+        "test"
+      ]
+    },
+    "method": {
+      "enum": [
+        "baseline",
+        "improved",
+        "human_reviewed"
+      ]
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "processing_time_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pages_processed": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xmin",
+        "ymin",
+        "xmax",
+        "ymax"
+      ],
+      "properties": {
+        "xmin": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ymin": {
+          "type": "number",
+          "minimum": 0
+        },
+        "xmax": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ymax": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_name",
+        "raw_text",
+        "normalized_text",
+        "page_number",
+        "bbox",
+        "confidence"
+      ],
+      "properties": {
+        "field_name": {
+          "enum": [
+            "invoice_date",
+            "invoice_number",
+            "total_amount",
+            "amount_due",
+            "purchase_order"
+          ]
+        },
+        "raw_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fields": {
+            "maxItems": 0
+          },
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pages_processed": {
+            "minItems": 1
+          },
+          "errors": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pages_processed": {
+            "minItems": 1
+          },
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "selection_version": "1.0",
+  "selection_status": "finalized",
+  "dataset_split": "development",
+  "split_sha256": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+  "field_config_sha256": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+  "development_documents": 200,
+  "test_documents": 150,
+  "selected_fields": [
+    "invoice_date",
+    "invoice_number",
+    "total_amount",
+    "amount_due",
+    "purchase_order"
+  ],
+  "selected_field_count": 5,
+  "excluded_fields": [
+    "total_tax",
+    "due_date"
+  ],
+  "selected_field_statistics": [
+    {
+      "field_name": "invoice_date",
+      "annotation_count": 197,
+      "documents_with_valid_field": 196,
+      "valid_coverage_percentage": 98.0
+    },
+    {
+      "field_name": "invoice_number",
+      "annotation_count": 190,
+      "documents_with_valid_field": 190,
+      "valid_coverage_percentage": 95.0
+    },
+    {
+      "field_name": "total_amount",
+      "annotation_count": 116,
+      "documents_with_valid_field": 116,
+      "valid_coverage_percentage": 58.0
+    },
+    {
+      "field_name": "amount_due",
+      "annotation_count": 94,
+      "documents_with_valid_field": 94,
+      "valid_coverage_percentage": 47.0
+    },
+    {
+      "field_name": "purchase_order",
+      "annotation_count": 44,
+      "documents_with_valid_field": 44,
+      "valid_coverage_percentage": 22.0
+    }
+  ],
+  "selected_annotation_count": 641,
+  "total_original_annotations": 709,
+  "selected_annotation_percentage": 90.409,
+  "sample_alignment_verified": true,
+  "full_dataset_alignment_verified": false,
+  "all_dimension_mismatches_verified": true,
+  "confirmed_annotation_issue_count": 1,
+  "original_annotations_modified": false,
+  "test_annotations_accessed": false,
+  "minimum_field_requirement_met": true,
+  "selection_successful": true
+}
