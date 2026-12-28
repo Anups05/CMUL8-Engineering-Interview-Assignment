@@ -1,4 +1,3 @@
-
 .venv/
 __pycache__/
 *.pyc
@@ -23,10 +22,19 @@ reports/annotation_quality_audit.json
 reports/confirmed_annotation_issues.json
 reports/manual_alignment_review.json
 
+
+/reports/ocr_verification_*.json
+/reports/ocr_verification/
+/reports/ocr_batch/
+/reports/evaluation/
+/reports/failure_analysis/
+/evidence/baseline_failures/
+
 evidence/annotation_alignment/
 evidence/dimension_mismatches/
 evidence/label_studio/
 evidence/screenshots/
+/evidence/ocr_verification/
 
 artifacts/predictions/
 artifacts/ocr_cache/

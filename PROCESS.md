@@ -613,11 +613,93 @@ Relevant development traces should be retained in a sanitized form without expos
 - Evaluation policies require implementation in the subsequent evaluator.
 - No baseline or improved extraction performance results are available at this stage.
 
+
+## Step 6 — Baseline OCR, Extraction and Evaluation
+
+### Objective
+
+Establish a reproducible OCR-based invoice extraction baseline before implementing an improved extraction method.
+
+### Implementation
+
+- Used the frozen dataset split of 200 development documents and 150 held-out test documents.
+- Generated OCR results with word-level text, confidence scores and bounding boxes.
+- Cached OCR outputs to support reproducible experiments without unnecessary OCR execution.
+- Implemented rule-based extraction for the five target invoice fields.
+- Evaluated text accuracy, bounding-box localization and joint extraction performance.
+- Conducted development-only failure analysis.
+- Generated visual evidence containing ground-truth boxes, predicted boxes and OCR tokens.
+- Completed an AI-assisted root-cause review of 24 selected failure cases across 16 unique documents.
+
+### Baseline Performance
+
+Development dataset: 200 invoices.
+
+| Metric | Micro F1 |
+|---|---:|
+| Text extraction | 49.21% |
+| Bounding-box localization | 38.95% |
+| Joint text and localization | 33.30% |
+
+### Failure Analysis
+
+| Root cause | Selected cases |
+|---|---:|
+| Bounding-box coverage error | 5 |
+| Normalization difference | 5 |
+| Wrong field association | 5 |
+| OCR character error | 3 |
+| Ambiguous document | 2 |
+| OCR missed value | 2 |
+| Unknown | 2 |
+| Total | 24 |
+
+The expected value was reported as fully available in OCR for 13 cases, partially available for 4 cases, unavailable for 2 cases and uncertain for 5 cases.
+
+### Proposed Improvements
+
+**Priority 1**
+
+- Improve spatial association between field labels and candidate values.
+- Improve candidate selection and ranking.
+- Refine bounding-box construction using relevant OCR tokens.
+- Align text normalization with the frozen evaluation contract.
+
+**Priority 2**
+
+- Investigate OCR character recognition errors.
+- Investigate missing OCR values.
+- Improve extraction diagnostics for unresolved failure mechanisms.
+
+**Priority 3**
+
+- Document annotation and document ambiguity without modifying the original ground truth.
+
+### AI Assistance and Limitations
+
+The selected failure cases were analyzed using AI-assisted review. All 24 review records passed structural and compatibility validation. No independent human verification was recorded.
+
+The root-cause classifications are diagnostic hypotheses rather than independently confirmed findings. The selected cases are not a representative statistical sample of all development failures.
+
+The original AI-assisted review, category mappings, review provenance and initial review backup were preserved.
+
+### Reproducibility and Integrity
+
+- Baseline predictions preserved.
+- Frozen dataset split checksum verified.
+- Frozen field configuration checksum verified.
+- Review and provenance checksums verified.
+- No OCR rerun during failure analysis.
+- No held-out test annotations accessed during failure analysis.
+- Private evidence and prediction artifacts excluded from Git.
+
+### Outcome
+
+The baseline implementation and development failure analysis are complete. The next phase will implement and evaluate an improved extraction method using the same development dataset and evaluation contract.
+
 ## Remaining Implementation Stages
 
 | Step | Planned activity | Status |
-|---|---|---|
-| 6 | OCR baseline implementation | Pending |
 | 7 | Improved extraction approach | Pending |
 | 8 | Human annotation review using Label Studio | Pending |
 | 9 | Freeze final extraction approach | Pending |
