@@ -1,0 +1,88 @@
+
+<View>
+    <Header value="CMUL8 Invoice Extraction - Human Review"/>
+
+    <Text name="document_identifier"
+          value="$document_id"/>
+
+    <View style="display: flex; gap: 16px; flex-wrap: wrap;">
+
+        <View style="flex: 3; min-width: 450px;">
+
+            <Image name="invoice_image"
+                   value="$image"
+                   zoom="true"
+                   zoomControl="true"
+                   rotateControl="false"/>
+
+        </View>
+
+        <View style="flex: 1; min-width: 250px;">
+
+            <Header value="Invoice field labels"/>
+
+            <RectangleLabels name="field_label"
+                             toName="invoice_image"
+                             choice="single"
+                             strokeWidth="2"
+                             opacity="0.20">
+
+                <Label value="invoice_date"
+                       background="#16A34A"
+                       hotkey="1"/>
+
+                <Label value="invoice_number"
+                       background="#2563EB"
+                       hotkey="2"/>
+
+                <Label value="total_amount"
+                       background="#EA580C"
+                       hotkey="3"/>
+
+                <Label value="amount_due"
+                       background="#DC2626"
+                       hotkey="4"/>
+
+                <Label value="purchase_order"
+                       background="#9333EA"
+                       hotkey="5"/>
+
+            </RectangleLabels>
+
+            <Header value="Selected region transcription"/>
+
+            <TextArea name="field_value"
+                      toName="invoice_image"
+                      perRegion="true"
+                      editable="true"
+                      required="true"
+                      maxSubmissions="1"
+                      rows="2"
+                      placeholder="Enter the exact visible field value"
+                      displayMode="region-list"/>
+
+            <Header value="Review instructions"/>
+
+            <Text name="instruction_1"
+                  value="1. Verify every existing bounding box."/>
+
+            <Text name="instruction_2"
+                  value="2. Correct the field label and transcription."/>
+
+            <Text name="instruction_3"
+                  value="3. Remove false or duplicate predictions."/>
+
+            <Text name="instruction_4"
+                  value="4. Add missing fields visible in the invoice."/>
+
+            <Text name="instruction_5"
+                  value="5. Do not invent absent or unreadable values."/>
+
+            <Text name="instruction_6"
+                  value="6. Annotate the value, not its printed label."/>
+
+        </View>
+
+    </View>
+
+</View>

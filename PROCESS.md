@@ -1076,3 +1076,292 @@ Raw predictions, OCR caches, private evaluation reports, diagnostic artifacts an
 Step 7 implementation, development evaluation, ablation experiments, configuration selection and development candidate freeze have been completed.
 
 The next stage is human annotation review using Label Studio, followed by final extraction freeze and held-out test inference.
+
+## Step 8 — Human-in-the-Loop Annotation Review
+
+### 8.1 Objective
+
+The objective of this stage was to implement a human-in-the-loop invoice extraction workflow using Label Studio and quantify the effect of human corrections on automated extraction quality.
+
+Human review was restricted to development documents. The original dataset annotations and held-out test partition were preserved.
+
+### 8.2 Label Studio Environment
+
+Label Studio 1.23.2 was installed in an isolated environment using uv tool.
+
+A compatibility issue involving sentry-sdk 3.x was resolved by restricting sentry-sdk to versions greater than or equal to 2 and below 3.
+
+The Label Studio server was configured to listen on localhost (127.0.0.1:8080), with local image serving restricted to the designated review image directory.
+
+Label Studio was not added as a runtime dependency of the extraction pipeline.
+
+### 8.3 Development Review Subset
+
+A deterministic 20-document development subset was selected using five selection categories:
+
+| Selection category | Documents |
+|---|---:|
+| Low-confidence predictions | 4 |
+| Sparse predictions | 4 |
+| Purchase-order predictions | 4 |
+| Ambiguous candidates | 4 |
+| Random development documents | 4 |
+| Total | 20 |
+
+The selected documents were unique and belonged exclusively to the development partition.
+
+The review manifest recorded document identifiers, selection categories, image dimensions, image fingerprints and machine prediction counts.
+
+Original page images were copied without resizing or coordinate transformations.
+
+The subset was intentionally targeted toward extraction difficulties and is not representative of the complete dataset.
+
+### 8.4 Labeling Interface and Machine Predictions
+
+A Label Studio project was created for invoice field review.
+
+The labeling interface supported bounding-box annotations and associated text transcription for the five selected fields:
+
+- invoice_date
+- invoice_number
+- total_amount
+- amount_due
+- purchase_order
+
+Machine predictions were converted into Label Studio-compatible rectangle and transcription regions.
+
+The frozen integrated field-policy development predictions were used as the machine prediction source.
+
+The selected subset contained 47 automated field predictions across 20 documents. Sixteen documents contained machine predictions and four contained no machine predictions.
+
+### 8.5 Human Review
+
+All 20 selected documents were reviewed through the Label Studio interface.
+
+Review activities included:
+
+- Correcting incorrect field labels.
+- Correcting transcription errors.
+- Adjusting inaccurate bounding boxes.
+- Removing irrelevant predictions.
+- Adding missing visible fields.
+- Reviewing documents with no automated predictions.
+
+The review was performed manually with AI assistance. It was not an independently blinded annotation study.
+
+The original dataset annotations were not replaced by the reviewed predictions.
+
+### 8.6 Annotation Export and Conversion
+
+The completed Label Studio annotations were exported in standard JSON format.
+
+The export contained 20 annotated tasks with 67 field regions and their associated transcriptions.
+
+Export SHA-256:
+
+3029c07b0f5bf03051e8ebbf212b64f247ed843c43ee66b37e39d4890718ab0e
+
+The conversion implementation validated task identities, development membership, region pairing, image dimensions, image fingerprints and bounding-box coordinates.
+
+Label Studio percentage coordinates were converted to original image pixel coordinates.
+
+Reviewed values were normalized using the existing frozen normalization implementation.
+
+Human-reviewed predictions used the same prediction schema as the automated extraction methods, with method set to human_reviewed and confidence set to null.
+
+The conversion produced 20 successful document records and 67 field predictions.
+
+| Field | Reviewed occurrences |
+|---|---:|
+| invoice_date | 19 |
+| invoice_number | 18 |
+| total_amount | 12 |
+| amount_due | 9 |
+| purchase_order | 9 |
+| Total | 67 |
+
+The reviewed prediction count increased from 47 to 67. This represents a net increase of 20 field occurrences, not an independent accuracy measurement.
+
+The recorded total annotation lead time was 4336.61 seconds, approximately 72 minutes and 17 seconds. This is not necessarily equivalent to active editing time.
+
+### 8.7 Independent Validation
+
+The converted predictions were independently checked for:
+
+- Exact document coverage.
+- Unique document identifiers.
+- Development-only membership.
+- Manifest and provenance consistency.
+- Original image fingerprint consistency.
+- Image dimension consistency.
+- Valid bounding-box coordinates.
+- Prediction schema compliance.
+- Field-count reconciliation.
+- Protected input integrity.
+
+All validation checks passed.
+
+### 8.8 Fair Subset Evaluation
+
+A dedicated subset evaluator was implemented to evaluate baseline, improved and human-reviewed predictions on exactly the same 20 development documents.
+
+The existing frozen metric functions, normalization implementation and evaluation policy were reused.
+
+The original dataset annotations served as the evaluation reference for all three methods.
+
+The evaluation included 62 original ground-truth field occurrences.
+
+The localization IoU threshold remained 0.5. Matching remained one-to-one, and all five selected fields were included in macro averaging.
+
+The remaining 180 development documents were excluded from this subset evaluation rather than treated as missing predictions.
+
+### 8.9 Aggregate Evaluation Results
+
+| Metric | Baseline | Improved | Human reviewed |
+|---|---:|---:|---:|
+| Text micro precision | 60.00% | 42.55% | 79.10% |
+| Text micro recall | 29.03% | 32.26% | 85.48% |
+| Text micro F1 | 39.13% | 36.70% | 82.17% |
+| Text macro F1 | 34.76% | 33.54% | 79.37% |
+| Localization micro precision | 53.33% | 44.68% | 83.58% |
+| Localization micro recall | 25.81% | 33.87% | 90.32% |
+| Localization micro F1 | 34.78% | 38.53% | 86.82% |
+| Localization macro F1 | 26.53% | 31.04% | 84.43% |
+| Joint micro precision | 46.67% | 40.43% | 76.12% |
+| Joint micro recall | 22.58% | 30.65% | 82.26% |
+| Joint micro F1 | 30.43% | 34.86% | 79.07% |
+| Joint macro F1 | 23.33% | 28.54% | 76.00% |
+
+Relative to the improved automated method, human review increased text micro F1 by 45.47 percentage points, localization micro F1 by 48.29 percentage points and joint micro F1 by 44.21 percentage points.
+
+### 8.10 Per-Field Joint F1
+
+| Field | Baseline | Improved | Human reviewed |
+|---|---:|---:|---:|
+| invoice_date | 50.00% | 48.28% | 94.74% |
+| invoice_number | 40.00% | 43.75% | 74.29% |
+| total_amount | 0.00% | 26.67% | 81.82% |
+| amount_due | 0.00% | 0.00% | 62.50% |
+| purchase_order | 26.67% | 24.00% | 66.67% |
+
+Human review improved joint F1 for all five selected fields.
+
+### 8.11 Error Reduction
+
+| Metric | Improved TP | Reviewed TP | Improved FP | Reviewed FP | Improved FN | Reviewed FN |
+|---|---:|---:|---:|---:|---:|---:|
+| Text | 20 | 53 | 27 | 14 | 42 | 9 |
+| Localization | 21 | 56 | 26 | 11 | 41 | 6 |
+| Joint | 19 | 51 | 28 | 16 | 43 | 11 |
+
+Joint false positives decreased by 42.86%, and joint false negatives decreased by 74.42%.
+
+Field counts increased in 14 documents, decreased in three documents and remained unchanged in three documents.
+
+All four documents with previously empty automated predictions received reviewed fields.
+
+### 8.12 Regression Analysis
+
+The improved automated method improved 11 of 18 aggregate metrics relative to the baseline on the targeted subset, while seven metrics regressed.
+
+In particular, text micro F1 decreased from 39.13% to 36.70%.
+
+Human review improved all 18 aggregate metrics relative to the improved automated method.
+
+Of the 45 per-field precision, recall and F1 comparisons, 44 improved and one regressed.
+
+The remaining regression was amount_due text precision, which decreased from 100.00% to 55.56%. The automated method produced one correct prediction, while human review produced five correct and four incorrect predictions against the original annotations.
+
+These disagreements were retained rather than removed from evaluation.
+
+### 8.13 Reproducible Implementation
+
+The following scripts support the human review workflow:
+
+- src/select_review_documents.py
+- src/prepare_label_studio_tasks.py
+- src/convert_label_studio_annotations.py
+- src/evaluate_review_subset.py
+- src/compare_human_review.py
+
+Dedicated subset evaluation and comparison tests were implemented.
+
+Pytest was added as a development-only dependency to support the new tests.
+
+The complete test suite passed 528 tests and 21 additional subtests at the conclusion of the comparison stage.
+
+Independent evaluation verification passed nine aggregate metric groups, 45 per-field metric groups and 45 fingerprint checks.
+
+### 8.14 Generated Artifacts
+
+Review manifest:
+
+`artifacts/label_studio/imports/review_manifest_v1.json`
+
+Human annotation export:
+
+`artifacts/label_studio/exports/human_review_export_v1.json`
+
+Converted reviewed predictions:
+
+`artifacts/label_studio/reviewed/human_review_dev_v1/`
+
+Subset evaluation:
+
+`reports/human_review/subset_evaluation_v1/`
+
+Three-method comparison:
+
+`reports/human_review/human_review_comparison_v1/`
+
+The comparison directory contains aggregate comparison, per-field comparison, error analysis, document comparison, structured JSON results and a Markdown report.
+
+All generated evaluation and comparison artifacts were verified and protected from accidental Git staging.
+
+### 8.15 Limitations and Final Decision
+
+The human review subset is small and intentionally targeted toward challenging documents. Its results should not be generalized to the entire development or held-out test population.
+
+Human corrections were AI-assisted and were not independently blinded.
+
+Disagreements with original annotations may reflect review errors, transcription differences, semantic ambiguity or annotation limitations.
+
+Human-reviewed performance is not equivalent to automated inference performance.
+
+No model training or additional OCR tuning was performed during this stage.
+
+The integrated field-policy extraction approach selected in Step 7 remains the automated candidate for final freezing.
+
+Human-reviewed predictions will not be substituted for automated predictions during held-out evaluation.
+
+The held-out test annotations were not accessed during Step 8.
+
+The human review workflow and comparison stage are complete. Final repository verification and the final automated extraction freeze follow in subsequent steps.
+
+### 8.16 Final Integrity and Dependency Reconciliation
+
+The development candidate freeze was independently revalidated after completing the human review workflow.
+
+All 263 recorded fingerprints were checked:
+
+- 56 source and configuration fingerprints.
+- 7 input artifact fingerprints.
+- 200 baseline OCR cache fingerprints.
+
+A total of 261 fingerprints remained unchanged.
+
+The only two expected changes were pyproject.toml and uv.lock, resulting from the addition of pytest as a development-only dependency.
+
+No unexpected fingerprint changes or missing files were detected.
+
+The original development candidate freeze was preserved without modification.
+
+The automated extraction implementation, dataset partition, field configuration, normalization policy, evaluation metrics and baseline OCR cache remained unchanged.
+
+Dependency compatibility and lock consistency checks passed.
+
+The complete test suite passed 528 tests and 21 additional subtests.
+
+The Label Studio configuration and review guidelines were retained as reproducible implementation artifacts.
+
+The integrated field-policy extraction approach remains selected for the final automated extraction freeze.
