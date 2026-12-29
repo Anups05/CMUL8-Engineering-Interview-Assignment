@@ -697,15 +697,382 @@ The original AI-assisted review, category mappings, review provenance and initia
 
 The baseline implementation and development failure analysis are complete. The next phase will implement and evaluate an improved extraction method using the same development dataset and evaluation contract.
 
-## Remaining Implementation Stages
+## Step 7 — Improved Extraction Approach
 
-| Step | Planned activity | Status |
-| 7 | Improved extraction approach | Pending |
-| 8 | Human annotation review using Label Studio | Pending |
-| 9 | Freeze final extraction approach | Pending |
-| 10 | Complete held-out test inference | Pending |
-| 11 | Evaluation and error analysis | Pending |
-| 12 | Final documentation and repository preparation | Pending |
-| 13 | Demonstration recording | Pending |
+### 7.1 Objective
 
-This process document will be updated as each implementation stage is completed. Planned activities will not be represented as completed experiments until execution results are available.
+Improve the baseline invoice extraction system using enhanced OCR, spatially aware candidate generation, candidate scoring, bounding-box refinement and field-specific extraction policies.
+
+The improved approach was developed and evaluated exclusively on the frozen 200-document development split. The 150-document held-out test split remained isolated.
+
+### 7.2 Baseline observations
+
+The baseline achieved the following development micro-average F1 scores:
+
+- Text extraction: 49.21%.
+- Bounding-box localization: 38.95%.
+- Joint text and localization: 33.30%.
+
+Baseline failure analysis identified OCR recognition errors, missed text, incorrect field associations, normalization differences, bounding-box coverage errors and annotation ambiguity.
+
+The failure analysis informed the improved architecture without modifying the original annotations or evaluation policy.
+
+### 7.3 Improved extraction architecture
+
+The improved system consists of the following components:
+
+| Component | Implementation |
+|---|---|
+| Image preprocessing | `src/image_preprocessing.py` |
+| Enhanced OCR | `src/enhanced_ocr.py` |
+| Spatial candidate generation | `src/spatial_candidates.py` |
+| Candidate scoring and selection | `src/candidate_scoring.py` |
+| Bounding-box refinement | `src/bbox_refinement.py` |
+| Integrated extraction | `src/improved_extractor.py` |
+| Development batch execution | `src/run_improved.py` |
+
+The architecture preserves original image dimensions, supports multiple field occurrences, retains missing fields as missing and validates predictions against the existing prediction schema.
+
+### 7.4 Image preprocessing experiments
+
+Eight preprocessing methods were implemented:
+
+- Original image.
+- Grayscale.
+- Autocontrast.
+- Median denoising.
+- Local contrast enhancement.
+- Otsu thresholding.
+- Adaptive thresholding.
+- Sharpening.
+
+Preprocessing preserved the original image coordinate system.
+
+Four development invoices were used for initial visual and OCR experiments. The experiments demonstrated that preprocessing does not consistently improve recognition and should not be applied indiscriminately.
+
+### 7.5 Enhanced OCR experiments
+
+The enhanced OCR engine evaluated seven OCR configurations, including the original control configuration, contrast enhancement, thresholding, sharpening, sparse-text segmentation and uniform-text segmentation.
+
+Initial experiments covered four development documents and 28 OCR configurations.
+
+The original OCR cache was preserved. Sparse-text OCR using Tesseract PSM 11 was selected as the most useful additional recognition source for subsequent development experiments.
+
+### 7.6 Spatial candidate generation
+
+Spatial candidate generation improved field extraction by incorporating OCR token geometry, reconstructed rows, label-value relationships and candidates originating from different OCR sources.
+
+The implementation preserves distinct field occurrences and rejects invalid OCR geometry and incompatible document identities.
+
+### 7.7 Candidate scoring and selection
+
+Candidate scoring combines baseline extraction evidence, OCR confidence, label specificity, spatial relationships and agreement across recognition sources.
+
+The selection process includes duplicate handling, conflicting candidate resolution, penalties for weak candidates and ambiguity diagnostics.
+
+Candidate accounting is validated throughout the extraction pipeline.
+
+### 7.8 Bounding-box refinement
+
+Bounding-box refinement uses OCR token geometry to improve predicted field boundaries.
+
+The implementation includes:
+
+- Source-specific token unions.
+- Adaptive horizontal and vertical padding.
+- Maximum padding limits.
+- Image boundary clipping.
+- Neighboring word protection.
+- Conditional inclusion of adjacent currency symbols.
+- Preservation of normalized field values.
+
+The refinement process does not modify the original invoice image or original OCR cache.
+
+### 7.9 Integrated improved pipeline
+
+The improved extraction components were integrated into a unified development pipeline.
+
+The pipeline supports the following OCR modes:
+
+- `all`
+- `control`
+- `contrast`
+- `sparse_text`
+- `field_policy`
+
+The pipeline supports configurable bounding-box refinement, prediction schema validation, complete document coverage checks, per-document diagnostics and atomic artifact publication.
+
+The original baseline extraction implementation remains unchanged.
+
+### 7.10 Full improved development execution
+
+The initial full improved pipeline processed all 200 development invoices successfully.
+
+| Measure | Result |
+|---|---:|
+| Successful documents | 200 |
+| Partial documents | 0 |
+| Failed documents | 0 |
+| Predicted fields | 629 |
+| Generated candidates | 1780 |
+| Selected candidates | 629 |
+| Rejected candidates | 1151 |
+| Baseline OCR cache hits | 200 |
+| Additional OCR executions | 400 |
+| Total recorded processing time | 235.821 seconds |
+
+Prediction run: `improved_dev_v1`.
+
+Evaluation run: `improved_eval_v1`.
+
+### 7.11 Initial improved evaluation
+
+| Micro-average F1 | Baseline | Full improved |
+|---|---:|---:|
+| Text | 49.21% | 50.71% |
+| Localization | 38.95% | 49.40% |
+| Joint | 33.30% | 43.67% |
+
+The initial improved pipeline increased aggregate F1 but reduced text precision and introduced additional false-positive purchase order predictions.
+
+These regressions motivated further development-only ablation experiments.
+
+### 7.12 Development ablation study
+
+Eight configurations were evaluated under the same development evaluation policy.
+
+| Configuration | Text F1 | Localization F1 | Joint F1 | Processing seconds |
+|---|---:|---:|---:|---:|
+| Baseline | 49.21% | 38.95% | 33.30% | 0.616 |
+| Control only | 48.28% | 46.78% | 41.22% | 17.384 |
+| Control + contrast | 48.54% | 47.05% | 41.49% | 110.200 |
+| Control + sparse | 50.71% | 49.40% | 43.67% | 126.146 |
+| Full improved | 50.71% | 49.40% | 43.67% | 235.821 |
+| Full without bounding-box refinement | 50.71% | 39.36% | 34.74% | 218.004 |
+| Offline field policy | 52.17% | 50.46% | 44.81% | Not measured |
+| Integrated field policy | 52.17% | 50.46% | 44.81% | 132.572 |
+
+Key findings:
+
+1. Bounding-box refinement increased joint F1 by approximately 8.93 percentage points in the full improved configuration.
+2. Contrast OCR provided no additional aggregate metric improvement when sparse OCR was already included.
+3. Sparse OCR and full improved extraction achieved identical aggregate and per-field evaluation metrics, although their individual predictions were not completely identical.
+4. Field-specific extraction improved the aggregate accuracy-runtime trade-off.
+5. Purchase order extraction remained challenging.
+
+The ablation study was consolidated using `src/report_ablation.py`.
+
+Ablation run: `ablation_dev_v1`.
+
+The generated report contains eight aggregate configuration rows and 120 per-field metric rows.
+
+### 7.13 Field-specific extraction optimization
+
+The offline field-policy experiment combined existing development predictions using the following policy:
+
+| Field | Selected extraction branch |
+|---|---|
+| Invoice date | Control + sparse OCR |
+| Invoice number | Control + sparse OCR |
+| Total amount | Control OCR |
+| Amount due | Control OCR |
+| Purchase order | Control OCR |
+
+The offline experiment was implemented in `src/experiment_field_policy.py`.
+
+The selected policy was subsequently integrated into the actual extraction pipeline and executed across all 200 development documents.
+
+The integrated pipeline reproduced the offline experiment's prediction fields and evaluation metrics across the complete development split.
+
+The offline experiment did not provide a valid production runtime measurement. Runtime measurements were obtained separately from the integrated pipeline.
+
+### 7.14 Selected development candidate
+
+The selected candidate is the integrated field-policy pipeline with bounding-box refinement enabled.
+
+Prediction run: `field_policy_integrated_dev_v1`.
+
+Evaluation run: `field_policy_integrated_eval_v1`.
+
+Comparison run: `integrated_policy_comparison_v1`.
+
+#### Operational results
+
+| Measure | Result |
+|---|---:|
+| Development documents | 200 |
+| Successful documents | 200 |
+| Partial documents | 0 |
+| Failed documents | 0 |
+| Predicted fields | 578 |
+| Retained-family candidates | 927 |
+| Selected candidates | 578 |
+| Rejected candidates | 349 |
+| Changed bounding boxes | 560 |
+| Baseline cache hits | 200 |
+| Sparse OCR executions | 200 |
+| Contrast OCR executions | 0 |
+| Total recorded processing time | 132.572 seconds |
+| Mean recorded processing time | 0.663 seconds |
+
+#### Predicted field distribution
+
+| Field | Predictions |
+|---|---:|
+| Invoice date | 151 |
+| Invoice number | 195 |
+| Total amount | 86 |
+| Amount due | 44 |
+| Purchase order | 102 |
+| Total | 578 |
+
+#### Final development evaluation
+
+| Micro-average metric | Baseline | Integrated field policy |
+|---|---:|---:|
+| Text precision | 60.78% | 55.02% |
+| Text recall | 41.34% | 49.61% |
+| Text F1 | 49.21% | 52.17% |
+| Localization precision | 48.25% | 53.24% |
+| Localization recall | 32.65% | 47.95% |
+| Localization F1 | 38.95% | 50.46% |
+| Joint precision | 41.26% | 47.29% |
+| Joint recall | 27.92% | 42.59% |
+| Joint F1 | 33.30% | 44.81% |
+
+The selected pipeline improved joint micro-average F1 by approximately 11.51 percentage points.
+
+Recorded processing time decreased by 43.78% relative to the full improved pipeline. Additional OCR executions decreased from 400 to 200.
+
+These runtime measurements represent the recorded development processing conditions and are not cold-start end-to-end OCR benchmarks.
+
+#### Per-field joint F1
+
+| Field | Baseline | Integrated field policy |
+|---|---:|---:|
+| Invoice date | 48.18% | 60.47% |
+| Invoice number | 36.59% | 54.21% |
+| Total amount | 20.11% | 30.15% |
+| Amount due | 27.07% | 35.29% |
+| Purchase order | 13.33% | 12.33% |
+
+Four of the five selected fields improved in joint F1. Purchase order text and joint F1 regressed relative to the baseline.
+
+### 7.15 Automated testing and validation
+
+The improved implementation introduced tests covering:
+
+- Image preprocessing.
+- Enhanced OCR.
+- Spatial candidate generation.
+- Candidate scoring.
+- Bounding-box refinement.
+- Integrated extraction.
+- Development batch execution.
+- Field-policy integration.
+
+The complete regression suite passed all 474 automated tests.
+
+Dependency lock validation and installed package compatibility checks passed.
+
+The original baseline extractor, OCR engine, normalization implementation, ground-truth loader, evaluation implementation and schemas remained unchanged.
+
+### 7.16 Reproducibility and development freeze
+
+The selected development candidate was frozen using `src/freeze_development_candidate.py`.
+
+Freeze ID: `development_candidate_v1`.
+
+Freeze type: `development_candidate`.
+
+Selected OCR mode: `field_policy`.
+
+Manifest location:
+
+`artifacts/freezes/development_candidate_v1.json`
+
+Manifest SHA256:
+
+`96D3AE5B24E996B83FB03909552DA415B0A2BBDB67120F4DA03C5925E8520E0C`
+
+Dataset split SHA256:
+
+`3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879`
+
+Field configuration SHA256:
+
+`3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37`
+
+The freeze records the complete selected configuration, development evaluation metrics, input artifact fingerprints, 56 source/configuration fingerprints and 200 baseline OCR cache fingerprints.
+
+Freeze validation passed.
+
+The development freeze is not the final held-out test freeze.
+
+### 7.17 Reproduction commands
+
+Run the selected development configuration:
+
+```powershell
+uv run python .\src\run_improved.py --run-id field_policy_integrated_dev_v1 --all-development --ocr-mode field_policy
+```
+
+Evaluate the selected configuration:
+
+```powershell
+uv run python .\src\evaluate_predictions.py --split development --method improved --run-id field_policy_integrated_eval_v1 ".\artifacts\predictions\improved\development\field_policy_integrated_dev_v1\predictions.json"
+```
+
+Generate the baseline comparison:
+
+```powershell
+uv run python .\src\compare_methods.py --baseline-run-id baseline_eval_v1 --improved-run-id field_policy_integrated_eval_v1 --run-id integrated_policy_comparison_v1
+```
+
+Generate the ablation report:
+
+```powershell
+uv run python .\src\report_ablation.py --run-id ablation_dev_v1
+```
+
+Create the development freeze:
+
+```powershell
+uv run python .\src\freeze_development_candidate.py --run-id development_candidate_v1
+```
+
+Run automated tests:
+
+```powershell
+uv run python -m unittest discover -s tests -v
+```
+
+Existing run IDs are protected against accidental overwriting. Reproduction should use a clean artifact workspace or appropriate new run IDs where supported.
+
+### 7.18 Data isolation and artifact protection
+
+All extraction optimization and configuration selection were performed using development documents only.
+
+The 150 held-out test documents were not used for extraction tuning or evaluation.
+
+The original annotations, frozen dataset split, selected field configuration and evaluation policy were preserved.
+
+Raw predictions, OCR caches, private evaluation reports, diagnostic artifacts and freeze manifests remain excluded from Git.
+
+### 7.19 Limitations
+
+- Development results do not establish held-out generalization.
+- Text precision decreased relative to the baseline.
+- Purchase order extraction remains weak.
+- Independent extraction branch merging may introduce cross-field conflicts.
+- Seven document-field groups were excluded from localization and joint evaluation because of unresolved annotation dimension mismatches.
+- Recorded processing times are not directly comparable to cold-start baseline OCR timings.
+- Human annotation review remains pending.
+- The reporting and freeze scripts passed actual execution checks but do not yet have dedicated automated test suites.
+- The final held-out inference implementation and final freeze remain pending.
+
+### 7.20 Completion status
+
+Step 7 implementation, development evaluation, ablation experiments, configuration selection and development candidate freeze have been completed.
+
+The next stage is human annotation review using Label Studio, followed by final extraction freeze and held-out test inference.
