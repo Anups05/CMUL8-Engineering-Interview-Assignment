@@ -1870,3 +1870,355 @@ The 150-document held-out partition is authorized for
 controlled inference.
 
 The next step is Step 10: Complete Held-Out Inference.
+
+
+## Step 10 — Complete Held-Out Inference
+
+### 10.1 Objective
+
+Execute the baseline and frozen improved invoice
+extraction pipelines on the complete 150-document
+held-out test partition.
+
+The objective was to generate and finalize both
+prediction sets before accessing held-out ground-truth
+annotations.
+
+No extraction algorithms, normalization rules,
+scoring thresholds or OCR configurations were
+modified after the final pipeline freeze.
+
+### 10.2 Pre-Inference Verification
+
+The execution environment was verified before
+starting held-out inference.
+
+Environment:
+
+- Python: 3.11.6
+- Tesseract: 5.5.6.20261219
+- Available OCR languages: eng, osd
+- Installed packages checked: 32
+- Locked packages resolved: 38
+- Dependency compatibility: Passed
+- Lockfile verification: Passed
+
+The final pipeline freeze was independently
+validated before inference.
+
+Final freeze ID:
+
+final_pipeline_v1
+
+Final freeze SHA256:
+
+5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f
+
+The authorization guard confirmed that the
+complete 150-document held-out batch was permitted.
+
+No previous held-out OCR cache, predictions or
+evaluation reports existed before execution.
+
+### 10.3 Held-Out Inference Execution
+
+The existing held-out batch runner implemented
+during Step 9 was used without modification.
+
+Implementation:
+
+src/run_held_out.py
+
+Execution command:
+
+    uv run python src/run_held_out.py --run-id held_out_inference_v1 --all-test
+
+Run ID:
+
+held_out_inference_v1
+
+Dataset split: test
+
+Documents: 150
+
+Methods:
+
+- baseline
+- improved
+
+Selected improved OCR mode:
+
+field_policy
+
+The baseline phase was executed before the
+improved extraction phase.
+
+The baseline pipeline generated control OCR
+results for the complete held-out partition.
+
+The improved pipeline reused control OCR and
+performed additional sparse-text OCR according
+to the frozen field-specific policy.
+
+Execution completed successfully with exit code 0.
+
+Total elapsed execution time:
+
+198.097287 seconds
+
+Approximately 3 minutes and 18 seconds.
+
+### 10.4 Inference Results
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Documents processed | 150 | 150 |
+| Successful documents | 150 | 150 |
+| Partial documents | 0 | 0 |
+| Failed documents | 0 | 0 |
+| Total predicted fields | 336 | 470 |
+| Documents without predictions | 7 | 3 |
+| Documents with predictions | 143 | 147 |
+| Document prediction coverage | 95.33% | 98.00% |
+| Average predicted fields per document | 2.24 | 3.13 |
+| Prediction validation errors | 0 | 0 |
+
+Both extraction methods achieved 100% execution
+success across the held-out partition.
+
+Execution success indicates that the extraction
+pipeline completed without a recorded processing
+failure. It does not establish extraction accuracy.
+
+The improved pipeline generated 134 additional
+field predictions, representing a 39.88% increase
+relative to the baseline prediction count.
+
+The number of documents without predictions
+decreased from seven to three.
+
+### 10.5 Field-Wise Prediction Counts
+
+| Field | Baseline | Improved | Difference |
+|---|---:|---:|---:|
+| invoice_date | 83 | 120 | +37 |
+| invoice_number | 103 | 165 | +62 |
+| total_amount | 55 | 63 | +8 |
+| amount_due | 30 | 34 | +4 |
+| purchase_order | 65 | 88 | +23 |
+| Total | 336 | 470 | +134 |
+
+Invoice number and invoice date produced the
+largest increases in prediction counts.
+
+The increased prediction counts are descriptive
+inference statistics rather than evidence of
+improved precision, recall or F1 score.
+
+The correctness of these predictions will be
+determined during held-out evaluation.
+
+Multiple occurrences of a field are permitted
+under the existing prediction schema.
+
+### 10.6 Runtime Statistics
+
+| Runtime metric | Baseline | Improved |
+|---|---:|---:|
+| Recorded processing total | 0.484045 s | 108.705387 s |
+| Mean per document | 0.003227 s | 0.724703 s |
+| Maximum per document | 0.027485 s | 3.227586 s |
+
+The baseline processing-time statistics measure
+extraction after control OCR has been obtained.
+
+The improved processing-time statistics include
+its additional OCR and extraction operations.
+
+These measurements have different timing scopes
+and must not be interpreted as a direct
+end-to-end speed comparison.
+
+The complete inference run, including both
+methods and batch-level operations, required
+198.097287 seconds.
+
+The baseline OCR phase recorded 150 cache misses,
+as expected for the first held-out inference run.
+
+### 10.7 Generated Artifacts
+
+Output directory:
+
+artifacts/predictions/held_out/held_out_inference_v1/
+
+Generated structure:
+
+    held_out_inference_v1/
+        baseline/
+            predictions.json
+            summary.json
+            diagnostics/
+        improved/
+            predictions.json
+            summary.json
+            diagnostics/
+        inference_manifest.json
+
+Generated JSON files: 305
+
+Prediction records:
+
+- Baseline: 150
+- Improved: 150
+- Total: 300
+
+Artifact sizes:
+
+| Artifact | Size |
+|---|---:|
+| baseline/predictions.json | 142446 bytes |
+| improved/predictions.json | 183042 bytes |
+| inference_manifest.json | 4438 bytes |
+
+The inference manifest records the complete
+document inventory, prediction fingerprints,
+execution statistics, integrity checks and
+prediction finalization status.
+
+### 10.8 Finalized Prediction Fingerprints
+
+Baseline predictions:
+
+artifacts/predictions/held_out/held_out_inference_v1/baseline/predictions.json
+
+SHA256:
+
+15f35752ef9a84576c12d59ef0b70e69385be934331238bfdcfd568f9892ba1f
+
+Improved predictions:
+
+artifacts/predictions/held_out/held_out_inference_v1/improved/predictions.json
+
+SHA256:
+
+5f2b42c1c62a11930defee808b809f361108a5ba2d6223ca77b75700fff3f019
+
+Both prediction fingerprints were independently
+recomputed and matched the inference manifest.
+
+The prediction files must remain unchanged
+throughout held-out evaluation.
+
+### 10.9 Independent Prediction Validation
+
+Both prediction sets were independently validated
+using the existing prediction validator.
+
+Validation included:
+
+- Exact held-out partition membership.
+- Complete 150-document coverage.
+- Unique document identifiers.
+- Correct dataset split.
+- Correct extraction method.
+- Prediction schema compliance.
+- Field and bounding-box validation.
+- Prediction fingerprint verification.
+
+Baseline validation:
+
+- Records: 150
+- Validation errors: 0
+- Complete split required: True
+- Ground-truth annotations accessed: False
+- Validation passed: True
+
+Improved validation:
+
+- Records: 150
+- Validation errors: 0
+- Complete split required: True
+- Ground-truth annotations accessed: False
+- Validation passed: True
+
+Both methods contain exactly the same frozen
+150-document held-out partition.
+
+### 10.10 Post-Inference Integrity Verification
+
+The final pipeline freeze remained unchanged
+after held-out inference.
+
+Final freeze SHA256:
+
+5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f
+
+The original development OCR cache containing
+200 cached documents remained unchanged.
+
+The inference manifest confirmed:
+
+- development_cache_unchanged: true
+- frozen_inputs_unchanged: true
+- complete_coverage_verified: true
+- batch_validation_passed: true
+- ground_truth_used: false
+- test_annotations_accessed: false
+- held_out_test_accessed: true
+- predictions_finalized: true
+
+At completion of inference:
+
+- Held-out OCR cache exists.
+- Held-out predictions exist.
+- Final pipeline freeze exists.
+- Held-out evaluation reports do not exist.
+
+The prediction-generation phase is complete.
+
+Held-out ground-truth access remains reserved
+for the subsequent evaluation phase.
+
+### 10.11 Limitations
+
+- Successful execution does not establish
+  extraction correctness.
+
+- Increased prediction counts may include
+  additional false-positive predictions.
+
+- Multiple occurrences of the same field are
+  permitted and prediction counts can exceed
+  the number of documents.
+
+- Runtime measurements for the two methods
+  have different scopes.
+
+- Precision, recall, text extraction F1,
+  localization F1 and joint extraction F1
+  remain unmeasured on the held-out partition.
+
+- No configuration tuning will be performed
+  using held-out evaluation results.
+
+- Generated inference artifacts are preserved
+  separately from tracked source code.
+
+### 10.12 Completion Status
+
+Step 10: COMPLETED
+
+Both extraction pipelines successfully processed
+all 150 held-out invoices.
+
+All 300 prediction records passed validation.
+
+Both prediction sets were finalized and
+fingerprinted before ground-truth access.
+
+The final pipeline freeze and development OCR
+cache remained unchanged.
+
+The next step is Step 11: Final Held-Out
+Evaluation and Error Analysis.
