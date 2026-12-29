@@ -2222,3 +2222,601 @@ cache remained unchanged.
 
 The next step is Step 11: Final Held-Out
 Evaluation and Error Analysis.
+
+
+---
+
+## Step 11 — Final Held-Out Evaluation and Error Analysis
+
+### 11.1 Objective
+
+Evaluate the finalized baseline and improved extraction pipelines on the frozen 150-document held-out test partition.
+
+The objectives of this step are to:
+
+- Measure text extraction, bounding-box localization and joint extraction performance.
+- Compare baseline and improved extraction methods using identical evaluation conditions.
+- Assess whether development-stage improvements generalize to held-out invoices.
+- Quantify remaining extraction errors.
+- Investigate representative diagnostic failure examples.
+- Generate reproducible experimental reports and visualizations.
+- Preserve the final pipeline freeze and finalized prediction artifacts.
+
+No extraction configuration changes or post-test tuning are permitted.
+
+### 11.2 Evaluation Methodology
+
+The evaluation uses the original development-stage evaluation methodology and selected field definitions.
+
+Selected fields:
+
+- invoice_date
+- invoice_number
+- total_amount
+- amount_due
+- purchase_order
+
+Evaluation configuration:
+
+| Parameter | Configuration |
+|---|---|
+| Development documents | 200 |
+| Held-out documents | 150 |
+| Selected fields | 5 |
+| Evaluated page | First page |
+| Bounding-box coordinate space | Original image pixels |
+| Coordinate convention | Top-left origin, xyxy |
+| Text matching | Normalized exact match |
+| Normalization fallback | Raw text when normalization is unavailable |
+| Localization threshold | IoU >= 0.50 |
+| Matching strategy | One-to-one occurrence matching |
+| Aggregate metrics | Micro and macro precision, recall and F1 |
+
+Text matching evaluates normalized field values.
+
+Localization matching evaluates bounding-box overlap independently of text correctness.
+
+Joint matching requires both text correctness and sufficient bounding-box overlap.
+
+Multiple occurrences of the same field are permitted. Predictions are matched independently for each evaluation metric to prevent duplicate credit.
+
+The original evaluation implementation remains unchanged.
+
+### 11.3 Held-Out Evaluation Authorization
+
+Implemented:
+
+`src/held_out_evaluation_guard.py`
+
+The evaluation authorization layer verifies that both prediction sets were finalized before held-out ground-truth access.
+
+Authorization requirements include:
+
+- Valid final pipeline freeze.
+- Frozen dataset split integrity.
+- Valid held-out inference manifest.
+- Baseline prediction fingerprint verification.
+- Improved prediction fingerprint verification.
+- Complete coverage of all 150 held-out documents.
+- Exactly 300 finalized prediction records.
+- Prediction schema validation.
+- Frozen source, configuration and development cache integrity.
+
+Final pipeline freeze:
+
+`artifacts/freezes/final_pipeline_v1.json`
+
+Final freeze SHA256:
+
+`5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f`
+
+Baseline prediction SHA256:
+
+`15f35752ef9a84576c12d59ef0b70e69385be934331238bfdcfd568f9892ba1f`
+
+Improved prediction SHA256:
+
+`5f2b42c1c62a11930defee808b809f361108a5ba2d6223ca77b75700fff3f019`
+
+Inference manifest SHA256:
+
+`ae06164f3ab9c355f00f631776ffe6b39a4d4d99624b82fbe88d261c62566781`
+
+Authorization command:
+
+```powershell
+uv run python .\src\held_out_evaluation_guard.py
+```
+
+The authorization check does not read original held-out annotations.
+
+### 11.4 Controlled Held-Out Ground-Truth Loading
+
+Implemented:
+
+`src/held_out_ground_truth.py`
+
+The ground-truth loader permits held-out annotation access only after successful evaluation authorization.
+
+The implementation:
+
+- Validates the requested dataset partition.
+- Confirms exact held-out document membership.
+- Verifies dataset and field configuration fingerprints.
+- Resolves annotation paths within the expected annotation directory.
+- Reuses the original ground-truth parsing implementation.
+- Validates annotation dimensions and bounding boxes.
+- Preserves multiple field occurrences.
+- Records annotation SHA256 fingerprints.
+- Verifies that annotations and finalized predictions remain unchanged.
+
+The loader processes exactly 150 held-out annotation files.
+
+No development annotation changes are introduced.
+
+The standalone loader preflight does not read held-out annotations.
+
+### 11.5 Held-Out Evaluation Runner
+
+Implemented:
+
+`src/evaluate_held_out.py`
+
+The evaluation runner provides separate preflight and execution modes.
+
+Preflight:
+
+```powershell
+uv run python .\src\evaluate_held_out.py --run-id held_out_evaluation_v1
+```
+
+Actual evaluation:
+
+```powershell
+uv run python .\src\evaluate_held_out.py --run-id held_out_evaluation_v1 --apply
+```
+
+The execution mode evaluates both finalized prediction sets using the same ground truth and evaluation configuration.
+
+The runner verifies:
+
+- Exact document coverage.
+- Prediction and ground-truth occurrence accounting.
+- Comparable reference support.
+- Original evaluation implementation integrity.
+- Annotation fingerprints.
+- Finalized prediction fingerprints.
+- Frozen pipeline integrity.
+
+Output creation is atomic, and existing evaluation runs cannot be silently overwritten.
+
+### 11.6 Evaluation Safeguards and Testing
+
+Implemented:
+
+`tests/test_held_out_evaluation.py`
+
+Dedicated tests cover evaluation authorization, ground-truth loading, metric accounting, invalid inputs, integrity failures and evaluation output handling.
+
+Synthetic fixtures are used for safeguard testing without requiring premature held-out annotation access.
+
+The actual held-out evaluation was performed only after the evaluation safeguards were verified.
+
+### 11.7 Final Held-Out Evaluation
+
+Evaluation run:
+
+`held_out_evaluation_v1`
+
+Inference run:
+
+`held_out_inference_v1`
+
+Output directory:
+
+`reports/evaluation/test/held_out_evaluation_v1/`
+
+Generated files:
+
+- baseline_summary.json
+- baseline_matching_details.json
+- improved_summary.json
+- improved_matching_details.json
+- evaluation_manifest.json
+
+Evaluation execution time:
+
+4.685748 seconds.
+
+This is evaluation processing time, not OCR or extraction runtime.
+
+#### 11.7.1 Evaluation Coverage
+
+| Quantity | Count |
+|---|---:|
+| Held-out documents | 150 |
+| Evaluated methods | 2 |
+| Finalized prediction records | 300 |
+| Ground-truth occurrences | 494 |
+| Baseline predicted occurrences | 336 |
+| Improved predicted occurrences | 470 |
+| Selected field types | 5 |
+
+Both methods were evaluated against the same held-out ground truth.
+
+#### 11.7.2 Final Micro F1 Results
+
+| Metric | Baseline | Improved | Change |
+|---|---:|---:|---:|
+| Text F1 | 50.12% | 52.28% | +2.16 pp |
+| Localization F1 | 40.96% | 51.66% | +10.70 pp |
+| Joint F1 | 36.14% | 46.68% | +10.54 pp |
+
+The improved pipeline achieves higher aggregate F1 for all three evaluation metrics.
+
+The largest improvements are observed in localization and joint extraction.
+
+Percentage-point changes are presented using rounded displayed metrics.
+
+#### 11.7.3 Joint Matching Results
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| True positives | 150 | 225 |
+| False positives | 186 | 245 |
+| False negatives | 344 | 269 |
+| Precision | 44.64% | 47.87% |
+| Recall | 30.36% | 45.55% |
+| F1 | 36.14% | 46.68% |
+
+The improved pipeline produces:
+
+- 75 additional joint true positives.
+- 59 additional joint false positives.
+- 75 fewer joint false negatives.
+- Approximately 29.15% relative joint F1 improvement.
+- Approximately 21.80% relative false-negative reduction.
+
+The increase in correct extraction occurrences is accompanied by additional false-positive predictions.
+
+The improved method is not universally correct and requires further work on candidate discrimination.
+
+#### 11.7.4 Per-Field Joint F1
+
+| Field | Baseline | Improved |
+|---|---:|---:|
+| Invoice date | 49.78% | 67.67% |
+| Invoice number | 41.60% | 54.49% |
+| Total amount | 27.16% | 35.29% |
+| Amount due | 24.10% | 25.29% |
+| Purchase order | 16.98% | 13.95% |
+
+Four of the five selected fields improve.
+
+Invoice date achieves the highest improved joint F1.
+
+Purchase order remains the weakest field and regresses relative to the baseline.
+
+This regression is retained in the final reports rather than excluded from the comparison.
+
+#### 11.7.5 Evaluation Integrity
+
+The evaluation manifest records:
+
+- 4 evaluation input fingerprints.
+- 150 annotation fingerprints.
+- 11 original evaluation source fingerprints.
+- 3 new evaluation implementation fingerprints.
+- 4 generated evaluation output fingerprints.
+
+Verified flags:
+
+- authorization_passed: true
+- complete_coverage_verified: true
+- metric_accounting_passed: true
+- comparable_ground_truth_verified: true
+- annotations_unchanged: true
+- finalized_predictions_unchanged: true
+- frozen_inputs_unchanged: true
+- original_evaluation_unchanged: true
+- ground_truth_used: true
+- test_annotations_accessed: true
+- held_out_test_accessed: true
+- prediction_tuning_performed: false
+- evaluation_completed: true
+
+Held-out annotation access occurred during evaluation after both prediction sets were finalized.
+
+### 11.8 Comparative Performance Analysis
+
+Implemented:
+
+`src/compare_held_out.py`
+
+Comparison run:
+
+`held_out_comparison_v1`
+
+Output directory:
+
+`reports/comparison/test/held_out_comparison_v1/`
+
+Generated files:
+
+- aggregate_comparison.csv
+- per_field_comparison.csv
+- generalization_comparison.csv
+- error_count_comparison.csv
+- held_out_comparison.md
+- comparison.json
+
+The comparative analysis contains:
+
+| Comparison category | Records |
+|---|---:|
+| Aggregate metric comparisons | 18 |
+| Per-field comparisons | 45 |
+| Generalization comparisons | 18 |
+| Error count comparisons | 9 |
+
+Seven input fingerprints and five generated output fingerprints are recorded.
+
+#### 11.8.1 Development Versus Held-Out Performance
+
+| Split | Baseline joint F1 | Improved joint F1 | Change |
+|---|---:|---:|---:|
+| Development | 33.30% | 44.81% | +11.51 pp |
+| Held-out | 36.14% | 46.68% | +10.54 pp |
+
+The improvement observed during development is retained on the held-out partition.
+
+This supports the usefulness of the development-selected integrated field policy.
+
+However, development and held-out partitions contain different documents and field distributions.
+
+Development localization and joint evaluation also exclude seven reference occurrences and seven prediction occurrences associated with unresolved annotation dimension mismatches.
+
+Therefore, cross-split results should not be interpreted as a perfectly controlled comparison of identical document populations.
+
+#### 11.8.2 Comparison Integrity
+
+The comparison uses saved evaluation reports.
+
+No additional original annotation access, OCR, extraction or configuration tuning is required.
+
+The comparison manifest confirms that inputs and finalized predictions remained unchanged.
+
+### 11.9 Final Held-Out Failure Analysis
+
+Implemented:
+
+- src/analyze_held_out_failures.py
+- src/generate_held_out_failure_evidence.py
+- src/finalize_held_out_failures.py
+
+Analysis run:
+
+`held_out_failures_v1`
+
+Finalization run:
+
+`held_out_final_analysis_v1`
+
+The failure analysis uses finalized matching details, saved predictions, existing OCR cache records and extraction diagnostics.
+
+No new OCR or extraction runs are performed.
+
+#### 11.9.1 Quantitative Failure Analysis
+
+The analysis covers:
+
+- 150 held-out invoices.
+- 750 document-field groups.
+- 494 ground-truth occurrences.
+- Five selected field types.
+
+Joint error count is defined as the sum of false-positive and false-negative matching outcomes.
+
+| Outcome | Baseline | Improved |
+|---|---:|---:|
+| Joint false positives | 186 | 245 |
+| Joint false negatives | 344 | 269 |
+| Total joint error count | 530 | 514 |
+
+The improved pipeline reduces the total joint error count by 16, corresponding to a 3.018868% relative reduction.
+
+False-positive and false-negative counts represent matching outcomes and do not necessarily correspond to distinct underlying mistakes.
+
+#### 11.9.2 Document-Level Performance
+
+| Direction | Documents | Percentage |
+|---|---:|---:|
+| Improved | 57 | 38.00% |
+| Unchanged | 65 | 43.33% |
+| Regressed | 28 | 18.67% |
+| Total | 150 | 100.00% |
+
+Aggregate performance improvement does not imply improvement on every invoice.
+
+The improved pipeline regresses on 28 held-out documents.
+
+#### 11.9.3 Qualitative Failure Evidence
+
+Twelve diagnostic cases from twelve unique held-out invoices were reviewed.
+
+Evidence includes invoice images, ground-truth and prediction bounding boxes, target failure overlays, OCR tokens and available extraction diagnostics.
+
+The evidence distinguishes observed evaluation failures from inferred underlying root causes.
+
+Review method:
+
+AI-assisted visual and diagnostic review.
+
+The qualitative review is not independently human-verified and is not statistically representative of all held-out failures.
+
+#### 11.9.4 Root-Cause Distribution
+
+| Root cause | Reviewed cases |
+|---|---:|
+| Wrong field association | 5 |
+| OCR recognition failure | 2 |
+| Bounding-box mismatch | 1 |
+| Candidate generation failure | 1 |
+| Candidate selection failure | 1 |
+| Extraction rule failure | 1 |
+| Normalization failure | 1 |
+| Total | 12 |
+
+Wrong field association is the most frequent root cause among the selected diagnostic examples.
+
+One observed failure involves postal-box identifiers being incorrectly associated with purchase order fields.
+
+The presence of correct OCR text does not guarantee correct semantic field association.
+
+These findings identify possible future improvements but do not establish population-wide failure frequencies.
+
+#### 11.9.5 Future Improvement Directions
+
+Potential future improvements include:
+
+1. Stronger semantic field association and negative contextual patterns.
+2. Improved OCR recognition and source selection.
+3. More selective candidate generation and candidate ranking.
+4. Improved bounding-box extent estimation.
+5. More robust field-specific normalization.
+
+These are retrospective recommendations only.
+
+None of these changes are applied to the frozen pipeline.
+
+Any subsequent tuning would require a new development experiment and an appropriate independent evaluation partition.
+
+#### 11.9.6 Final Failure Analysis Artifacts
+
+Output directory:
+
+`reports/failure_analysis/held_out_final_analysis_v1/`
+
+Generated files:
+
+- field_root_cause_distribution.csv
+- final_failure_analysis.md
+- future_work.json
+- ocr_availability_distribution.csv
+- reviewed_cases.csv
+- root_cause_distribution.csv
+- secondary_cause_distribution.csv
+- summary.json
+
+The finalization summary records 103 protected input fingerprints and seven generated output fingerprints.
+
+Independent verification confirmed that protected inputs, finalized predictions and the frozen pipeline remained unchanged.
+
+The qualitative review is complete, with all twelve selected cases reviewed.
+
+### 11.10 Final Results and Visualizations
+
+Implemented:
+
+`src/generate_final_visualizations.py`
+
+Visualization run:
+
+`final_results_v1`
+
+The visualization generator reads saved experimental reports and produces high-resolution charts.
+
+Matplotlib was installed in an isolated execution environment to preserve the frozen project dependency files.
+
+Visualization configuration:
+
+| Parameter | Value |
+|---|---|
+| Matplotlib version | 3.11.2 |
+| Rendering backend | Agg |
+| Output format | PNG |
+| Resolution | 300 DPI |
+| Generated charts | 9 |
+| Protected input fingerprints | 314 |
+
+Execution command:
+
+```powershell
+uv run --no-project --python 3.11 --with matplotlib==3.11.2 python .\src\generate_final_visualizations.py --run-id final_results_v1
+```
+
+Output directory:
+
+`reports/visualizations/final_results_v1/`
+
+Generated charts:
+
+1. 01_held_out_micro_metrics.png
+2. 02_held_out_macro_f1.png
+3. 03_per_field_joint_f1.png
+4. 04_development_vs_test.png
+5. 05_ablation_study.png
+6. 06_human_review_comparison.png
+7. 07_joint_error_comparison.png
+8. 08_root_cause_distribution.png
+9. 09_document_improvement.png
+
+Additional metadata:
+
+`summary.json`
+
+#### 11.10.1 Ablation Visualization
+
+The ablation chart compares eight development-stage configurations.
+
+The integrated field policy remains the selected configuration.
+
+Offline and integrated policy results are equivalent and should not be interpreted as independent experiments.
+
+Runtime comparisons are excluded from the ablation visualization because recorded processing scopes differ.
+
+#### 11.10.2 Human Review Visualization
+
+The human review chart compares baseline, improved and human-reviewed extraction on the same 20-document development subset.
+
+The subset contains 62 reference field occurrences.
+
+| Micro F1 | Baseline | Improved | Human reviewed |
+|---|---:|---:|---:|
+| Text | 39.13% | 36.70% | 82.17% |
+| Localization | 34.78% | 38.53% | 86.82% |
+| Joint | 30.43% | 34.86% | 79.07% |
+
+Human review improves joint F1 by 44.21 percentage points relative to the automated improved method on this subset.
+
+The subset is purposively selected and is not statistically representative.
+
+The human review process was AI-assisted and was not an independent blinded assessment.
+
+These results demonstrate the potential value of human-in-the-loop correction without establishing the same improvement across the entire dataset.
+
+#### 11.10.3 Visualization Verification
+
+All nine generated PNG files passed independent verification of:
+
+- PNG file integrity.
+- Image dimensions.
+- 300 DPI resolution.
+- Output SHA256 fingerprints.
+- Expected output inventory.
+
+Image dimensions range from 3300 x 1950 pixels to 4500 x 1800 pixels, with other chart-specific dimensions.
+
+All 314 protected input fingerprints were independently rechecked locally.
+
+Overwrite protection was verified by repeating the same visualization run identifier.
+
+The repeated run was correctly rejected with exit code 2.
+
+The original visualization artifacts remained unchanged.
+
+The main project dependency files were not modified.
+
+No new annotation access, OCR execution, evaluation execution or prediction tuning was performed during visualization.
+
+###
