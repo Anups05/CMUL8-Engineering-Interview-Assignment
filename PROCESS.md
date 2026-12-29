@@ -2819,4 +2819,85 @@ The main project dependency files were not modified.
 
 No new annotation access, OCR execution, evaluation execution or prediction tuning was performed during visualization.
 
-###
+###### 11.11 Final Regression Testing and Integrity Verification
+
+Final regression test command:
+
+```powershell
+uv run python -m pytest .\tests -q --tb=short
+```
+
+Final regression results:
+
+| Verification | Result |
+|---|---|
+| Tests passed | 687 |
+| Subtests passed | 21 |
+| Tests failed | 0 |
+| Execution time | 15.91 seconds |
+| Exit code | 0 |
+
+All nine Step 11 implementation and test files exist and are nonempty.
+
+All 314 protected input fingerprints were independently verified before the implementation commit.
+
+Final evaluation authorization passed both before and after the commit.
+
+The final pipeline freeze SHA256 remains:
+
+`5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f`
+
+The finalized baseline and improved prediction fingerprints remain unchanged.
+
+The frozen dependency files and original development OCR cache remain unchanged.
+
+Implementation commit:
+
+`1d73a9c`
+
+Commit message:
+
+Complete held-out evaluation, failure analysis and final visualizations
+
+The implementation commit contains 11 changed files and 10,622 inserted lines.
+
+### 11.12 Limitations
+
+- Evaluation covers 150 held-out invoices and five selected field types.
+- Only the first page of each invoice is evaluated.
+- The improved pipeline remains imperfect despite higher aggregate F1.
+- Purchase order extraction regresses relative to the baseline.
+- False-positive predictions increase.
+- Twenty-eight held-out invoices regress in document-level joint F1.
+- Development and held-out document distributions differ.
+- Development localization and joint evaluation contain documented dimension-related exclusions.
+- OCR and extraction runtime measurements have different processing scopes.
+- The human review subset is purposively selected and not statistically representative.
+- Qualitative root-cause findings are AI-assisted and not independently human-verified.
+- The twelve diagnostic cases cannot establish population-wide root-cause frequencies.
+- Failure analysis and visualization scripts were verified through execution and artifact checks but have limited dedicated unit-test coverage.
+- Local integrity checks provide reproducibility and accidental-modification protection rather than an adversarial security boundary.
+
+### 11.13 Completion Status
+
+Step 11: COMPLETED
+
+Both finalized extraction pipelines were evaluated against the same frozen 150-document held-out partition.
+
+The improved pipeline achieves:
+
+- Text micro F1: 52.28%.
+- Localization micro F1: 51.66%.
+- Joint micro F1: 46.68%.
+
+Joint micro F1 improves from 36.14% to 46.68%, corresponding to approximately 10.54 percentage points.
+
+The comparative analysis, quantitative failure analysis, twelve-case qualitative review and nine final visualizations are complete.
+
+All 687 regression tests and 21 subtests passed.
+
+No post-test prediction tuning was performed.
+
+The final pipeline freeze, finalized predictions and protected experimental artifacts remain unchanged.
+
+The next step is Step 12: Final Documentation, Reproducibility and Submission Packaging.
