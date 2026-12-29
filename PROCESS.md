@@ -1365,3 +1365,508 @@ The complete test suite passed 528 tests and 21 additional subtests.
 The Label Studio configuration and review guidelines were retained as reproducible implementation artifacts.
 
 The integrated field-policy extraction approach remains selected for the final automated extraction freeze.
+
+
+
+## Step 9 — Final Pipeline Freeze and Held-Out Inference Preparation
+
+### 9.1 Objective
+
+Prepare and freeze the selected improved invoice extraction
+pipeline before accessing the held-out test partition.
+
+The objective was to preserve the development-selected
+configuration, prevent test-driven tuning, verify implementation
+equivalence, and establish a reproducible and controlled
+held-out inference workflow.
+
+The frozen dataset contains:
+
+- Total documents: 350
+- Development documents: 200
+- Held-out test documents: 150
+
+No held-out images were processed for extraction and no
+held-out annotations were accessed during Step 9.
+
+### 9.2 Final Candidate Selection
+
+The integrated field-specific OCR policy developed in Step 7
+was selected as the final improved extraction candidate.
+
+Selected candidate: integrated_field_policy
+
+Development prediction run:
+field_policy_integrated_dev_v1
+
+Development evaluation run:
+field_policy_integrated_eval_v1
+
+Selected OCR mode: field_policy
+
+The final field policy is:
+
+| Field | OCR sources |
+|---|---|
+| invoice_date | control+sparse_text |
+| invoice_number | control+sparse_text |
+| total_amount | control |
+| amount_due | control |
+| purchase_order | control |
+
+Bounding-box refinement remains enabled.
+
+The control OCR configuration uses Tesseract PSM 3.
+The sparse-text OCR configuration uses PSM 11.
+
+The final candidate was selected exclusively using
+development-set evidence.
+
+### 9.3 Development Performance of the Final Candidate
+
+All results below were measured on the 200-document
+development partition.
+
+| Metric | Baseline F1 | Final candidate F1 | Improvement |
+|---|---:|---:|---:|
+| Text extraction | 49.21% | 52.17% | +2.96 pp |
+| Localization | 38.95% | 50.46% | +11.51 pp |
+| Joint extraction | 33.30% | 44.81% | +11.51 pp |
+
+The final candidate produced 578 field predictions,
+compared with 436 baseline field predictions.
+
+The selected candidate achieved improved development
+performance while avoiding the unnecessary contrast OCR
+variant identified during ablation.
+
+Purchase-order extraction remained a comparatively weak
+field and was retained as a documented limitation.
+
+These results are development metrics and must not be
+presented as held-out test performance.
+
+### 9.4 Held-Out Authorization and Isolation
+
+Implemented:
+
+- src/held_out_guard.py
+
+The authorization guard verifies:
+
+- Frozen dataset split fingerprint.
+- Exact development and held-out partition membership.
+- Unique and disjoint document identifiers.
+- Final pipeline freeze identity.
+- Final freeze validation status.
+- Human annotation review completion.
+- Frozen OCR mode and field-specific policy.
+- Source and configuration fingerprints.
+- Input artifact fingerprints.
+- Development OCR cache fingerprints.
+
+Held-out inference is blocked when the final freeze is
+missing or fails validation.
+
+The complete held-out batch must contain exactly the
+150 frozen test document identifiers.
+
+Incomplete batches, duplicate identifiers, unknown
+documents and mixed development/test batches are rejected.
+
+### 9.5 Held-Out OCR and Extraction Adapters
+
+Implemented:
+
+- src/held_out_ocr.py
+- src/held_out_baseline.py
+- src/held_out_enhanced_ocr.py
+- src/held_out_spatial.py
+- src/held_out_improved.py
+
+Separate held-out adapters were introduced to preserve
+the original development extraction implementation.
+
+The original extraction algorithms, normalization rules,
+spatial candidate generation, scoring configuration and
+bounding-box refinement behavior remain unchanged.
+
+The held-out OCR adapter preserves the original control
+and sparse-text OCR configurations.
+
+Held-out OCR results use a separate cache namespace:
+
+artifacts/ocr_cache/test/
+
+The existing 200-document development OCR cache is
+protected against modification.
+
+The improved held-out pipeline requires reuse of the
+control OCR result and performs the additional sparse-text
+OCR pass according to the frozen field policy.
+
+### 9.6 Held-Out Batch Runner
+
+Implemented:
+
+- src/run_held_out.py
+
+The batch runner executes the baseline phase before the
+improved extraction phase.
+
+The complete run is designed to produce:
+
+- 150 baseline prediction records.
+- 150 improved prediction records.
+- 300 total prediction records.
+- Per-document diagnostics for both methods.
+- Separate method summaries.
+- A consolidated inference manifest.
+- SHA256 fingerprints of both prediction files.
+
+Failed documents are retained as explicit failed
+prediction records rather than silently excluded.
+
+Prediction coverage and schema validation are checked
+before publishing the completed batch.
+
+Temporary output directories are cleaned up when an
+authorization, integrity, validation or execution-level
+failure prevents successful batch publication.
+
+Existing completed run directories cannot be overwritten.
+
+The batch runner does not load held-out ground-truth
+annotations.
+
+### 9.7 Development Equivalence Verification
+
+Implemented:
+
+- src/verify_held_out_equivalence.py
+- src/verify_held_out_ocr.py
+
+Extraction equivalence was first verified using four
+development documents:
+
+- fflb0108
+- ffcy0002
+- fklk0189
+- qzmg0129
+
+The verification was then expanded to the complete
+200-document development partition.
+
+Verified equivalence included:
+
+- Baseline candidate generation.
+- Baseline extracted fields.
+- Per-source spatial candidate generation.
+- Combined spatial candidates.
+- Improved candidate scoring and selection.
+- Bounding-box refinement.
+- Final field-specific extraction policy.
+- Preservation of OCR input objects.
+
+Full development equivalence results:
+
+| Verification | Result |
+|---|---:|
+| Development documents | 200/200 |
+| Baseline candidates | 532 |
+| Baseline extracted fields | 436 |
+| Combined spatial candidates | 1205 |
+| Final improved extracted fields | 578 |
+
+All 200 development documents produced equivalent
+extraction results between the original implementation
+and the held-out adapter logic.
+
+Actual OCR execution equivalence was separately verified
+on four development documents using both OCR sources.
+
+| OCR verification | Result |
+|---|---:|
+| Development documents | 4 |
+| OCR sources | 2 |
+| OCR equivalence checks | 8/8 |
+| Cache verification checks | 40/40 |
+| Control OCR words | 632 |
+| Sparse-text OCR words | 668 |
+
+OCR cache checks included cache misses, valid cache
+round trips, incorrect cache identities, checksum
+corruption and malformed JSON.
+
+The OCR verification exercised OCR execution and cache
+components using development inputs and temporary
+cache fixtures.
+
+Verification reports:
+
+- reports/final_freeze/equivalence_sample_v1.json
+- reports/final_freeze/equivalence_full_v1.json
+- reports/final_freeze/ocr_equivalence_v1.json
+
+The original development OCR cache remained unchanged.
+
+### 9.8 Authorization, Inference and Integration Tests
+
+Implemented:
+
+- tests/test_held_out_guard.py
+- tests/test_held_out_inference.py
+- tests/test_held_out_batch_integration.py
+
+Dedicated tests verify:
+
+- Dataset partition isolation.
+- Authorization safeguards.
+- Fingerprint validation.
+- Path traversal protection.
+- OCR configuration and image preparation.
+- Prediction schema requirements.
+- Failed prediction handling.
+- Complete batch coverage.
+- Run identifier validation.
+- Batch publication and execution ordering.
+- Duplicate run protection.
+- Integrity failure rollback.
+- Cache and freeze modification detection.
+- Record and batch validation failures.
+- Output-writing failures.
+- Interrupted execution cleanup.
+
+Synthetic batch integration tests execute the actual
+batch runner using synthetic document identifiers and
+temporary output directories.
+
+OCR, extraction, authorization and dataset-aware
+validation are mocked during synthetic integration.
+
+The integration tests verify orchestration behavior
+without accessing actual held-out invoices.
+
+Final test results:
+
+| Test category | Passed |
+|---|---:|
+| Existing regression tests | 528 |
+| Held-out guard tests | 37 |
+| Held-out inference tests | 47 |
+| Synthetic batch integration tests | 16 |
+| Total regression tests | 628 |
+| Additional subtests | 21 |
+| Failed tests | 0 |
+
+The original extraction implementation remained unchanged.
+
+### 9.9 Consolidated Pre-Freeze Verification
+
+Implemented:
+
+- src/build_verification_report.py
+
+The consolidated verification generator validates the
+existing equivalence evidence, reruns the dedicated
+and complete regression test suites, verifies source
+and cache fingerprints, and checks held-out isolation.
+
+The actual held-out runner was executed before freeze
+creation to confirm that authorization was blocked.
+
+The pre-freeze runner returned exit code 2 because
+the required final pipeline freeze did not exist.
+
+Generated report:
+
+reports/final_freeze/verification_v1.json
+
+Report size: 7948 bytes
+
+SHA256:
+
+a0060ff5a5c921ae569ff2ad3efd0604abbf0dd4f4e161d1442352cdc14169cc
+
+All required verification flags passed.
+
+The consolidated report includes fingerprints for:
+
+- 11 held-out implementation and verification files.
+- 3 dedicated test files.
+- 3 equivalence evidence reports.
+
+The original development candidate freeze was preserved.
+
+Of its 56 original source/configuration fingerprints,
+54 remained unchanged and two approved dependency
+changes were reconciled.
+
+The approved changes were limited to pyproject.toml
+and uv.lock following the development test dependency
+installation.
+
+### 9.10 Final Pipeline Freeze
+
+Implemented:
+
+- src/freeze_final_pipeline.py
+
+The final freeze generator validates:
+
+- Original development candidate freeze.
+- Original development source and configuration files.
+- Approved dependency changes.
+- Original development input artifacts.
+- Development OCR cache.
+- Completed Label Studio human review evidence.
+- Consolidated pre-freeze verification report.
+- Held-out implementation and test fingerprints.
+- Absence of premature held-out processing artifacts.
+
+The freeze dry run completed successfully with exit code 0.
+
+The actual final freeze was then generated using:
+
+    uv run python src/freeze_final_pipeline.py --apply
+
+Generated artifact:
+
+artifacts/freezes/final_pipeline_v1.json
+
+Freeze ID: final_pipeline_v1
+
+Freeze type: final_pipeline
+
+File size: 55182 bytes
+
+SHA256:
+
+5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f
+
+Final freeze fingerprint inventory:
+
+| Category | Count |
+|---|---:|
+| Source and configuration files | 70 |
+| Input artifacts | 19 |
+| Development OCR cache files | 200 |
+| Total protected fingerprints | 289 |
+
+All 289 fingerprints passed independent validation.
+
+The final freeze records the selected field-specific
+OCR policy, development-selected configuration,
+development evaluation evidence and completed
+human annotation review.
+
+### 9.11 Post-Freeze Authorization Verification
+
+After successful freeze creation, authorization was
+verified without opening held-out images or annotations.
+
+| Authorization check | Result |
+|---|---|
+| Complete 150-document batch | Authorized |
+| Incomplete batch | Rejected |
+| Duplicate document batch | Rejected |
+| Mixed development/test batch | Rejected |
+| Unknown document batch | Rejected |
+
+A second freeze creation attempt was rejected with
+exit code 2 because the final freeze already existed.
+
+The final freeze remained unchanged.
+
+At completion of Step 9:
+
+- Final pipeline freeze exists.
+- Held-out OCR cache does not exist.
+- Held-out predictions do not exist.
+- Held-out evaluation reports do not exist.
+- No held-out invoices have been processed.
+- No held-out ground-truth annotations have been accessed.
+
+### 9.12 Reproduction Commands
+
+Run development extraction equivalence:
+
+    uv run python src/verify_held_out_equivalence.py
+    uv run python src/verify_held_out_equivalence.py --all-development
+
+Run development OCR equivalence:
+
+    uv run python src/verify_held_out_ocr.py
+
+Run dedicated held-out tests:
+
+    uv run python -m pytest tests/test_held_out_guard.py tests/test_held_out_inference.py tests/test_held_out_batch_integration.py -q
+
+Run the complete regression suite:
+
+    uv run python -m pytest tests -q
+
+Generate consolidated verification:
+
+    uv run python src/build_verification_report.py
+
+Validate the proposed final freeze:
+
+    uv run python src/freeze_final_pipeline.py
+
+Apply the final freeze:
+
+    uv run python src/freeze_final_pipeline.py --apply
+
+These commands describe the original pre-freeze workflow.
+
+Existing verification reports and final freeze artifacts
+are protected against overwriting. They should not be
+deleted or regenerated merely to repeat these commands
+after the freeze has been completed.
+
+### 9.13 Limitations and Reproducibility Considerations
+
+- Development equivalence does not establish actual
+  held-out extraction accuracy.
+
+- Actual OCR equivalence was verified on four
+  development documents rather than the complete dataset.
+
+- Synthetic integration tests verify orchestration but
+  do not exercise actual held-out OCR and extraction.
+
+- Full real-data held-out execution remains pending.
+
+- The authorization guard and SHA256 fingerprints provide
+  local integrity protection rather than adversarial
+  security or absolute filesystem immutability.
+
+- Human review was performed on a selected development
+  subset and was AI-assisted rather than independently
+  blinded.
+
+- Purchase-order extraction remains a known weakness.
+
+- Some generated artifacts are Git-ignored and must be
+  preserved separately or reproduced using the documented
+  workflow for submission.
+
+- The final configuration must not be tuned using
+  held-out evaluation results.
+
+### 9.14 Completion Status
+
+Step 9: COMPLETED
+
+The final improved extraction pipeline has been selected,
+verified, documented and frozen.
+
+All 628 regression tests and 21 additional subtests passed.
+
+All 289 final freeze fingerprints were verified.
+
+The 150-document held-out partition is authorized for
+controlled inference.
+
+The next step is Step 10: Complete Held-Out Inference.
