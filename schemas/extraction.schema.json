@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document-level invoice extraction",
+  "description": "One JSONL record per PDF. All selected fields are required and contain a string or null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "filename",
+    "fileurl",
+    "fields"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{4,}$"
+    },
+    "filename": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{4,}\\.pdf$"
+    },
+    "fileurl": {
+      "type": "string",
+      "pattern": "^https://ucsf-idl-dataset\\.s3\\.amazonaws\\.com/"
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due",
+        "purchase_order"
+      ],
+      "properties": {
+        "invoice_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "invoice_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "total_amount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "amount_due": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "purchase_order": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

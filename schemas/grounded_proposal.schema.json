@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grounded invoice field proposal",
+  "description": "One retained field occurrence with original page-image pixel coordinates in xyxy order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal_id",
+    "document_id",
+    "dataset_split",
+    "method",
+    "field",
+    "value",
+    "raw_text",
+    "normalized_text",
+    "page_number",
+    "bbox",
+    "image_width",
+    "image_height",
+    "confidence",
+    "model_version",
+    "rule_version",
+    "source_prediction_path",
+    "source_record_index",
+    "source_field_index",
+    "post_evaluation_extension",
+    "original_evaluation_scope"
+  ],
+  "properties": {
+    "proposal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{4,}$"
+    },
+    "dataset_split": {
+      "enum": [
+        "development",
+        "test"
+      ]
+    },
+    "method": {
+      "enum": [
+        "baseline",
+        "improved"
+      ]
+    },
+    "field": {
+      "enum": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due",
+        "purchase_order"
+      ]
+    },
+    "value": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raw_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalized_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "image_width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "image_height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_prediction_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_record_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_field_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "post_evaluation_extension": {
+      "type": "boolean"
+    },
+    "original_evaluation_scope": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "post_evaluation_extension": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "page_number": {
+            "minimum": 2
+          },
+          "original_evaluation_scope": {
+            "const": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "page_number": {
+            "const": 1
+          },
+          "original_evaluation_scope": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

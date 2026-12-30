@@ -3117,3 +3117,324 @@ Next: generate assignment-required document-level
 extraction JSONL files and grounded field proposal exports,
 preserving page provenance and the distinction between
 scored and unscored predictions.
+
+## Step 12.4 — Mandatory Submission Extraction Artifacts
+
+**Date:** 30 December 2026  
+**Status:** Completed
+
+### 12.4.1 — Submission Format Requirements
+
+The assignment requires document-level extraction JSONL files and separate grounded field proposals containing extracted values, page numbers, bounding boxes, image dimensions, and implementation provenance.
+
+The existing internal prediction format was retained without modification. A separate submission export layer was implemented to satisfy the required external data contracts.
+
+The export layer operates exclusively on previously generated predictions and verified metadata. It does not execute OCR, access ground-truth annotations, or modify extraction rules.
+
+### 12.4.2 — Source URL Recovery and Verification
+
+The original INV-CDIP repository and Windows download script were inspected to recover the actual PDF source URL construction rule.
+
+Dataset repository:
+
+`https://github.com/salesforce/inv-cdip`
+
+Upstream repository commit:
+
+`80a7c2cfb6838f4a02d04257444b528837d6fda9`
+
+The original source document identifiers were compared with the local dataset identifiers and image metadata.
+
+Results:
+
+- Original source identifiers: 350
+- Local document identifiers: 350
+- Unique source URLs: 350
+- Missing identifiers: 0
+- Unexpected identifiers: 0
+- Total document pages: 541
+
+The recovered source URLs follow the original download rule:
+
+`https://ucsf-idl-dataset.s3.amazonaws.com/{prefix}/{document_id}/{filename}`
+
+The prefix consists of the first four characters of the document identifier separated by forward slashes.
+
+Source URLs were verified against the original downloader and metadata. Live network availability was not tested during submission preparation.
+
+### 12.4.3 — Chosen Fields and Submission Schemas
+
+The original five selected invoice fields were preserved:
+
+- invoice_date
+- invoice_number
+- total_amount
+- amount_due
+- purchase_order
+
+The field selection rationale, development coverage, aliases, and document-level aggregation policy were recorded in:
+
+`artifacts/chosen_fields.json`
+
+The following JSON Schema Draft 2020-12 contracts were created:
+
+- `schemas/extraction.schema.json`
+- `schemas/grounded_proposal.schema.json`
+
+The document extraction schema requires one record per PDF containing the document identifier, filename, actual source URL, and all five selected fields.
+
+Field values are represented as nonempty strings or null.
+
+The grounded proposal schema preserves individual extracted occurrences, including raw and normalized values, page number, bounding box, image dimensions, confidence, implementation version, and source prediction references.
+
+### 12.4.4 — Deterministic Document-Level Aggregation
+
+A deterministic aggregation policy was introduced to convert multiple grounded field occurrences into one document-level value per selected field.
+
+The selection priorities are:
+
+1. Prefer candidates containing a nonempty normalized value.
+2. Prefer candidates from the original first page.
+3. Prefer higher available confidence.
+4. Prefer the earlier page.
+5. Prefer the uppermost bounding-box position.
+6. Prefer the leftmost bounding-box position.
+7. Resolve remaining ties using the lexicographically smallest proposal identifier.
+
+The normalized value is used when available; otherwise, the raw extracted value is retained.
+
+Fields without candidates are represented as null.
+
+All original grounded occurrences are preserved separately. The aggregation policy does not invent values, perform arithmetic reconstruction, merge total amount with amount due, or discard alternative grounded occurrences.
+
+This policy was introduced during submission preparation and has not been independently scored against ground truth.
+
+### 12.4.5 — Implementation
+
+The following implementation files were created:
+
+- `src/prepare_submission_metadata.py`
+- `src/export_submission.py`
+- `src/validate_submission_exports.py`
+- `tests/test_export_submission.py`
+
+The metadata preparation script generates the chosen-field artifact, source URL mapping, and submission schemas.
+
+The submission exporter combines the original first-page predictions with the separately frozen additional-page extraction outputs.
+
+The exporter preserves source prediction paths, source record indices, source field indices, original page dimensions, and deterministic proposal identifiers.
+
+Additional-page proposals are explicitly marked as belonging to the post-evaluation extension.
+
+Separate page processing logs and document selection provenance records were generated.
+
+Input and output fingerprints are recorded in the export manifest. Existing finalized artifacts cannot be overwritten.
+
+### 12.4.6 — Automated Testing
+
+The dedicated submission exporter test suite contained 127 tests.
+
+All 127 dedicated tests passed.
+
+An initial full regression invocation encountered duplicate test discovery because historical source inspection directories contained copies of existing test modules.
+
+The duplicate directories contained 16 and 19 copied test files respectively.
+
+The issue was resolved by explicitly restricting pytest discovery to the authoritative `tests/` directory.
+
+No frozen configuration, dependency, or existing test implementation was modified.
+
+Final regression command:
+
+```powershell
+uv run pytest .\tests -q
+```
+
+Final regression result:
+
+- Tests passed: 882
+- Subtests passed: 21
+- Failed tests: 0
+- Execution time: 18.41 seconds
+
+### 12.4.7 — Submission Artifact Generation
+
+Generation command:
+
+```powershell
+uv run python .\src\export_submission.py --apply
+```
+
+The export completed successfully.
+
+| Dataset | Method | Extraction records | Grounded proposals | Page logs |
+|---|---|---:|---:|---:|
+| Development | Baseline | 200 | 577 | 310 |
+| Development | Improved | 200 | 750 | 310 |
+| Test | Baseline | 150 | 428 | 231 |
+| Test | Improved | 150 | 612 | 231 |
+| Total | | 700 | 2367 | 1082 |
+
+The 2367 grounded proposals consist of 1820 original first-page occurrences and 547 additional-page occurrences.
+
+The following output categories were generated:
+
+- Four document extraction JSONL files.
+- Four grounded proposal JSONL files.
+- Four page processing log JSONL files.
+- Four document selection provenance JSONL files.
+- One export manifest.
+
+The previously generated source URL mapping was preserved.
+
+All 1082 method-page records had successful processing status.
+
+All 219 registered input fingerprints and all 16 output fingerprints were independently verified.
+
+A repeated export attempt was rejected with exit code 1. All 18 existing submission files remained byte-for-byte unchanged.
+
+### 12.4.8 — Independent Semantic Validation
+
+A separate validator was implemented without importing the submission exporter.
+
+Validation commands:
+
+```powershell
+uv run python .\src\validate_submission_exports.py
+
+uv run python .\src\validate_submission_exports.py --write-report
+```
+
+The validator independently checked:
+
+- JSON Schema compliance.
+- Frozen dataset membership.
+- Complete document and page coverage.
+- Source URL and filename correspondence.
+- Source occurrence preservation.
+- Raw and normalized value correspondence.
+- Bounding-box coordinates and page dimensions.
+- Deterministic proposal identifiers.
+- Implementation version provenance.
+- Page processing status and source references.
+- Document aggregation policy.
+- Selected proposal identifiers.
+- Null-field accounting.
+- Input and output fingerprints.
+
+Both read-only validation and permanent report generation passed.
+
+| Validation metric | Result |
+|---|---:|
+| Unique documents | 350 |
+| Unique pages | 541 |
+| Source URLs verified | 350 |
+| Extraction records | 700 |
+| Grounded proposals | 2367 |
+| Unique proposal identifiers | 2367 |
+| Source occurrences verified | 2367 |
+| Page processing logs | 1082 |
+| Selection provenance records | 700 |
+| Document field slots | 3500 |
+| Selected values | 1686 |
+| Null values | 1814 |
+| Additional-page selected values | 64 |
+| Input fingerprints verified | 219 |
+| Output fingerprints verified | 16 |
+
+The permanent validation report is:
+
+`artifacts/submission/validation_report_v1.json`
+
+Report size: 42139 bytes.
+
+Report SHA256:
+
+`bd624a0b0d3375f340935033dabc19eda097a68c7eb43a944c53f963a3440307`
+
+Export manifest SHA256:
+
+`439d1f4e20f402a7300e8d5d7e842322c235211817b1df8831acc89acae5b969`
+
+Independent validator SHA256:
+
+`1ec65121cb7adbc36450a2244010206629a095da290925122fa463cc0d427462`
+
+A repeated validation report generation attempt was rejected with exit code 1. The original validation report fingerprint remained unchanged.
+
+### 12.4.9 — Final Submission Extraction Statistics
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Documents | 350 | 350 |
+| Pages covered | 541 | 541 |
+| Original first-page proposals | 772 | 1048 |
+| Additional-page proposals | 233 | 314 |
+| Total grounded proposals | 1005 | 1362 |
+| Selected document-level values | 806 | 880 |
+| Null field slots | 944 | 870 |
+| Documents without selected values | 20 | 11 |
+| Additional-page selected values | 34 | 30 |
+
+The improved method generated 357 more grounded proposals, representing a 35.52% increase in proposal volume.
+
+The improved method populated 74 additional document-level field slots, representing a 9.18% relative increase in selected values.
+
+Document-level field availability increased from 46.06% to 50.29%.
+
+These statistics describe prediction volume and availability, not independently measured extraction accuracy.
+
+### 12.4.10 — Final Artifact Inventory
+
+The submission directory contains 19 files:
+
+- 4 extraction JSONL files.
+- 4 grounded proposal JSONL files.
+- 4 processing log JSONL files.
+- 4 selection provenance JSONL files.
+- `source_urls.json`
+- `export_manifest_v1.json`
+- `validation_report_v1.json`
+
+All four JSONL categories contain the following dataset-method combinations:
+
+- `development_baseline.jsonl`
+- `development_improved.jsonl`
+- `test_baseline.jsonl`
+- `test_improved.jsonl`
+
+The original held-out evaluation guard passed after export generation, independent validation, overwrite protection checks, and regression testing.
+
+The original pipeline freeze and additional-page extension freeze remained unchanged.
+
+No previously tracked implementation files or dependencies were modified during submission export preparation.
+
+### Decisions, Observations, and Limitations
+
+The submission export was implemented as a separate compatibility and provenance layer rather than changing the frozen extraction pipeline.
+
+The independent validator verifies semantic correspondence to existing predictions. It does not establish whether the extracted values are correct against invoice ground truth.
+
+The original held-out evaluation remains restricted to first-page annotations and predictions.
+
+The additional-page extraction extension was implemented after the original held-out evaluation. Although all 541 pages are now covered, the extension cannot retroactively satisfy the original requirement to freeze the complete all-page pipeline before held-out evaluation.
+
+Additional-page predictions and document-level aggregation remain unscored.
+
+Null values indicate that no candidate was selected; they do not establish verified field absence.
+
+Source URL construction was verified against the original download rule, but current network availability was not tested.
+
+The independent validator passed against the complete generated dataset. Dedicated unit tests for the new independent validator were not added in this step; the 882 regression tests include the 127 dedicated exporter tests.
+
+No OCR was executed, no ground-truth annotations were accessed, and no prediction tuning was performed during submission export preparation or validation.
+
+### Next Steps
+
+- Produce Label Studio review change records and captioned evidence.
+- Complete the final data contracts documentation.
+- Prepare reproducible Jupytext exploration scripts.
+- Organize authentic coding-agent traces and process logs.
+- Complete the README and architecture documentation.
+- Package and verify the public GitHub submission.
+- Prepare the live Zoom demonstration and recording evidence.

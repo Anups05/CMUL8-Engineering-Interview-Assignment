@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "selection_status": "finalized",
+  "selection_dataset": "development",
+  "development_document_count": 200,
+  "selected_field_count": 5,
+  "selected_fields": [
+    "invoice_date",
+    "invoice_number",
+    "total_amount",
+    "amount_due",
+    "purchase_order"
+  ],
+  "excluded_fields": [
+    "total_tax",
+    "due_date"
+  ],
+  "fields": {
+    "invoice_date": {
+      "description": "Date on which the invoice was issued",
+      "data_type": "date",
+      "development_documents": 196,
+      "development_coverage_percentage": 98.0,
+      "selection_reason": "Identifies the invoice issue date and supports accounting and chronological analysis.",
+      "key_aliases": [
+        "invoice date",
+        "date of invoice",
+        "date of inv",
+        "inv date",
+        "billing date",
+        "date"
+      ]
+    },
+    "invoice_number": {
+      "description": "Identifier assigned to the invoice",
+      "data_type": "identifier",
+      "development_documents": 190,
+      "development_coverage_percentage": 95.0,
+      "selection_reason": "Provides the primary invoice identifier for record matching and reconciliation.",
+      "key_aliases": [
+        "invoice number",
+        "invoice no",
+        "invoice #",
+        "invoice num",
+        "inv no",
+        "inv #",
+        "invoice"
+      ]
+    },
+    "total_amount": {
+      "description": "Amount explicitly identified as the invoice total according to the dataset labeling convention",
+      "data_type": "monetary_amount",
+      "development_documents": 116,
+      "development_coverage_percentage": 58.0,
+      "selection_reason": "Captures the explicitly stated invoice total.",
+      "key_aliases": [
+        "invoice total",
+        "total invoice amount",
+        "invoice amount",
+        "total amount",
+        "grand total",
+        "total cost",
+        "total this job",
+        "totals",
+        "total"
+      ]
+    },
+    "amount_due": {
+      "description": "Amount explicitly identified as payable or outstanding",
+      "data_type": "monetary_amount",
+      "development_documents": 94,
+      "development_coverage_percentage": 47.0,
+      "selection_reason": "Captures the explicitly stated payable amount without assuming it equals the invoice total.",
+      "key_aliases": [
+        "amount due",
+        "total due",
+        "balance due",
+        "amount payable",
+        "please pay this amount",
+        "net amount due"
+      ]
+    },
+    "purchase_order": {
+      "description": "Customer purchase order or order reference number",
+      "data_type": "identifier",
+      "development_documents": 44,
+      "development_coverage_percentage": 22.0,
+      "selection_reason": "Links invoices to purchasing and order records.",
+      "key_aliases": [
+        "purchase order",
+        "purchase order number",
+        "purchase order no",
+        "po number",
+        "po no",
+        "p.o. #",
+        "customer po",
+        "your order number",
+        "your order no"
+      ]
+    }
+  },
+  "selection_rationale": "The five fields with the highest valid document coverage in the frozen development split were selected to satisfy the minimum field requirement while controlling implementation and review complexity.",
+  "coverage_statistics_source": "reports/development_annotation_analysis.json",
+  "coverage_statistics_semantically_corrected": false,
+  "field_config_path": "schemas/field_config.json",
+  "field_config_sha256": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+  "original_extraction_policy": {
+    "preserve_raw_text": true,
+    "require_value_bounding_box": true,
+    "allow_missing_fields": true,
+    "allow_multiple_occurrences": true,
+    "invent_missing_values": false,
+    "derive_missing_values_by_arithmetic": false,
+    "merge_total_amount_and_amount_due": false
+  },
+  "document_level_selection_policy": {
+    "policy_version": "1.0",
+    "purpose": "document_level_submission_packaging",
+    "post_evaluation_policy": true,
+    "accuracy_validated": false,
+    "ranking_priority": [
+      "nonempty_normalized_value",
+      "original_first_page",
+      "higher_available_confidence",
+      "earlier_page_number",
+      "top_to_bottom_left_to_right",
+      "lexicographic_proposal_id"
+    ],
+    "missing_confidence_rank": -1,
+    "missing_value": null,
+    "raw_text_fallback": true,
+    "preserve_all_grounded_occurrences": true,
+    "derive_missing_values": false,
+    "merge_total_and_amount_due": false,
+    "original_evaluation_unchanged": true
+  },
+  "test_annotations_used_for_selection": false,
+  "artifact_created_post_evaluation": true,
+  "original_field_selection_unchanged": true
+}
