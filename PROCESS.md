@@ -8,7 +8,7 @@ The objective is to develop a baseline extraction method, implement an improved 
 
 The pipeline is designed to extract structured invoice values together with their corresponding bounding boxes while maintaining consistent data contracts, reproducible experiments and strict separation between development and test data.
 
-## Step 1 — Project Initialization
+## Step 1 â€” Project Initialization
 
 ### Objective
 
@@ -58,7 +58,7 @@ uv.lock
 
 The project environment and repository structure were established successfully.
 
-## Step 2 — Dataset Acquisition
+## Step 2 â€” Dataset Acquisition
 
 ### Objective
 
@@ -105,7 +105,7 @@ Dataset files are maintained locally and excluded from the public repository. Us
 
 All 350 required invoice documents and corresponding annotation files were acquired.
 
-## Step 3 — Dataset Preparation and Validation
+## Step 3 â€” Dataset Preparation and Validation
 
 ### Objective
 
@@ -170,7 +170,7 @@ PNG was selected as a lossless image representation suitable for OCR, visual ins
 
 All 350 documents were successfully prepared and validated.
 
-## Step 4 — Duplicate Analysis and Frozen Dataset Split
+## Step 4 â€” Duplicate Analysis and Frozen Dataset Split
 
 ### Objective
 
@@ -258,7 +258,7 @@ Page-count distribution was used as a balancing criterion. Vendor distribution a
 
 A reproducible split containing 200 development documents and 150 held-out test documents was established.
 
-## Step 5 — Development Annotation Analysis and Data Contracts
+## Step 5 â€” Development Annotation Analysis and Data Contracts
 
 ### Objective
 
@@ -614,7 +614,7 @@ Relevant development traces should be retained in a sanitized form without expos
 - No baseline or improved extraction performance results are available at this stage.
 
 
-## Step 6 — Baseline OCR, Extraction and Evaluation
+## Step 6 â€” Baseline OCR, Extraction and Evaluation
 
 ### Objective
 
@@ -697,7 +697,7 @@ The original AI-assisted review, category mappings, review provenance and initia
 
 The baseline implementation and development failure analysis are complete. The next phase will implement and evaluate an improved extraction method using the same development dataset and evaluation contract.
 
-## Step 7 — Improved Extraction Approach
+## Step 7 â€” Improved Extraction Approach
 
 ### 7.1 Objective
 
@@ -1077,7 +1077,7 @@ Step 7 implementation, development evaluation, ablation experiments, configurati
 
 The next stage is human annotation review using Label Studio, followed by final extraction freeze and held-out test inference.
 
-## Step 8 — Human-in-the-Loop Annotation Review
+## Step 8 â€” Human-in-the-Loop Annotation Review
 
 ### 8.1 Objective
 
@@ -1368,7 +1368,7 @@ The integrated field-policy extraction approach remains selected for the final a
 
 
 
-## Step 9 — Final Pipeline Freeze and Held-Out Inference Preparation
+## Step 9 â€” Final Pipeline Freeze and Held-Out Inference Preparation
 
 ### 9.1 Objective
 
@@ -1872,7 +1872,7 @@ controlled inference.
 The next step is Step 10: Complete Held-Out Inference.
 
 
-## Step 10 — Complete Held-Out Inference
+## Step 10 â€” Complete Held-Out Inference
 
 ### 10.1 Objective
 
@@ -2226,7 +2226,7 @@ Evaluation and Error Analysis.
 
 ---
 
-## Step 11 — Final Held-Out Evaluation and Error Analysis
+## Step 11 â€” Final Held-Out Evaluation and Error Analysis
 
 ### 11.1 Objective
 
@@ -2819,7 +2819,7 @@ The main project dependency files were not modified.
 
 No new annotation access, OCR execution, evaluation execution or prediction tuning was performed during visualization.
 
-###### 11.11 Final Regression Testing and Integrity Verification
+### 11.11 Final Regression Testing and Integrity Verification
 
 Final regression test command:
 
@@ -2901,3 +2901,219 @@ No post-test prediction tuning was performed.
 The final pipeline freeze, finalized predictions and protected experimental artifacts remain unchanged.
 
 The next step is Step 12: Final Documentation, Reproducibility and Submission Packaging.
+
+
+## Step 12.3 — Complete Multi-Page Extraction Coverage Extension
+
+### Objective
+
+Complete extraction coverage across every page of all 350
+invoices while preserving the original frozen extraction
+experiment and held-out evaluation results.
+
+### Dataset Coverage Audit
+
+The submission audit identified that the original extraction
+and evaluation pipelines processed only the first page of
+each invoice, although all PDF pages had already been rendered.
+
+| Dataset | Documents | Single-page documents | Multi-page documents | Total pages | Additional pages |
+|---|---:|---:|---:|---:|---:|
+| Development | 200 | 159 | 41 | 310 | 110 |
+| Held-out test | 150 | 117 | 33 | 231 | 81 |
+| Total | 350 | 276 | 74 | 541 | 191 |
+
+### Implementation Decision
+
+A separate post-evaluation page coverage extension was
+implemented rather than modifying the original frozen
+extraction pipeline. Existing OCR, candidate generation,
+scoring, field-specific selection and bounding-box refinement
+logic were reused without additional accuracy tuning.
+
+The extension restores actual PDF page numbers after
+page-local extraction, validates field coordinates, retains
+repeated occurrences and records explicit provenance for
+unscored additional-page predictions.
+
+### Implementation and Verification
+
+- src/additional_page_extractor.py: additional-page extraction,
+  validation, authorization and extension freezing.
+- src/verify_additional_page_equivalence.py: first-page
+  equivalence checks against original development predictions.
+- tests/test_additional_page_extractor.py: 68 dedicated tests.
+- src/verify_complete_page_coverage.py: consolidated document
+  and page coverage verification.
+- Eight equivalence comparisons passed across four development
+  documents, covering 23 original field records.
+- Additional test extraction was blocked until the extension
+  freeze was created.
+
+### Additional Development Extraction
+
+Run ID: additional_dev_v1
+
+Command:
+
+    uv run python src/additional_page_extractor.py run --split development --run-id additional_dev_v1 --apply
+
+All 110 additional development pages were processed
+successfully by both methods. Baseline produced 141 field
+proposals and improved extraction produced 172.
+
+All 220 method-page records were successful, with zero
+partial or failed records. All 112 output fingerprints
+were verified.
+
+### Extension Freeze
+
+Command:
+
+    uv run python src/additional_page_extractor.py freeze --development-run-id additional_dev_v1
+
+Freeze artifact:
+artifacts/page_coverage_extension/extension_freeze_v1.json
+
+Freeze SHA256:
+93aca95ff45ea7a7a14077de63a2b894566a69c4efe96eab38e01e838019812a
+
+Implementation SHA256:
+078cb6422ab56a3b15504ed6ebeeb366600460df8b68a3d11afefca56c1cee30
+
+Freeze commit:
+aa81bfff715685ef38f6a060c5bfa92fab5b6a98
+
+The extension implementation and freeze manifest were
+committed before additional test inference. Freeze overwrite
+protection and test preflight authorization passed.
+
+### Additional Held-Out Extraction
+
+Run ID: additional_test_v1
+
+Command:
+
+    uv run python src/additional_page_extractor.py run --split test --run-id additional_test_v1 --apply
+
+All 81 additional test pages were processed successfully
+by both methods in 144.610952 seconds.
+
+Baseline produced 92 field proposals and improved extraction
+produced 142. All 162 method-page records were successful,
+with zero partial or failed records. All 83 output
+fingerprints were verified.
+
+### Complete Extraction Results
+
+| Scope | Pages | Baseline proposals | Improved proposals |
+|---|---:|---:|---:|
+| Development first pages | 200 | 436 | 578 |
+| Additional development pages | 110 | 141 | 172 |
+| Complete development | 310 | 577 | 750 |
+| Test first pages | 150 | 336 | 470 |
+| Additional test pages | 81 | 92 | 142 |
+| Complete test | 231 | 428 | 612 |
+| Entire dataset | 541 | 1005 | 1362 |
+
+| Field | Baseline proposals | Improved proposals |
+|---|---:|---:|
+| Invoice number | 312 | 453 |
+| Invoice date | 244 | 348 |
+| Total amount | 175 | 210 |
+| Amount due | 98 | 112 |
+| Purchase order | 176 | 239 |
+| Total | 1005 | 1362 |
+
+Baseline produced fields on 451 pages, while improved
+extraction produced fields on 467 pages.
+
+Both methods successfully processed all 541 pages.
+
+The improved method produced 357 additional proposals,
+representing a 35.52% increase in extraction volume,
+not a measured accuracy improvement.
+
+### Consolidated Coverage Verification
+
+Commands:
+
+    uv run python src/verify_complete_page_coverage.py
+    uv run python src/verify_complete_page_coverage.py --write-report
+
+Report:
+reports/page_coverage_extension/complete_page_coverage_v1.json
+
+Report SHA256:
+f14ec774711f03a0b7b06bfa261452a091ee641e2a2f4882ffe43e5801565089
+
+Verified results:
+
+- 350 unique documents.
+- 541 unique pages.
+- 1082 successful method-page records.
+- 203 directly registered input fingerprints verified.
+- Complete document and page coverage.
+- No duplicate page records within a method.
+- Original experiment unchanged.
+- No OCR rerun or ground-truth access during verification.
+- Report overwrite protection passed.
+
+### Final Regression and Integrity Checks
+
+Command:
+
+    uv run python -m pytest tests -q --tb=short
+
+Result:
+755 tests passed, 21 subtests passed in 19.18 seconds.
+
+Command:
+
+    uv run python src/held_out_evaluation_guard.py
+
+Result:
+EVALUATION AUTHORIZATION: PASSED.
+
+Original final pipeline freeze SHA256:
+5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f
+
+Both freeze fingerprints remained unchanged.
+No project dependency modifications were made.
+
+### Limitations and Scope Disclosure
+
+The original development and held-out accuracy evaluations
+were first-page-only experiments. The additional 191 pages
+were processed after the original held-out evaluation
+and remain unscored.
+
+The original held-out joint F1 scores of 36.14% for baseline
+and 46.68% for improved extraction are preserved and must
+not be represented as all-page accuracy metrics.
+
+The extension did not use original annotations or perform
+additional prediction tuning.
+
+Although its implementation was frozen before additional
+test inference, this does not retroactively satisfy the
+original assignment requirement to freeze an all-page
+pipeline before initial held-out inference and evaluation.
+
+Complete page coverage establishes processing completeness,
+not extraction correctness. Empty successful pages are
+retained, and repeated field proposals are not interpreted
+as distinct correct values.
+
+### Outcome and Next Steps
+
+Step 12.3 completed on 30 December 2026.
+
+Complete extraction coverage was established across all
+350 invoices and 541 pages. The original evaluation
+experiment remains unchanged.
+
+Next: generate assignment-required document-level
+extraction JSONL files and grounded field proposal exports,
+preserving page provenance and the distinction between
+scored and unscored predictions.
