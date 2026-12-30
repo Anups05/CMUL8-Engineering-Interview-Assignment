@@ -3439,3 +3439,167 @@ No OCR was executed, no ground-truth annotations were accessed, and no predictio
 - Complete the README and architecture documentation.
 - Package and verify the public GitHub submission.
 - Prepare the live Zoom demonstration and recording evidence.
+
+## Step 12.4.11 — Git Byte-Level Reproducibility Correction
+
+**Date:** 30 December 2026
+
+### Objective
+
+Ensure that fingerprint-protected experiment files retain their exact original bytes when committed to Git and subsequently checked out.
+
+The experiment uses SHA256 fingerprints to protect frozen source code, configurations, predictions, evaluation artifacts, and OCR caches. Git line-ending conversion can invalidate these fingerprints without changing the logical contents of a file.
+
+### Initial Reproducibility Issue
+
+The repository was configured with `core.autocrlf=true` and a default `text=auto` Git attribute.
+
+An initial comparison of local files against committed Git blobs identified three Python source files with different byte-level fingerprints.
+
+A subsequent submission artifact audit verified 238 local fingerprints and identified nine tracked files affected by line-ending normalization.
+
+All differences were confirmed to be exclusively related to CRLF and LF line endings.
+
+No original local fingerprint mismatches or non-line-ending content differences were identified.
+
+### Implementation
+
+A dedicated reproducibility utility was implemented:
+
+`src/preserve_protected_bytes.py`
+
+The utility supports:
+
+- Read-only protected-file auditing.
+- Windows and POSIX manifest path normalization.
+- Deduplication of canonical repository-relative paths.
+- Conflicting fingerprint detection.
+- Exact local SHA256 verification.
+- Path-specific Git attribute configuration.
+- Direct staging of original file bytes without Git text conversion.
+- Git index fingerprint verification.
+- Committed Git blob fingerprint verification.
+- Restoration of attributes and staged entries if preservation fails.
+
+The utility registers fingerprints from the original final pipeline freeze, additional-page extension freeze, submission export manifest, and independent submission validation report.
+
+### Initial Implementation Blocker
+
+Version 1.0 incorrectly rejected Windows-style backslash-separated paths stored in earlier experiment manifests.
+
+The read-only audit, apply operation, and staged verification stopped during fingerprint registration.
+
+No protected files were modified.
+
+Version 1.1 corrected this issue by normalizing Windows and POSIX paths before fingerprint registration.
+
+Thirteen targeted path compatibility checks passed, including valid relative paths and rejection of absolute paths, traversal paths, drive-relative paths, and unsupported wildcard paths.
+
+### Expanded Protected-File Audit
+
+The corrected utility identified 521 unique protected files after combining and deduplicating the registered fingerprint groups.
+
+| Verification metric | Before correction | After correction |
+|---|---:|---:|
+| Registered protected files | 521 | 521 |
+| Verified local fingerprints | 521 | 521 |
+| Tracked protected files | 101 | 101 |
+| Exact tracked byte matches | 28 | 101 |
+| Line-ending mismatches | 73 | 0 |
+| Other content mismatches | 0 | 0 |
+| Untracked protected files | 420 | 420 |
+
+All 521 local fingerprints matched their original registered values.
+
+### Exact-Byte Preservation
+
+The following command applied the correction:
+
+```powershell
+uv run python .\src\preserve_protected_bytes.py --apply
+```
+
+The existing `.gitattributes` file was extended with path-specific `-text` attributes for all 521 protected files.
+
+The original raw bytes of 73 affected tracked files were stored directly in Git objects using Git's unfiltered object-writing mechanism.
+
+The corresponding Git index entries were updated while preserving their existing file modes.
+
+Results:
+
+- Protected paths configured: 521
+- Tracked files repaired: 73
+- Files staged by preservation utility: 74
+- Protected local files modified: 0
+- Previously untracked artifacts staged: 0
+
+The 74 staged files consisted of the 73 byte-preservation repairs and the `.gitattributes` update.
+
+### Independent Staged Verification
+
+Verification command:
+
+```powershell
+uv run python .\src\preserve_protected_bytes.py --verify-staged
+```
+
+Results:
+
+- Local fingerprints verified: 521
+- Exact-byte Git attributes verified: 521
+- Exact tracked Git index matches: 101
+- Remaining line-ending mismatches: 0
+- Other content mismatches: 0
+- Verification passed: True
+
+The three initially affected submission Python files were independently confirmed to have CRLF line endings in both the Git index and working tree, with Git text conversion disabled.
+
+### Original Experiment Integrity
+
+The held-out evaluation guard passed after the Git correction.
+
+The independent submission validator also passed, confirming:
+
+- Unique documents: 350
+- Unique pages: 541
+- Grounded proposals: 2367
+- Document field slots: 3500
+- Submission input fingerprints verified: 219
+- Submission output fingerprints verified: 16
+- Original experiment unchanged: True
+
+The original final pipeline freeze fingerprint remained:
+
+`5bc262be0cfc425a14906782800a5f699e43d4ee84d8bf1306b97278c027d88f`
+
+The additional-page extension freeze fingerprint remained:
+
+`93aca95ff45ea7a7a14077de63a2b894566a69c4efe96eab38e01e838019812a`
+
+The permanent submission validation report fingerprint remained:
+
+`bd624a0b0d3375f340935033dabc19eda097a68c7eb43a944c53f963a3440307`
+
+No existing freeze, prediction, evaluation report, dependency, or registered SHA256 fingerprint was regenerated.
+
+### Decisions and Limitations
+
+Path-specific Git attributes were chosen instead of changing the global Windows Git configuration.
+
+The correction preserves original experiment bytes rather than weakening the integrity checks or replacing historical fingerprints.
+
+The large staged Git diff reflects line-ending changes, not modifications to extraction logic.
+
+The 420 untracked protected files remain subject to final repository packaging, redistribution permissions, privacy review, and artifact size considerations.
+
+The preservation utility passed targeted path checks and actual repository execution. A dedicated comprehensive unit test suite for this utility was not created.
+
+Complete fresh-clone reproducibility has not yet been established and will be checked during final repository packaging.
+
+The correction does not change the original first-page scoring scope or resolve the previously documented post-evaluation additional-page limitation.
+
+No new OCR, annotation access, extraction tuning, or evaluation was performed.
+
+### Next Step
+
+Complete the Label Studio review change records and captioned evidence in Step 12.5.
