@@ -3717,3 +3717,29 @@ No new OCR, ground-truth evaluation, held-out annotation access, prediction tuni
 The notebook was created retrospectively during submission packaging. It does not represent a contemporaneous exploration notebook created before the original experiments. Historical experiment chronology remains documented in the earlier PROCESS.md sections.
 
 The original frozen extraction pipeline and evaluation results remain unchanged.
+
+## Step 12.8 — AI Agent Trace Documentation
+
+**Date:** 30 December 2026
+
+Documented the AI-assisted engineering workflow in `agent_traces/README.md`.
+
+Requested the official ChatGPT account data export and received confirmation that the export was being prepared.
+
+### Blocker
+
+The official export may take several days to become available, potentially exceeding the assignment deadline.
+
+### Decision
+
+Continue with final repository documentation, artifact packaging and demonstration preparation rather than waiting for the export.
+
+Genuine conversation records remain available in ChatGPT. Manual preservation of original conversation content is an alternative if the official export is delayed.
+
+No synthetic agent traces or fabricated conversation records were generated.
+
+### Status
+
+Agent trace documentation is completed. The genuine JSONL conversation export remains pending.
+
+No extraction code, frozen predictions, evaluation results or dependencies were modified.
