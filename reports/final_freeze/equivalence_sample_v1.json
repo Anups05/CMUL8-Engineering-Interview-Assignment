@@ -1,0 +1,72 @@
+{
+  "report_id": "equivalence_sample_v1",
+  "dataset_split": "development",
+  "document_count": 4,
+  "all_development": false,
+  "baseline_equivalence_passed": true,
+  "spatial_candidate_equivalence_passed": true,
+  "improved_equivalence_passed": true,
+  "development_cache_unchanged": true,
+  "original_extraction_unchanged": true,
+  "held_out_test_accessed": false,
+  "test_annotations_accessed": false,
+  "ground_truth_used": false,
+  "implementation_sha256": {
+    "src/held_out_baseline.py": "cce3e680c766c448262228b1cb959d9630d3f8501146697f6c429aa01ccd6bd9",
+    "src/held_out_enhanced_ocr.py": "b290f4c907a33c1f923f524a3de25a8374f15409f3f004689f659960402483ca",
+    "src/held_out_guard.py": "7dfd3314285c34b3c8bb70e050c7c70eab859d7a72a7b6fd7f145179e8aa020d",
+    "src/held_out_improved.py": "ab294e7d9386514f440fbdf382370e54afae64c710979c466e3fe9878f679a72",
+    "src/held_out_ocr.py": "777e64d23304e27047144d0aa4e86dcf5ab74ac71b676cca063eda5eecc5795d",
+    "src/held_out_spatial.py": "fe1e8f90d51e6c49d1428781f598d44e8c7a31c19b440109a17ab91d9657351f"
+  },
+  "documents": [
+    {
+      "document_id": "fflb0108",
+      "dataset_split": "development",
+      "baseline_candidate_count": 2,
+      "baseline_field_count": 2,
+      "spatial_candidate_count": 6,
+      "improved_field_count": 2,
+      "baseline_equivalent": true,
+      "spatial_equivalent": true,
+      "improved_equivalent": true,
+      "ocr_inputs_unchanged": true
+    },
+    {
+      "document_id": "ffcy0002",
+      "dataset_split": "development",
+      "baseline_candidate_count": 3,
+      "baseline_field_count": 3,
+      "spatial_candidate_count": 6,
+      "improved_field_count": 2,
+      "baseline_equivalent": true,
+      "spatial_equivalent": true,
+      "improved_equivalent": true,
+      "ocr_inputs_unchanged": true
+    },
+    {
+      "document_id": "fklk0189",
+      "dataset_split": "development",
+      "baseline_candidate_count": 2,
+      "baseline_field_count": 2,
+      "spatial_candidate_count": 6,
+      "improved_field_count": 3,
+      "baseline_equivalent": true,
+      "spatial_equivalent": true,
+      "improved_equivalent": true,
+      "ocr_inputs_unchanged": true
+    },
+    {
+      "document_id": "qzmg0129",
+      "dataset_split": "development",
+      "baseline_candidate_count": 6,
+      "baseline_field_count": 3,
+      "spatial_candidate_count": 15,
+      "improved_field_count": 6,
+      "baseline_equivalent": true,
+      "spatial_equivalent": true,
+      "improved_equivalent": true,
+      "ocr_inputs_unchanged": true
+    }
+  ]
+}

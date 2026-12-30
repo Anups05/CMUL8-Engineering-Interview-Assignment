@@ -1,0 +1,1749 @@
+{
+  "version": "1.0",
+  "run_id": "enhanced_ocr_dev_v1",
+  "created_at_utc": "2026-12-28T16:29:10.417936+00:00",
+  "dataset_split": "development",
+  "document_count_requested": 4,
+  "document_count_completed": 4,
+  "document_failures": [],
+  "variant_count_completed": 28,
+  "variant_failure_count": 0,
+  "baseline_cache_files_before": 200,
+  "baseline_cache_files_after": 200,
+  "baseline_cache_unchanged": true,
+  "source_fingerprints": {
+    "enhanced_ocr": "3075ecaf30cb52c3d24f9939270d59f571ded078b24d8c78da5c1c996f7ba9ff",
+    "ocr_engine": "35e2cecb2a48dc94f652f96ed1296ff51584ce6afaa66726a917a1dd24793c53",
+    "image_preprocessing": "d1d39288861516b291185327423687719e66ce15e8a61fe4e3d0361abb6ac2a1",
+    "baseline_extractor": "df7d9573c6d1f5d3c5b57a0236d1aa12e3e706a3c198f8a212770e5c88541712"
+  },
+  "environment": {
+    "python_version": "3.11.6",
+    "pillow_version": "13.0.0",
+    "tesseract_version": "tesseract v5.5.6.20261219",
+    "tesseract_version_details": "tesseract v5.5.6.20261219\r\n leptonica-1.87.0\r\n  libgif 6.1.3 : libjpeg 8d (libjpeg-turbo 3.2.0) : libpng 1.6.59 : libtiff 4.7.2 : zlib 1.3.2 : libwebp 1.6.0 : libopenjp2 2.5.4\r\n Found AVX2\r\n Found AVX\r\n Found FMA\r\n Found SSE4.1\r\n Found libarchive 3.8.11 zlib/1.4 liblzma/5.8.5 bz2lib/1.0.8 liblz4/1.11.1 libzstd/1.6.0 xmllite/system cng/1.0 libb2/system\r\n Found libcurl/8.24.0 Schannel zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.23.3 libssh2/1.11.1 WinLDAP",
+    "tesseract_executable_sha256": "42ed3dd8b7daabf76e08235377090c002b8991a7febe1c4bd894b6cd467d8253",
+    "available_languages": [
+      "eng",
+      "osd"
+    ],
+    "required_language": "eng",
+    "traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "ocr_interface": "Tesseract command-line TSV"
+  },
+  "elapsed_seconds": 11.977564,
+  "documents": [
+    {
+      "document_id": "fflb0108",
+      "dataset_split": "development",
+      "page_number": 1,
+      "variants_attempted": 7,
+      "variants_completed": 7,
+      "variant_failures": [],
+      "baseline_cache_hit": true,
+      "elapsed_seconds": 2.898372,
+      "variants": [
+        {
+          "variant": "control",
+          "status": "completed",
+          "word_count": 129,
+          "character_count": 794,
+          "weighted_confidence": 79.9288,
+          "ocr_runtime_seconds": 0.522541,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.943873
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "2289186",
+              "normalized_text": "2289186",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1318,
+                "ymin": 256,
+                "xmax": 1446,
+                "ymax": 276
+              },
+              "confidence": 0.955024
+            }
+          ]
+        },
+        {
+          "variant": "contrast",
+          "status": "completed",
+          "word_count": 129,
+          "character_count": 794,
+          "weighted_confidence": 79.9288,
+          "ocr_runtime_seconds": 0.430748,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.943873
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "2289186",
+              "normalized_text": "2289186",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1318,
+                "ymin": 256,
+                "xmax": 1446,
+                "ymax": 276
+              },
+              "confidence": 0.955024
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_date",
+                "1989-03-31"
+              ],
+              [
+                "invoice_number",
+                "2289186"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "otsu",
+          "status": "completed",
+          "word_count": 130,
+          "character_count": 788,
+          "weighted_confidence": 77.7797,
+          "ocr_runtime_seconds": 0.337873,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.906936
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "2289186",
+              "normalized_text": "2289186",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1318,
+                "ymin": 256,
+                "xmax": 1446,
+                "ymax": 276
+              },
+              "confidence": 0.953653
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_date",
+                "1989-03-31"
+              ],
+              [
+                "invoice_number",
+                "2289186"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "adaptive",
+          "status": "completed",
+          "word_count": 126,
+          "character_count": 840,
+          "weighted_confidence": 73.7571,
+          "ocr_runtime_seconds": 0.339324,
+          "extracted_field_count": 1,
+          "unique_field_count": 1,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.51601
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_date",
+                "1989-03-31"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [
+              [
+                "invoice_number",
+                "2289186"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sharpen",
+          "status": "completed",
+          "word_count": 131,
+          "character_count": 868,
+          "weighted_confidence": 75.5306,
+          "ocr_runtime_seconds": 0.366528,
+          "extracted_field_count": 1,
+          "unique_field_count": 1,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.814405
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_date",
+                "1989-03-31"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [
+              [
+                "invoice_number",
+                "2289186"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sparse_text",
+          "status": "completed",
+          "word_count": 126,
+          "character_count": 804,
+          "weighted_confidence": 80.9019,
+          "ocr_runtime_seconds": 0.437957,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.95312
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "2289186",
+              "normalized_text": "2289186",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1318,
+                "ymin": 256,
+                "xmax": 1446,
+                "ymax": 276
+              },
+              "confidence": 0.959413
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "21688",
+              "normalized_text": "21688",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 489,
+                "ymin": 286,
+                "xmax": 578,
+                "ymax": 307
+              },
+              "confidence": 0.963899
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_date",
+                "1989-03-31"
+              ],
+              [
+                "invoice_number",
+                "2289186"
+              ]
+            ],
+            "added_values": [
+              [
+                "purchase_order",
+                "21688"
+              ]
+            ],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "uniform_text",
+          "status": "completed",
+          "word_count": 144,
+          "character_count": 851,
+          "weighted_confidence": 70.7923,
+          "ocr_runtime_seconds": 0.398222,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "03/31/89",
+              "normalized_text": "1989-03-31",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1320,
+                "ymin": 288,
+                "xmax": 1465,
+                "ymax": 309
+              },
+              "confidence": 0.904031
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "2289186",
+              "normalized_text": "2289186",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1318,
+                "ymin": 256,
+                "xmax": 1446,
+                "ymax": 276
+              },
+              "confidence": 0.966691
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_date",
+                "1989-03-31"
+              ],
+              [
+                "invoice_number",
+                "2289186"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "ffcy0002",
+      "dataset_split": "development",
+      "page_number": 1,
+      "variants_attempted": 7,
+      "variants_completed": 7,
+      "variant_failures": [],
+      "baseline_cache_hit": true,
+      "elapsed_seconds": 2.640354,
+      "variants": [
+        {
+          "variant": "control",
+          "status": "completed",
+          "word_count": 109,
+          "character_count": 601,
+          "weighted_confidence": 54.6841,
+          "ocr_runtime_seconds": 0.440519,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "17795",
+              "normalized_text": "17795",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1243,
+                "ymin": 276,
+                "xmax": 1313,
+                "ymax": 296
+              },
+              "confidence": 0.959167
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "$15,726.56",
+              "normalized_text": "15726.56",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1337,
+                "ymin": 1303,
+                "xmax": 1481,
+                "ymax": 1327
+              },
+              "confidence": 0.570356
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "ERMS__ 7",
+              "normalized_text": "ERMS__7",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 987,
+                "ymin": 503,
+                "xmax": 1224,
+                "ymax": 546
+              },
+              "confidence": 0.143147
+            }
+          ]
+        },
+        {
+          "variant": "contrast",
+          "status": "completed",
+          "word_count": 109,
+          "character_count": 601,
+          "weighted_confidence": 54.6841,
+          "ocr_runtime_seconds": 0.333414,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "17795",
+              "normalized_text": "17795",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1243,
+                "ymin": 276,
+                "xmax": 1313,
+                "ymax": 296
+              },
+              "confidence": 0.959167
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "$15,726.56",
+              "normalized_text": "15726.56",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1337,
+                "ymin": 1303,
+                "xmax": 1481,
+                "ymax": 1327
+              },
+              "confidence": 0.570356
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "ERMS__ 7",
+              "normalized_text": "ERMS__7",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 987,
+                "ymin": 503,
+                "xmax": 1224,
+                "ymax": 546
+              },
+              "confidence": 0.143147
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "15726.56"
+              ],
+              [
+                "invoice_number",
+                "17795"
+              ],
+              [
+                "purchase_order",
+                "ERMS__7"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "otsu",
+          "status": "completed",
+          "word_count": 114,
+          "character_count": 603,
+          "weighted_confidence": 52.5587,
+          "ocr_runtime_seconds": 0.340251,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "17795",
+              "normalized_text": "17795",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1243,
+                "ymin": 276,
+                "xmax": 1313,
+                "ymax": 296
+              },
+              "confidence": 0.937247
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "$15,726.56",
+              "normalized_text": "15726.56",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1337,
+                "ymin": 1303,
+                "xmax": 1481,
+                "ymax": 1327
+              },
+              "confidence": 0.392024
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "5:",
+              "normalized_text": "5",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 108,
+                "ymin": 509,
+                "xmax": 276,
+                "ymax": 536
+              },
+              "confidence": 0.393163
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "15726.56"
+              ],
+              [
+                "invoice_number",
+                "17795"
+              ]
+            ],
+            "added_values": [
+              [
+                "purchase_order",
+                "5"
+              ]
+            ],
+            "removed_values": [
+              [
+                "purchase_order",
+                "ERMS__7"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "adaptive",
+          "status": "completed",
+          "word_count": 126,
+          "character_count": 722,
+          "weighted_confidence": 49.2492,
+          "ocr_runtime_seconds": 0.363446,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "amount_due",
+              "raw_text": "645,726.56",
+              "normalized_text": "645726.56",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1337,
+                "ymin": 1302,
+                "xmax": 1482,
+                "ymax": 1327
+              },
+              "confidence": 0.468574
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "11000",
+              "normalized_text": "11000",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 306,
+                "ymin": 444,
+                "xmax": 367,
+                "ymax": 474
+              },
+              "confidence": 0.372234
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [],
+            "added_values": [
+              [
+                "amount_due",
+                "645726.56"
+              ],
+              [
+                "purchase_order",
+                "11000"
+              ]
+            ],
+            "removed_values": [
+              [
+                "amount_due",
+                "15726.56"
+              ],
+              [
+                "invoice_number",
+                "17795"
+              ],
+              [
+                "purchase_order",
+                "ERMS__7"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sharpen",
+          "status": "completed",
+          "word_count": 107,
+          "character_count": 655,
+          "weighted_confidence": 53.1741,
+          "ocr_runtime_seconds": 0.317264,
+          "extracted_field_count": 0,
+          "unique_field_count": 0,
+          "fields": [],
+          "comparison": {
+            "unchanged_values": [],
+            "added_values": [],
+            "removed_values": [
+              [
+                "amount_due",
+                "15726.56"
+              ],
+              [
+                "invoice_number",
+                "17795"
+              ],
+              [
+                "purchase_order",
+                "ERMS__7"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sparse_text",
+          "status": "completed",
+          "word_count": 134,
+          "character_count": 764,
+          "weighted_confidence": 52.0975,
+          "ocr_runtime_seconds": 0.409219,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "17795",
+              "normalized_text": "17795",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1243,
+                "ymin": 276,
+                "xmax": 1313,
+                "ymax": 296
+              },
+              "confidence": 0.954862
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "$15,726.56",
+              "normalized_text": "15726.56",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1337,
+                "ymin": 1304,
+                "xmax": 1479,
+                "ymax": 1327
+              },
+              "confidence": 0.827514
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "15726.56"
+              ],
+              [
+                "invoice_number",
+                "17795"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [
+              [
+                "purchase_order",
+                "ERMS__7"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "uniform_text",
+          "status": "completed",
+          "word_count": 120,
+          "character_count": 620,
+          "weighted_confidence": 49.7942,
+          "ocr_runtime_seconds": 0.446814,
+          "extracted_field_count": 1,
+          "unique_field_count": 1,
+          "fields": [
+            {
+              "field_name": "amount_due",
+              "raw_text": "$45,726.58",
+              "normalized_text": "45726.58",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1337,
+                "ymin": 1303,
+                "xmax": 1481,
+                "ymax": 1327
+              },
+              "confidence": 0.343447
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [],
+            "added_values": [
+              [
+                "amount_due",
+                "45726.58"
+              ]
+            ],
+            "removed_values": [
+              [
+                "amount_due",
+                "15726.56"
+              ],
+              [
+                "invoice_number",
+                "17795"
+              ],
+              [
+                "purchase_order",
+                "ERMS__7"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "fklk0189",
+      "dataset_split": "development",
+      "page_number": 1,
+      "variants_attempted": 7,
+      "variants_completed": 7,
+      "variant_failures": [],
+      "baseline_cache_hit": true,
+      "elapsed_seconds": 3.879333,
+      "variants": [
+        {
+          "variant": "control",
+          "status": "completed",
+          "word_count": 286,
+          "character_count": 1845,
+          "weighted_confidence": 72.7018,
+          "ocr_runtime_seconds": 0.674079,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "MNPC/034",
+              "normalized_text": "MNPC/034",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 879,
+                "ymin": 186,
+                "xmax": 961,
+                "ymax": 203
+              },
+              "confidence": 0.439831
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "7280",
+              "normalized_text": "7280.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1232,
+                "ymin": 996,
+                "xmax": 1275,
+                "ymax": 1013
+              },
+              "confidence": 0.905681
+            }
+          ]
+        },
+        {
+          "variant": "contrast",
+          "status": "completed",
+          "word_count": 290,
+          "character_count": 1962,
+          "weighted_confidence": 74.7654,
+          "ocr_runtime_seconds": 0.553983,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "25/07/2000",
+              "normalized_text": "2000-07-25",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 882,
+                "ymin": 240,
+                "xmax": 997,
+                "ymax": 257
+              },
+              "confidence": 0.833218
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "MNPC/034",
+              "normalized_text": "MNPC/034",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 879,
+                "ymin": 186,
+                "xmax": 961,
+                "ymax": 203
+              },
+              "confidence": 0.527662
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "7280",
+              "normalized_text": "7280.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1232,
+                "ymin": 996,
+                "xmax": 1275,
+                "ymax": 1013
+              },
+              "confidence": 0.911052
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_number",
+                "MNPC/034"
+              ],
+              [
+                "total_amount",
+                "7280.00"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_date",
+                "2000-07-25"
+              ]
+            ],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "otsu",
+          "status": "completed",
+          "word_count": 285,
+          "character_count": 1840,
+          "weighted_confidence": 67.3028,
+          "ocr_runtime_seconds": 0.460407,
+          "extracted_field_count": 1,
+          "unique_field_count": 1,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "MPC/034",
+              "normalized_text": "MPC/034",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 879,
+                "ymin": 186,
+                "xmax": 961,
+                "ymax": 203
+              },
+              "confidence": 0.397707
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [],
+            "added_values": [
+              [
+                "invoice_number",
+                "MPC/034"
+              ]
+            ],
+            "removed_values": [
+              [
+                "invoice_number",
+                "MNPC/034"
+              ],
+              [
+                "total_amount",
+                "7280.00"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "adaptive",
+          "status": "completed",
+          "word_count": 297,
+          "character_count": 1945,
+          "weighted_confidence": 62.4169,
+          "ocr_runtime_seconds": 0.561281,
+          "extracted_field_count": 0,
+          "unique_field_count": 0,
+          "fields": [],
+          "comparison": {
+            "unchanged_values": [],
+            "added_values": [],
+            "removed_values": [
+              [
+                "invoice_number",
+                "MNPC/034"
+              ],
+              [
+                "total_amount",
+                "7280.00"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sharpen",
+          "status": "completed",
+          "word_count": 285,
+          "character_count": 1898,
+          "weighted_confidence": 69.6203,
+          "ocr_runtime_seconds": 0.521228,
+          "extracted_field_count": 2,
+          "unique_field_count": 2,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "MPC/034",
+              "normalized_text": "MPC/034",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 879,
+                "ymin": 186,
+                "xmax": 961,
+                "ymax": 203
+              },
+              "confidence": 0.65789
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "7280",
+              "normalized_text": "7280.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1232,
+                "ymin": 996,
+                "xmax": 1276,
+                "ymax": 1013
+              },
+              "confidence": 0.611936
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "total_amount",
+                "7280.00"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_number",
+                "MPC/034"
+              ]
+            ],
+            "removed_values": [
+              [
+                "invoice_number",
+                "MNPC/034"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sparse_text",
+          "status": "completed",
+          "word_count": 293,
+          "character_count": 1944,
+          "weighted_confidence": 77.9199,
+          "ocr_runtime_seconds": 0.585312,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_date",
+              "raw_text": "25/07/2000",
+              "normalized_text": "2000-07-25",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 882,
+                "ymin": 240,
+                "xmax": 997,
+                "ymax": 257
+              },
+              "confidence": 0.95866
+            },
+            {
+              "field_name": "invoice_number",
+              "raw_text": "MNPC/034",
+              "normalized_text": "MNPC/034",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 879,
+                "ymin": 186,
+                "xmax": 961,
+                "ymax": 203
+              },
+              "confidence": 0.439831
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "11864.00",
+              "normalized_text": "11864.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 784,
+                "ymin": 1254,
+                "xmax": 875,
+                "ymax": 1270
+              },
+              "confidence": 0.812048
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "invoice_number",
+                "MNPC/034"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_date",
+                "2000-07-25"
+              ],
+              [
+                "total_amount",
+                "11864.00"
+              ]
+            ],
+            "removed_values": [
+              [
+                "total_amount",
+                "7280.00"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "uniform_text",
+          "status": "completed",
+          "word_count": 301,
+          "character_count": 1852,
+          "weighted_confidence": 74.8717,
+          "ocr_runtime_seconds": 0.529186,
+          "extracted_field_count": 1,
+          "unique_field_count": 1,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "MFC/034",
+              "normalized_text": "MFC/034",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 879,
+                "ymin": 186,
+                "xmax": 961,
+                "ymax": 203
+              },
+              "confidence": 0.69497
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [],
+            "added_values": [
+              [
+                "invoice_number",
+                "MFC/034"
+              ]
+            ],
+            "removed_values": [
+              [
+                "invoice_number",
+                "MNPC/034"
+              ],
+              [
+                "total_amount",
+                "7280.00"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "qzmg0129",
+      "dataset_split": "development",
+      "page_number": 1,
+      "variants_attempted": 7,
+      "variants_completed": 7,
+      "variant_failures": [],
+      "baseline_cache_hit": true,
+      "elapsed_seconds": 2.504134,
+      "variants": [
+        {
+          "variant": "control",
+          "status": "completed",
+          "word_count": 108,
+          "character_count": 721,
+          "weighted_confidence": 82.1827,
+          "ocr_runtime_seconds": 0.386427,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "total_amount",
+              "raw_text": "$ 7,950.00",
+              "normalized_text": "7950.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1022,
+                "ymin": 1319,
+                "xmax": 1190,
+                "ymax": 1349
+              },
+              "confidence": 0.943263
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "7,180.00",
+              "normalized_text": "7180.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1038,
+                "ymin": 1419,
+                "xmax": 1190,
+                "ymax": 1448
+              },
+              "confidence": 0.893359
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "276A",
+              "normalized_text": "276A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 834,
+                "ymax": 851
+              },
+              "confidence": 0.793331
+            }
+          ]
+        },
+        {
+          "variant": "contrast",
+          "status": "completed",
+          "word_count": 108,
+          "character_count": 721,
+          "weighted_confidence": 82.1827,
+          "ocr_runtime_seconds": 0.31717,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "total_amount",
+              "raw_text": "$ 7,950.00",
+              "normalized_text": "7950.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1022,
+                "ymin": 1319,
+                "xmax": 1190,
+                "ymax": 1349
+              },
+              "confidence": 0.943263
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "7,180.00",
+              "normalized_text": "7180.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1038,
+                "ymin": 1419,
+                "xmax": 1190,
+                "ymax": 1448
+              },
+              "confidence": 0.893359
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "276A",
+              "normalized_text": "276A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 834,
+                "ymax": 851
+              },
+              "confidence": 0.793331
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "7180.00"
+              ],
+              [
+                "purchase_order",
+                "276A"
+              ],
+              [
+                "total_amount",
+                "7950.00"
+              ]
+            ],
+            "added_values": [],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "otsu",
+          "status": "completed",
+          "word_count": 108,
+          "character_count": 721,
+          "weighted_confidence": 85.3675,
+          "ocr_runtime_seconds": 0.280282,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "total_amount",
+              "raw_text": "7,950.00",
+              "normalized_text": "7950.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1056,
+                "ymin": 1321,
+                "xmax": 1190,
+                "ymax": 1349
+              },
+              "confidence": 0.872155
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "7,180.00",
+              "normalized_text": "7180.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1059,
+                "ymin": 1419,
+                "xmax": 1190,
+                "ymax": 1448
+              },
+              "confidence": 0.825846
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "216A",
+              "normalized_text": "216A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 834,
+                "ymax": 851
+              },
+              "confidence": 0.77644
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "7180.00"
+              ],
+              [
+                "total_amount",
+                "7950.00"
+              ]
+            ],
+            "added_values": [
+              [
+                "purchase_order",
+                "216A"
+              ]
+            ],
+            "removed_values": [
+              [
+                "purchase_order",
+                "276A"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "adaptive",
+          "status": "completed",
+          "word_count": 123,
+          "character_count": 835,
+          "weighted_confidence": 66.884,
+          "ocr_runtime_seconds": 0.311087,
+          "extracted_field_count": 3,
+          "unique_field_count": 3,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "1543-1",
+              "normalized_text": "1543-1",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 441,
+                "ymin": 892,
+                "xmax": 543,
+                "ymax": 918
+              },
+              "confidence": 0.76825
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "2",
+              "normalized_text": "2.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 806,
+                "ymin": 1338,
+                "xmax": 814,
+                "ymax": 1345
+              },
+              "confidence": 0.266517
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "276A:",
+              "normalized_text": "276A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 837,
+                "ymax": 851
+              },
+              "confidence": 0.877972
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "purchase_order",
+                "276A"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_number",
+                "1543-1"
+              ],
+              [
+                "total_amount",
+                "2.00"
+              ]
+            ],
+            "removed_values": [
+              [
+                "amount_due",
+                "7180.00"
+              ],
+              [
+                "total_amount",
+                "7950.00"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sharpen",
+          "status": "completed",
+          "word_count": 114,
+          "character_count": 799,
+          "weighted_confidence": 68.5103,
+          "ocr_runtime_seconds": 0.313224,
+          "extracted_field_count": 4,
+          "unique_field_count": 4,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "1543-1",
+              "normalized_text": "1543-1",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 441,
+                "ymin": 893,
+                "xmax": 543,
+                "ymax": 918
+              },
+              "confidence": 0.310295
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "7,950.00",
+              "normalized_text": "7950.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1056,
+                "ymin": 1321,
+                "xmax": 1190,
+                "ymax": 1349
+              },
+              "confidence": 0.81099
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "7,180.00",
+              "normalized_text": "7180.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1059,
+                "ymin": 1419,
+                "xmax": 1190,
+                "ymax": 1448
+              },
+              "confidence": 0.878906
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "276A",
+              "normalized_text": "276A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 834,
+                "ymax": 851
+              },
+              "confidence": 0.766531
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "7180.00"
+              ],
+              [
+                "purchase_order",
+                "276A"
+              ],
+              [
+                "total_amount",
+                "7950.00"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_number",
+                "1543-1"
+              ]
+            ],
+            "removed_values": [],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "sparse_text",
+          "status": "completed",
+          "word_count": 115,
+          "character_count": 751,
+          "weighted_confidence": 77.1722,
+          "ocr_runtime_seconds": 0.38222,
+          "extracted_field_count": 4,
+          "unique_field_count": 4,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "1543-1",
+              "normalized_text": "1543-1",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 448,
+                "ymin": 893,
+                "xmax": 542,
+                "ymax": 918
+              },
+              "confidence": 0.863239
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "$ 7,950.00",
+              "normalized_text": "7950.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1022,
+                "ymin": 1319,
+                "xmax": 1190,
+                "ymax": 1349
+              },
+              "confidence": 0.943263
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "7,180.00",
+              "normalized_text": "7180.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1059,
+                "ymin": 1419,
+                "xmax": 1190,
+                "ymax": 1445
+              },
+              "confidence": 0.611605
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "216A",
+              "normalized_text": "216A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 834,
+                "ymax": 851
+              },
+              "confidence": 0.640715
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "7180.00"
+              ],
+              [
+                "total_amount",
+                "7950.00"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_number",
+                "1543-1"
+              ],
+              [
+                "purchase_order",
+                "216A"
+              ]
+            ],
+            "removed_values": [
+              [
+                "purchase_order",
+                "276A"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        },
+        {
+          "variant": "uniform_text",
+          "status": "completed",
+          "word_count": 164,
+          "character_count": 848,
+          "weighted_confidence": 76.9763,
+          "ocr_runtime_seconds": 0.38878,
+          "extracted_field_count": 4,
+          "unique_field_count": 4,
+          "fields": [
+            {
+              "field_name": "invoice_number",
+              "raw_text": "1543-1",
+              "normalized_text": "1543-1",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 441,
+                "ymin": 893,
+                "xmax": 542,
+                "ymax": 918
+              },
+              "confidence": 0.824603
+            },
+            {
+              "field_name": "total_amount",
+              "raw_text": "7,950.00",
+              "normalized_text": "7950.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1056,
+                "ymin": 1321,
+                "xmax": 1190,
+                "ymax": 1349
+              },
+              "confidence": 0.834011
+            },
+            {
+              "field_name": "amount_due",
+              "raw_text": "7,180.00",
+              "normalized_text": "7180.00",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 1059,
+                "ymin": 1419,
+                "xmax": 1190,
+                "ymax": 1448
+              },
+              "confidence": 0.962913
+            },
+            {
+              "field_name": "purchase_order",
+              "raw_text": "216A",
+              "normalized_text": "216A",
+              "page_number": 1,
+              "bbox": {
+                "xmin": 769,
+                "ymin": 826,
+                "xmax": 834,
+                "ymax": 851
+              },
+              "confidence": 0.920643
+            }
+          ],
+          "comparison": {
+            "unchanged_values": [
+              [
+                "amount_due",
+                "7180.00"
+              ],
+              [
+                "total_amount",
+                "7950.00"
+              ]
+            ],
+            "added_values": [
+              [
+                "invoice_number",
+                "1543-1"
+              ],
+              [
+                "purchase_order",
+                "216A"
+              ]
+            ],
+            "removed_values": [
+              [
+                "purchase_order",
+                "276A"
+              ]
+            ],
+            "comparison_is_ground_truth_evaluation": false
+          }
+        }
+      ]
+    }
+  ],
+  "ground_truth_used": false,
+  "held_out_test_accessed": false,
+  "automatic_variant_selection": false
+}

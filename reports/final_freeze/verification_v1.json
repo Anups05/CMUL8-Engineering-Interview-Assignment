@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "report_id": "verification_v1",
+  "created_at_utc": "2026-12-29T15:18:23.334809+00:00",
+  "verification_type": "pre_final_freeze",
+  "dataset_split": "development",
+  "development_document_count": 200,
+  "held_out_document_count": 150,
+  "baseline_equivalence_passed": true,
+  "spatial_candidate_equivalence_passed": true,
+  "improved_equivalence_passed": true,
+  "ocr_adapter_equivalence_passed": true,
+  "held_out_guard_tests_passed": true,
+  "synthetic_batch_integration_passed": true,
+  "full_regression_suite_passed": true,
+  "development_cache_unchanged": true,
+  "original_extraction_unchanged": true,
+  "implementation_unchanged": true,
+  "verification_evidence_unchanged": true,
+  "prefreeze_execution_blocked": true,
+  "tests_passed": 628,
+  "tests_failed": 0,
+  "subtests_passed": 21,
+  "dedicated_tests_passed": 100,
+  "integration_tests_passed": 16,
+  "original_source_fingerprint_count": 56,
+  "approved_dependency_change_count": 2,
+  "development_cache_fingerprint_count": 200,
+  "implementation_fingerprint_count": 14,
+  "implementation_sha256": {
+    "src/held_out_guard.py": "7dfd3314285c34b3c8bb70e050c7c70eab859d7a72a7b6fd7f145179e8aa020d",
+    "src/held_out_ocr.py": "777e64d23304e27047144d0aa4e86dcf5ab74ac71b676cca063eda5eecc5795d",
+    "src/held_out_baseline.py": "cce3e680c766c448262228b1cb959d9630d3f8501146697f6c429aa01ccd6bd9",
+    "src/held_out_enhanced_ocr.py": "b290f4c907a33c1f923f524a3de25a8374f15409f3f004689f659960402483ca",
+    "src/held_out_spatial.py": "fe1e8f90d51e6c49d1428781f598d44e8c7a31c19b440109a17ab91d9657351f",
+    "src/held_out_improved.py": "ab294e7d9386514f440fbdf382370e54afae64c710979c466e3fe9878f679a72",
+    "src/run_held_out.py": "a27ba6816a8a48b5f28b8adb59b2d61a7d867a619b597d9070b528cc93ef8b27",
+    "src/freeze_final_pipeline.py": "7242c2ff1a3a983d42e23b7aaf967cb3a36eb10919724571093e6c043f7d3f97",
+    "src/verify_held_out_equivalence.py": "f8b5f813ed2d054f167666cfac1092ad9dfcf05244cc21cb219a8fc2fc8a107b",
+    "src/verify_held_out_ocr.py": "2b5d6904a190cbdf38bcc5192d3bc59f3d17e7e9359b326736cd863528f5097f",
+    "src/build_verification_report.py": "4238048f7de16316fe6bc0012df6cd608f1c80f885be7c91f1580ba7c866c42f",
+    "tests/test_held_out_guard.py": "411e72a474a60d5f73e1c0bcca5c96818e6bb88ffc279722a3996d497b3833ec",
+    "tests/test_held_out_inference.py": "a30aa00bd191ed54b75525840effb5f3bf529c6ccaa5029d809cd9fa0b19f513",
+    "tests/test_held_out_batch_integration.py": "56d74b2b91716e2191db40564e4be6ae1b16a3175c091e7a425f6972fc4edfec"
+  },
+  "evidence_sha256": {
+    "reports/final_freeze/equivalence_sample_v1.json": "7af2aae2fa16d8adbbfa49da761a0dd88d4394da92e4acf3941ca0f586bac047",
+    "reports/final_freeze/equivalence_full_v1.json": "2143dcd29d72407c55ecb1db10f81f562d7406136fa3d74ecc52a0657b1e4713",
+    "reports/final_freeze/ocr_equivalence_v1.json": "723a2912fe0efa020d19700210850a228c1119aee205d3faddfe363cdd70a306"
+  },
+  "extraction_equivalence": {
+    "sample": {
+      "report_id": "equivalence_sample_v1",
+      "document_count": 4,
+      "all_development": false,
+      "fingerprints_verified": 6,
+      "baseline_equivalence_passed": true,
+      "spatial_candidate_equivalence_passed": true,
+      "improved_equivalence_passed": true,
+      "extraction_counts": {
+        "baseline_candidate_count": 13,
+        "baseline_field_count": 10,
+        "spatial_candidate_count": 33,
+        "improved_field_count": 13
+      }
+    },
+    "full": {
+      "report_id": "equivalence_full_v1",
+      "document_count": 200,
+      "all_development": true,
+      "fingerprints_verified": 6,
+      "baseline_equivalence_passed": true,
+      "spatial_candidate_equivalence_passed": true,
+      "improved_equivalence_passed": true,
+      "extraction_counts": {
+        "baseline_candidate_count": 532,
+        "baseline_field_count": 436,
+        "spatial_candidate_count": 1205,
+        "improved_field_count": 578
+      }
+    }
+  },
+  "ocr_verification": {
+    "report_id": "ocr_equivalence_v1",
+    "document_count": 4,
+    "ocr_equivalence_checks": 8,
+    "cache_checks_passed": 40,
+    "word_counts": {
+      "control": 632,
+      "sparse_text": 668
+    },
+    "fingerprints_verified": 4,
+    "ocr_adapter_equivalence_passed": true,
+    "limitations": [
+      "Four development documents were used.",
+      "Cache records use synthetic test-format identities.",
+      "No real held-out OCR was executed.",
+      "Full adapter authorization and batch orchestration require separate integration tests."
+    ]
+  },
+  "test_execution": {
+    "integration": {
+      "label": "Synthetic batch integration",
+      "command": [
+        "-m",
+        "pytest",
+        "tests/test_held_out_batch_integration.py",
+        "-q",
+        "--color=no"
+      ],
+      "exit_code": 0,
+      "tests_passed": 16,
+      "tests_failed": 0,
+      "subtests_passed": 0,
+      "elapsed_seconds": 14.944589,
+      "passed": true,
+      "output": "................                                                         [100%]\n16 passed in 14.52s"
+    },
+    "dedicated": {
+      "label": "Dedicated held-out safeguards",
+      "command": [
+        "-m",
+        "pytest",
+        "tests/test_held_out_guard.py",
+        "tests/test_held_out_inference.py",
+        "tests/test_held_out_batch_integration.py",
+        "-q",
+        "--color=no"
+      ],
+      "exit_code": 0,
+      "tests_passed": 100,
+      "tests_failed": 0,
+      "subtests_passed": 0,
+      "elapsed_seconds": 13.414044,
+      "passed": true,
+      "output": "........................................................................ [ 72%]\n............................                                             [100%]\n100 passed in 13.03s"
+    },
+    "regression": {
+      "label": "Complete regression suite",
+      "command": [
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "--color=no"
+      ],
+      "exit_code": 0,
+      "tests_passed": 628,
+      "tests_failed": 0,
+      "subtests_passed": 21,
+      "elapsed_seconds": 13.547053,
+      "passed": true,
+      "output": "........................................................................ [ 11%]\n................................................................... [ 22%]\n........................................................................ [ 33%]\n........................................................................ [ 45%]\n........................................................................ [ 56%]\n................................................................................................................................ [ 76%]\n........................................................................ [ 88%]\n........................................................................ [ 99%]\n.                                                                        [100%]\n628 passed, 21 subtests passed in 13.14s"
+    }
+  },
+  "prefreeze_execution": {
+    "passed": true,
+    "exit_code": 2,
+    "output": "HELD-OUT ACCESS BLOCKED: Required file missing: artifacts\\freezes\\final_pipeline_v1.json"
+  },
+  "ground_truth_used": false,
+  "held_out_test_accessed": false,
+  "test_annotations_accessed": false,
+  "final_freeze_created": false,
+  "limitations": [
+    "Extraction equivalence was verified using development documents only.",
+    "Fresh OCR execution equivalence was verified on four development documents.",
+    "Synthetic integration tests mock OCR, extraction, authorization and dataset-aware validation.",
+    "Synthetic integration does not establish real held-out extraction accuracy.",
+    "Filesystem fingerprints provide local integrity checks, not adversarial security.",
+    "Held-out evaluation remains pending."
+  ],
+  "elapsed_seconds": 42.970658,
+  "verification_passed": true
+}

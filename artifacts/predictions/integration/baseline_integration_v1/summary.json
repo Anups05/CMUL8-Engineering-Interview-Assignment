@@ -1,0 +1,329 @@
+{
+  "run_id": "baseline_integration_v1",
+  "started_at_utc": "2026-12-28T14:29:25.067549+00:00",
+  "finished_at_utc": "2026-12-28T14:29:25.665489+00:00",
+  "dataset_split": "development",
+  "method": "baseline",
+  "page_scope": [
+    1
+  ],
+  "split_sha256": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+  "field_config_sha256": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+  "source_sample_run_id": "baseline_sample_v1",
+  "source_sample_sha256": "ecdc6cface5bef1eb31e15f62d13fdb6f9124f50892fbb8ae531573fc6d6291b",
+  "source_sample_split_sha256": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+  "source_sample_provenance_verified": true,
+  "selected_fields": [
+    "invoice_date",
+    "invoice_number",
+    "total_amount",
+    "amount_due",
+    "purchase_order"
+  ],
+  "documents_requested": 5,
+  "documents_validated": 5,
+  "cache_hits": 5,
+  "total_extracted_fields": 11,
+  "field_prediction_counts": {
+    "invoice_date": 4,
+    "invoice_number": 3,
+    "total_amount": 1,
+    "amount_due": 1,
+    "purchase_order": 2
+  },
+  "normalization_checks_total": 11,
+  "candidate_normalization_matches": 11,
+  "direct_normalization_matches": 10,
+  "candidate_transformations_applied": 1,
+  "candidate_transformation_counts": {
+    "invoice_date": 0,
+    "invoice_number": 0,
+    "total_amount": 0,
+    "amount_due": 0,
+    "purchase_order": 1
+  },
+  "normalized_values_stable": 11,
+  "normalization_checks": [
+    {
+      "field_name": "invoice_number",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "ffcy0002"
+    },
+    {
+      "field_name": "amount_due",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "ffcy0002"
+    },
+    {
+      "field_name": "purchase_order",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": false,
+      "candidate_transformation_applied": true,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "ffcy0002"
+    },
+    {
+      "field_name": "invoice_date",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "ffpm0094"
+    },
+    {
+      "field_name": "total_amount",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "ffpm0094"
+    },
+    {
+      "field_name": "invoice_date",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "fgwd0023"
+    },
+    {
+      "field_name": "invoice_number",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "fgwd0023"
+    },
+    {
+      "field_name": "invoice_date",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "fflb0108"
+    },
+    {
+      "field_name": "invoice_number",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "fflb0108"
+    },
+    {
+      "field_name": "invoice_date",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "fhkc0141"
+    },
+    {
+      "field_name": "purchase_order",
+      "candidate_normalization_matches": true,
+      "direct_normalization_matches": true,
+      "candidate_transformation_applied": false,
+      "normalized_value_stable": true,
+      "confidence_valid": true,
+      "geometry_valid": true,
+      "document_id": "fhkc0141"
+    }
+  ],
+  "batch_validation_errors": 0,
+  "deterministic_documents": 5,
+  "negative_checks_total": 13,
+  "negative_checks_passed": 13,
+  "negative_checks_failed": 0,
+  "negative_checks": [
+    {
+      "name": "confidence_above_one",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "negative_confidence",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "negative_bbox_coordinate",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "zero_width_bbox",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "out_of_bounds_bbox",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "unselected_field",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "duplicate_field_prediction",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "incorrect_dataset_split",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "missing_required_property",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "failure_without_error",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "duplicate_document_record",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "incomplete_development_batch",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    },
+    {
+      "name": "incorrect_extraction_method",
+      "invalid_prediction_rejected": true,
+      "validation_error_count": 1
+    }
+  ],
+  "original_predictions_unchanged": true,
+  "documents": [
+    {
+      "document_id": "ffcy0002",
+      "status": "success",
+      "cache_status": "hit",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "schema_validation_passed": true,
+      "normalization_validation_passed": true,
+      "geometry_validation_passed": true,
+      "candidate_transformations_applied": 1,
+      "deterministic_prediction": true
+    },
+    {
+      "document_id": "ffpm0094",
+      "status": "success",
+      "cache_status": "hit",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "schema_validation_passed": true,
+      "normalization_validation_passed": true,
+      "geometry_validation_passed": true,
+      "candidate_transformations_applied": 0,
+      "deterministic_prediction": true
+    },
+    {
+      "document_id": "fgwd0023",
+      "status": "success",
+      "cache_status": "hit",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "schema_validation_passed": true,
+      "normalization_validation_passed": true,
+      "geometry_validation_passed": true,
+      "candidate_transformations_applied": 0,
+      "deterministic_prediction": true
+    },
+    {
+      "document_id": "fflb0108",
+      "status": "success",
+      "cache_status": "hit",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "schema_validation_passed": true,
+      "normalization_validation_passed": true,
+      "geometry_validation_passed": true,
+      "candidate_transformations_applied": 0,
+      "deterministic_prediction": true
+    },
+    {
+      "document_id": "fhkc0141",
+      "status": "success",
+      "cache_status": "hit",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "purchase_order"
+      ],
+      "schema_validation_passed": true,
+      "normalization_validation_passed": true,
+      "geometry_validation_passed": true,
+      "candidate_transformations_applied": 0,
+      "deterministic_prediction": true
+    }
+  ],
+  "source_fingerprints": {
+    "artifacts/dataset_split.json": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+    "schemas/field_config.json": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+    "schemas/prediction.schema.json": "2f5ed4ac0624a0effa9920eb6f2e00694299e1e46fb17715836756d6d7b71116",
+    "reports/ocr_verification/baseline_sample_v1/summary.json": "ecdc6cface5bef1eb31e15f62d13fdb6f9124f50892fbb8ae531573fc6d6291b",
+    "src/normalize_fields.py": "db1dbffc228daca472bc7438cf5fd9dd0670e6a698cf1aa6a44c463cd31be1e0",
+    "src/validate_predictions.py": "f3a90dbdf6eb6894b7ffd1503f8bb83b58881463a046d14772937802a013cb8d",
+    "src/baseline_extractor.py": "df7d9573c6d1f5d3c5b57a0236d1aa12e3e706a3c198f8a212770e5c88541712",
+    "src/ocr_engine.py": "35e2cecb2a48dc94f652f96ed1296ff51584ce6afaa66726a917a1dd24793c53",
+    "src/verify_ocr.py": "d6b2ccd858b5f4da708011f124dc40833049770ad95df39ba3a70872b08ff976",
+    "src/verify_baseline_integration.py": "9871ab60d00138fbf86f8574d38d61b11907e3ea79aa1e8579934f27f3386886"
+  },
+  "source_files_unchanged": true,
+  "prediction_file": "artifacts/predictions/integration/baseline_integration_v1/predictions.json",
+  "prediction_sha256": "5ffc7506699c994fe6884d9dc839ba944fd4f2486eaf221ba02f5b9cac7a035c",
+  "annotation_files_accessed": false,
+  "test_documents_processed": false,
+  "recognition_accuracy_measured": false,
+  "extraction_accuracy_measured": false,
+  "integration_passed": true
+}

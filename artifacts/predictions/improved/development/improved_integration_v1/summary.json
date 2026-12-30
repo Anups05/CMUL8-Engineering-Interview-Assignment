@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "run_id": "improved_integration_v1",
+  "method": "improved",
+  "dataset_split": "development",
+  "started_at_utc": "2026-12-28T17:04:02.817186+00:00",
+  "completed_at_utc": "2026-12-28T17:04:08.704185+00:00",
+  "complete_development_batch": false,
+  "requested_document_count": 4,
+  "configuration": {
+    "version": "1.0",
+    "pipeline": {
+      "alternative_sources": [
+        "contrast",
+        "sparse_text"
+      ],
+      "enable_bbox_refinement": true,
+      "require_baseline_cache": true
+    },
+    "spatial": {
+      "minimum_vertical_overlap": 0.5,
+      "maximum_center_offset": 0.45,
+      "maximum_gap_in_word_heights": 8.0,
+      "maximum_gap_page_fraction": 0.12,
+      "minimum_height_ratio": 0.4
+    },
+    "scoring": {
+      "baseline_weight": 0.4,
+      "confidence_weight": 0.2,
+      "label_weight": 0.15,
+      "relation_weight": 0.15,
+      "agreement_weight": 0.05,
+      "layout_weight": 0.05,
+      "baseline_score_scale": 8.0,
+      "minimum_confidence": 0.2,
+      "minimum_score": 0.5,
+      "overlap_threshold": 0.5,
+      "alternative_margin": 0.08
+    },
+    "refinement": {
+      "horizontal_padding_ratio": 0.08,
+      "vertical_padding_ratio": 0.12,
+      "maximum_padding_pixels": 6,
+      "currency_maximum_gap_ratio": 0.5,
+      "currency_minimum_vertical_overlap": 0.7,
+      "include_currency_symbols": true,
+      "protect_neighboring_words": true
+    }
+  },
+  "frozen_input_hashes": {
+    "artifacts/dataset_split.json": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+    "schemas/field_config.json": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+    "schemas/prediction.schema.json": "2f5ed4ac0624a0effa9920eb6f2e00694299e1e46fb17715836756d6d7b71116",
+    "schemas/evaluation_config.json": "b6d70ad0e3989f8a6725e89669523df0a7ddbf2e14433b14a041f9b70dde4c8b",
+    "src/baseline_extractor.py": "df7d9573c6d1f5d3c5b57a0236d1aa12e3e706a3c198f8a212770e5c88541712",
+    "src/ocr_engine.py": "35e2cecb2a48dc94f652f96ed1296ff51584ce6afaa66726a917a1dd24793c53",
+    "src/normalize_fields.py": "db1dbffc228daca472bc7438cf5fd9dd0670e6a698cf1aa6a44c463cd31be1e0"
+  },
+  "implementation_hashes": {
+    "src/image_preprocessing.py": "d1d39288861516b291185327423687719e66ce15e8a61fe4e3d0361abb6ac2a1",
+    "src/enhanced_ocr.py": "3075ecaf30cb52c3d24f9939270d59f571ded078b24d8c78da5c1c996f7ba9ff",
+    "src/spatial_candidates.py": "74b3713e07b62feb3b129d42d5c3aa35f1d83f2561872fac24da85a7bc98ee61",
+    "src/candidate_scoring.py": "79f84ffdaad48aa2cff9831359c809bfba02d7b01953e1a655e62311cecd7ec4",
+    "src/bbox_refinement.py": "94587892427459fc1a911be35bcd95e5f5365d94dd3fe4bebcb5d3b9c5b965ad",
+    "src/improved_extractor.py": "08b820dc9f73967d84222c98a355fcb07d028206b29d77a383aef3208353c0ca",
+    "src/run_improved.py": "cb4c0b37d9990a482c7f678c61d8e4e59d42498fa1e63efc9ee284d4c7f68b53",
+    "src/validate_predictions.py": "f3a90dbdf6eb6894b7ffd1503f8bb83b58881463a046d14772937802a013cb8d"
+  },
+  "baseline_cache_file_count": 200,
+  "baseline_cache_unchanged": true,
+  "frozen_inputs_unchanged": true,
+  "ground_truth_used": false,
+  "held_out_test_accessed": false,
+  "batch_validation_passed": true,
+  "statistics": {
+    "document_count": 4,
+    "status_counts": {
+      "success": 4,
+      "partial": 0,
+      "failed": 0
+    },
+    "total_predicted_fields": 16,
+    "field_counts": {
+      "invoice_date": 2,
+      "invoice_number": 4,
+      "total_amount": 4,
+      "amount_due": 2,
+      "purchase_order": 4
+    },
+    "candidate_count": 49,
+    "selected_count": 16,
+    "rejected_count": 33,
+    "ambiguous_count": 1,
+    "changed_bbox_count": 16,
+    "duplicate_fields_removed": 0,
+    "baseline_cache_hits": 4,
+    "ocr_source_counts": {
+      "control": 4,
+      "contrast": 4,
+      "sparse_text": 4
+    },
+    "total_processing_seconds": 4.667136,
+    "mean_processing_seconds": 1.166784,
+    "maximum_processing_seconds": 1.518823
+  },
+  "elapsed_seconds": 5.886673
+}

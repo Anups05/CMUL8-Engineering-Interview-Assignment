@@ -1,0 +1,362 @@
+{
+  "document_id": "fflb0108",
+  "dataset_split": "development",
+  "page_number": 1,
+  "variants_attempted": 7,
+  "variants_completed": 7,
+  "variant_failures": [],
+  "baseline_cache_hit": true,
+  "elapsed_seconds": 2.898372,
+  "variants": [
+    {
+      "variant": "control",
+      "status": "completed",
+      "word_count": 129,
+      "character_count": 794,
+      "weighted_confidence": 79.9288,
+      "ocr_runtime_seconds": 0.522541,
+      "extracted_field_count": 2,
+      "unique_field_count": 2,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.943873
+        },
+        {
+          "field_name": "invoice_number",
+          "raw_text": "2289186",
+          "normalized_text": "2289186",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1318,
+            "ymin": 256,
+            "xmax": 1446,
+            "ymax": 276
+          },
+          "confidence": 0.955024
+        }
+      ]
+    },
+    {
+      "variant": "contrast",
+      "status": "completed",
+      "word_count": 129,
+      "character_count": 794,
+      "weighted_confidence": 79.9288,
+      "ocr_runtime_seconds": 0.430748,
+      "extracted_field_count": 2,
+      "unique_field_count": 2,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.943873
+        },
+        {
+          "field_name": "invoice_number",
+          "raw_text": "2289186",
+          "normalized_text": "2289186",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1318,
+            "ymin": 256,
+            "xmax": 1446,
+            "ymax": 276
+          },
+          "confidence": 0.955024
+        }
+      ],
+      "comparison": {
+        "unchanged_values": [
+          [
+            "invoice_date",
+            "1989-03-31"
+          ],
+          [
+            "invoice_number",
+            "2289186"
+          ]
+        ],
+        "added_values": [],
+        "removed_values": [],
+        "comparison_is_ground_truth_evaluation": false
+      }
+    },
+    {
+      "variant": "otsu",
+      "status": "completed",
+      "word_count": 130,
+      "character_count": 788,
+      "weighted_confidence": 77.7797,
+      "ocr_runtime_seconds": 0.337873,
+      "extracted_field_count": 2,
+      "unique_field_count": 2,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.906936
+        },
+        {
+          "field_name": "invoice_number",
+          "raw_text": "2289186",
+          "normalized_text": "2289186",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1318,
+            "ymin": 256,
+            "xmax": 1446,
+            "ymax": 276
+          },
+          "confidence": 0.953653
+        }
+      ],
+      "comparison": {
+        "unchanged_values": [
+          [
+            "invoice_date",
+            "1989-03-31"
+          ],
+          [
+            "invoice_number",
+            "2289186"
+          ]
+        ],
+        "added_values": [],
+        "removed_values": [],
+        "comparison_is_ground_truth_evaluation": false
+      }
+    },
+    {
+      "variant": "adaptive",
+      "status": "completed",
+      "word_count": 126,
+      "character_count": 840,
+      "weighted_confidence": 73.7571,
+      "ocr_runtime_seconds": 0.339324,
+      "extracted_field_count": 1,
+      "unique_field_count": 1,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.51601
+        }
+      ],
+      "comparison": {
+        "unchanged_values": [
+          [
+            "invoice_date",
+            "1989-03-31"
+          ]
+        ],
+        "added_values": [],
+        "removed_values": [
+          [
+            "invoice_number",
+            "2289186"
+          ]
+        ],
+        "comparison_is_ground_truth_evaluation": false
+      }
+    },
+    {
+      "variant": "sharpen",
+      "status": "completed",
+      "word_count": 131,
+      "character_count": 868,
+      "weighted_confidence": 75.5306,
+      "ocr_runtime_seconds": 0.366528,
+      "extracted_field_count": 1,
+      "unique_field_count": 1,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.814405
+        }
+      ],
+      "comparison": {
+        "unchanged_values": [
+          [
+            "invoice_date",
+            "1989-03-31"
+          ]
+        ],
+        "added_values": [],
+        "removed_values": [
+          [
+            "invoice_number",
+            "2289186"
+          ]
+        ],
+        "comparison_is_ground_truth_evaluation": false
+      }
+    },
+    {
+      "variant": "sparse_text",
+      "status": "completed",
+      "word_count": 126,
+      "character_count": 804,
+      "weighted_confidence": 80.9019,
+      "ocr_runtime_seconds": 0.437957,
+      "extracted_field_count": 3,
+      "unique_field_count": 3,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.95312
+        },
+        {
+          "field_name": "invoice_number",
+          "raw_text": "2289186",
+          "normalized_text": "2289186",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1318,
+            "ymin": 256,
+            "xmax": 1446,
+            "ymax": 276
+          },
+          "confidence": 0.959413
+        },
+        {
+          "field_name": "purchase_order",
+          "raw_text": "21688",
+          "normalized_text": "21688",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 489,
+            "ymin": 286,
+            "xmax": 578,
+            "ymax": 307
+          },
+          "confidence": 0.963899
+        }
+      ],
+      "comparison": {
+        "unchanged_values": [
+          [
+            "invoice_date",
+            "1989-03-31"
+          ],
+          [
+            "invoice_number",
+            "2289186"
+          ]
+        ],
+        "added_values": [
+          [
+            "purchase_order",
+            "21688"
+          ]
+        ],
+        "removed_values": [],
+        "comparison_is_ground_truth_evaluation": false
+      }
+    },
+    {
+      "variant": "uniform_text",
+      "status": "completed",
+      "word_count": 144,
+      "character_count": 851,
+      "weighted_confidence": 70.7923,
+      "ocr_runtime_seconds": 0.398222,
+      "extracted_field_count": 2,
+      "unique_field_count": 2,
+      "fields": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.904031
+        },
+        {
+          "field_name": "invoice_number",
+          "raw_text": "2289186",
+          "normalized_text": "2289186",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1318,
+            "ymin": 256,
+            "xmax": 1446,
+            "ymax": 276
+          },
+          "confidence": 0.966691
+        }
+      ],
+      "comparison": {
+        "unchanged_values": [
+          [
+            "invoice_date",
+            "1989-03-31"
+          ],
+          [
+            "invoice_number",
+            "2289186"
+          ]
+        ],
+        "added_values": [],
+        "removed_values": [],
+        "comparison_is_ground_truth_evaluation": false
+      }
+    }
+  ]
+}

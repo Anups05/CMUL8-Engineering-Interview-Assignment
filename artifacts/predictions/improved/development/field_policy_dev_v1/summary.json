@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "run_id": "field_policy_dev_v1",
+  "dataset_split": "development",
+  "method": "improved",
+  "experiment_type": "offline_field_policy",
+  "production_pipeline": false,
+  "complete_development_batch": true,
+  "document_count": 200,
+  "total_predicted_fields": 578,
+  "field_counts": {
+    "invoice_number": 195,
+    "amount_due": 44,
+    "invoice_date": 151,
+    "total_amount": 86,
+    "purchase_order": 102
+  },
+  "field_policy": {
+    "invoice_date": "sparse",
+    "invoice_number": "sparse",
+    "total_amount": "control",
+    "amount_due": "control",
+    "purchase_order": "control"
+  },
+  "source_prediction_paths": {
+    "control": "artifacts\\predictions\\improved\\development\\ablation_control_v1\\predictions.json",
+    "sparse": "artifacts\\predictions\\improved\\development\\ablation_sparse_v1\\predictions.json"
+  },
+  "source_prediction_sha256": {
+    "control": "9215fb6a47e4a77f0436c3311a3069ae250dc637c3280585330ed6b9aa98b464",
+    "sparse": "3381bd5188d042ad235f277a09b2d9497ac1b5e5d43926d345746d4181a6870e"
+  },
+  "source_predictions_unchanged": true,
+  "batch_validation_passed": true,
+  "additional_ocr_calls": 0,
+  "ground_truth_used": false,
+  "held_out_test_accessed": false,
+  "runtime_measured": false,
+  "runtime_warning": "Prediction processing times are zero placeholders. Do not use them for runtime comparisons.",
+  "limitations": [
+    "Policy selected from development metrics.",
+    "Potential development-set overfitting.",
+    "Existing predictions combined offline.",
+    "Cross-field selection is not rerun.",
+    "Production integration remains necessary."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "summary_version": "1.0",
+  "run_id": "baseline_failures_v1",
+  "created_at_utc": "2026-12-28T16:03:41.932032+00:00",
+  "dataset_split": "development",
+  "method": "baseline",
+  "review_method": "ai_assisted",
+  "review_cases_total": 24,
+  "review_cases_completed": 24,
+  "review_cases_pending": 0,
+  "ai_assisted_cases": 24,
+  "independently_human_verified_cases": 0,
+  "unique_documents": 16,
+  "original_root_cause_counts": {
+    "bbox_extent_mismatch": 5,
+    "normalization_error": 5,
+    "wrong_field_association": 5,
+    "ocr_recognition_error": 3,
+    "annotation_ambiguity": 2,
+    "extraction_rule_failure": 2,
+    "ocr_missed_text": 2
+  },
+  "root_cause_counts": {
+    "bbox_coverage_error": 5,
+    "normalization_difference": 5,
+    "wrong_field_association": 5,
+    "ocr_character_error": 3,
+    "ambiguous_document": 2,
+    "ocr_missed_value": 2,
+    "unknown": 2
+  },
+  "secondary_cause_counts": {
+    "ocr_character_error": 1
+  },
+  "observed_category_counts": {
+    "wrong_text_correct_location": 7,
+    "correct_text_wrong_location": 5,
+    "missing_prediction": 5,
+    "unexpected_prediction": 5,
+    "text_and_location_error": 2
+  },
+  "field_counts": {
+    "invoice_number": 8,
+    "purchase_order": 5,
+    "amount_due": 4,
+    "invoice_date": 4,
+    "total_amount": 3
+  },
+  "ocr_value_availability_counts": {
+    "yes": 13,
+    "unknown": 5,
+    "partial": 4,
+    "no": 2
+  },
+  "per_field_root_causes": {
+    "invoice_number": {
+      "normalization_difference": 3,
+      "wrong_field_association": 2,
+      "bbox_coverage_error": 1,
+      "ocr_character_error": 1,
+      "unknown": 1
+    },
+    "purchase_order": {
+      "ocr_character_error": 2,
+      "wrong_field_association": 2,
+      "bbox_coverage_error": 1
+    },
+    "amount_due": {
+      "ambiguous_document": 1,
+      "bbox_coverage_error": 1,
+      "normalization_difference": 1,
+      "ocr_missed_value": 1
+    },
+    "invoice_date": {
+      "ambiguous_document": 1,
+      "bbox_coverage_error": 1,
+      "normalization_difference": 1,
+      "ocr_missed_value": 1
+    },
+    "total_amount": {
+      "bbox_coverage_error": 1,
+      "unknown": 1,
+      "wrong_field_association": 1
+    }
+  },
+  "mapped_primary_causes": 19,
+  "improvement_priorities": [
+    {
+      "root_cause": "bbox_coverage_error",
+      "sample_count": 5,
+      "sample_percentage": 20.83,
+      "priority": "P1",
+      "recommendation": "Refine value-token bounding boxes and exclude unrelated label or neighboring tokens."
+    },
+    {
+      "root_cause": "normalization_difference",
+      "sample_count": 5,
+      "sample_percentage": 20.83,
+      "priority": "P1",
+      "recommendation": "Align candidate transformations with the evaluation normalization contract."
+    },
+    {
+      "root_cause": "wrong_field_association",
+      "sample_count": 5,
+      "sample_percentage": 20.83,
+      "priority": "P1",
+      "recommendation": "Improve spatial association, label matching and candidate ranking."
+    },
+    {
+      "root_cause": "ocr_character_error",
+      "sample_count": 3,
+      "sample_percentage": 12.5,
+      "priority": "P2",
+      "recommendation": "Investigate targeted OCR preprocessing and field-specific recognition constraints."
+    },
+    {
+      "root_cause": "ocr_missed_value",
+      "sample_count": 2,
+      "sample_percentage": 8.33,
+      "priority": "P2",
+      "recommendation": "Investigate OCR preprocessing and recovery of missed value regions."
+    },
+    {
+      "root_cause": "unknown",
+      "sample_count": 2,
+      "sample_percentage": 8.33,
+      "priority": "P2",
+      "recommendation": "Investigate extraction diagnostics before assigning a more specific root cause."
+    },
+    {
+      "root_cause": "ambiguous_document",
+      "sample_count": 2,
+      "sample_percentage": 8.33,
+      "priority": "P3",
+      "recommendation": "Report annotation and document ambiguity without silently modifying ground truth."
+    }
+  ],
+  "source_hashes": {
+    "reports/failure_analysis/baseline_failures_v1/manual_review_backup.csv": "7cd7dfeeb6d2f89c2f55083572e3e63c2390c40ea696896965d93b544adb83be",
+    "reports/evaluation/development/baseline/baseline_eval_v1/summary.json": "8d19c21e24f27212b8de8207e4d961e675999c1d3293be25d7da196eae236cb1",
+    "schemas/field_config.json": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+    "evidence/baseline_failures/baseline_failures_v1/manifest.json": "b4781e062d250637938e742e23d88067f8633e7d149309b98c1b030c122bf3f2",
+    "reports/failure_analysis/baseline_failures_v1/summary.json": "4974587b00c7541a67a5c3a8f69cc195d6c269e7d278c92dd33e410f9e81ba46",
+    "reports/failure_analysis/baseline_failures_v1/review_cases.json": "1845452e4914787f3f8c1c87ca61162b2025089202bfca1d4f2d15e69b862f50",
+    "artifacts/predictions/baseline/development/baseline_dev_v1/predictions.json": "c54148262f85192449266a44a61a1cd3c6532f0d9a8e96ae9423a1d55cff5c96",
+    "artifacts/dataset_split.json": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+    "reports/failure_analysis/baseline_failures_v1/ai_assisted_review.csv": "dac646d72cc000dc9e431a03df184079b5e71697a5a1b9336b94319cedf91db1"
+  },
+  "test_documents_processed": false,
+  "test_annotations_accessed": false,
+  "ocr_rerun": false,
+  "ground_truth_modified": false,
+  "baseline_predictions_modified": false,
+  "review_validation_passed": true,
+  "limitations": [
+    "The review covers 24 selected cases, not every development failure.",
+    "The root causes are AI-assisted hypotheses.",
+    "No independent human verification has been recorded.",
+    "Broad extraction-rule failures are mapped to unknown rather than assigning an unsupported specific mechanism.",
+    "Root-cause frequencies are not population estimates for the full dataset.",
+    "Proposed improvements require development experiments before acceptance."
+  ],
+  "review_csv_sha256": "cf7776986d3c7fad77752591b81090ca5c2568ea0e7de214d129621f9ff66eea",
+  "review_provenance_sha256": "8d32655df200d2fb3ddcc6c123c3eabf181de5fd729c1e42e81632eaacb573a2",
+  "source_files_unchanged": true,
+  "finalization_passed": true,
+  "markdown_sha256": "0a4ab7e7e1929174635c50ed467cdde3cde71df6902e4d2e64e90bddd63c8ba5"
+}

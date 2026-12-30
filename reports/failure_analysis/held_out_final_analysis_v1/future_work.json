@@ -1,0 +1,54 @@
+[
+  {
+    "priority": 1,
+    "area": "Semantic field association",
+    "supporting_cases": [
+      "HOF-001",
+      "HOF-004",
+      "HOF-007",
+      "HOF-009",
+      "HOF-010"
+    ],
+    "recommendation": "Introduce negative label patterns, semantic boundaries and context-aware field association.",
+    "status": "future_work"
+  },
+  {
+    "priority": 2,
+    "area": "OCR recovery and source selection",
+    "supporting_cases": [
+      "HOF-002",
+      "HOF-005",
+      "HOF-008"
+    ],
+    "recommendation": "Investigate targeted OCR recovery, handwritten identifier handling and conditional alternate-source fallback.",
+    "status": "future_work"
+  },
+  {
+    "priority": 3,
+    "area": "Candidate completeness and selection",
+    "supporting_cases": [
+      "HOF-011",
+      "HOF-012"
+    ],
+    "recommendation": "Reconstruct fragmented tokens and prefer complete values over overlapping fragments.",
+    "status": "future_work"
+  },
+  {
+    "priority": 4,
+    "area": "Identifier normalization",
+    "supporting_cases": [
+      "HOF-003"
+    ],
+    "recommendation": "Handle extraneous terminal punctuation without removing meaningful characters.",
+    "status": "future_work"
+  },
+  {
+    "priority": 5,
+    "area": "Bounding-box localization",
+    "supporting_cases": [
+      "HOF-006"
+    ],
+    "recommendation": "Investigate adaptive refinement and annotation extent conventions.",
+    "status": "future_work"
+  }
+]

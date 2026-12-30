@@ -1,0 +1,13 @@
+case_id,document_id,field_name,error_type,observed_category,occurrence_index,raw_text,bbox,baseline_f1_percent,improved_f1_percent,delta_f1_pp,selection_reason
+HOF-001,rhyb0108,purchase_order,false_positive,unmatched_prediction,0,25065,"{""xmin"": 241, ""ymin"": 404, ""xmax"": 334, ""ymax"": 427}",100.0,33.333333,-66.666667,field_quota:purchase_order
+HOF-002,ffyb0108,purchase_order,false_negative,neither_text_nor_location_matched,0,351B,"{""xmin"": 138, ""ymin"": 682, ""xmax"": 253, ""ymax"": 739}",0.0,0.0,0.0,field_quota:purchase_order
+HOF-003,fmjb0108,purchase_order,false_negative,location_match_without_joint_match,0,30052,"{""xmin"": 411, ""ymin"": 640, ""xmax"": 529, ""ymax"": 682}",0.0,0.0,0.0,field_quota:purchase_order
+HOF-004,qhpb0025,invoice_date,false_positive,text_match_without_joint_match,0,07/28/97,"{""xmin"": 828, ""ymin"": 521, ""xmax"": 976, ""ymax"": 553}",100.0,66.666667,-33.333333,field_quota:invoice_date
+HOF-005,gxgm0045,invoice_date,false_positive,location_match_without_joint_match,0,06/21/7971,"{""xmin"": 1805, ""ymin"": 481, ""xmax"": 2030, ""ymax"": 520}",0.0,0.0,0.0,field_quota:invoice_date
+HOF-006,fqxk0189,invoice_number,false_negative,text_match_without_joint_match,0,ATT/0170,"{""xmin"": 878, ""ymin"": 161, ""xmax"": 991, ""ymax"": 203}",0.0,0.0,0.0,field_quota:invoice_number
+HOF-007,tfnh0039,invoice_number,false_positive,prediction_without_reference_field,0,736568696,"{""xmin"": 1330, ""ymin"": 892, ""xmax"": 1498, ""ymax"": 916}",0.0,0.0,0.0,field_quota:invoice_number
+HOF-008,fhfy0085,total_amount,false_negative,missing_field_prediction,0,"75,000.00","{""xmin"": 1079, ""ymin"": 1832, ""xmax"": 1239, ""ymax"": 1879}",0.0,0.0,0.0,field_quota:total_amount
+HOF-009,jnkn0094,total_amount,false_positive,unmatched_prediction,0,"$14,250.00","{""xmin"": 700, ""ymin"": 1530, ""xmax"": 865, ""ymax"": 1573}",100.0,66.666667,-33.333333,field_quota:total_amount
+HOF-010,lqlh0050,amount_due,false_positive,unmatched_prediction,0,15,"{""xmin"": 2182, ""ymin"": 476, ""xmax"": 2239, ""ymax"": 505}",100.0,66.666667,-33.333333,field_quota:amount_due
+HOF-011,mmvy0082,amount_due,false_positive,unmatched_prediction,0,$589,"{""xmin"": 705, ""ymin"": 987, ""xmax"": 766, ""ymax"": 1021}",100.0,66.666667,-33.333333,field_quota:amount_due
+HOF-012,rskw0073,invoice_number,false_negative,location_match_without_joint_match,0,77-10-100,"{""xmin"": 1298, ""ymin"": 207, ""xmax"": 1465, ""ymax"": 234}",100.0,0.0,-100.0,additional_regression

@@ -1,0 +1,4055 @@
+{
+  "page": {
+    "document_id": "fzng0129",
+    "dataset_split": "test",
+    "page_number": 3,
+    "image_path": "data/images/fzng0129/page_003.png",
+    "image_width": 1706,
+    "image_height": 2239,
+    "image_sha256": "af982d0d12c2676971b4f5a422dbeeeb846a60099ec49c272a3825d17e15264e",
+    "pdf_sha256": "7b50906b7eee8e16e9fab12fbc9d5b0f8c386a1416cb394c4962b529a8eb0af1"
+  },
+  "records": {
+    "baseline": {
+      "schema_version": "1.0",
+      "document_id": "fzng0129",
+      "dataset_split": "test",
+      "method": "baseline",
+      "page_number": 3,
+      "image_width": 1706,
+      "image_height": 2239,
+      "image_sha256": "af982d0d12c2676971b4f5a422dbeeeb846a60099ec49c272a3825d17e15264e",
+      "status": "success",
+      "fields": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "1414-9",
+          "normalized_text": "1414-9",
+          "page_number": 3,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 1014,
+            "xmax": 629,
+            "ymax": 1040
+          },
+          "confidence": 0.951219
+        }
+      ],
+      "errors": [],
+      "post_evaluation_extension": true,
+      "scored": false
+    },
+    "improved": {
+      "schema_version": "1.0",
+      "document_id": "fzng0129",
+      "dataset_split": "test",
+      "method": "improved",
+      "page_number": 3,
+      "image_width": 1706,
+      "image_height": 2239,
+      "image_sha256": "af982d0d12c2676971b4f5a422dbeeeb846a60099ec49c272a3825d17e15264e",
+      "status": "success",
+      "fields": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "1414-9",
+          "normalized_text": "1414-9",
+          "page_number": 3,
+          "bbox": {
+            "xmin": 528,
+            "ymin": 1011,
+            "xmax": 631,
+            "ymax": 1043
+          },
+          "confidence": 0.966281
+        }
+      ],
+      "errors": [],
+      "post_evaluation_extension": true,
+      "scored": false
+    }
+  },
+  "ocr": {
+    "control": {
+      "document_id": "fzng0129",
+      "dataset_split": "development",
+      "page_number": 1,
+      "image_width": 1706,
+      "image_height": 2239,
+      "coordinate_space": "rendered_image_pixels",
+      "coordinate_convention": "top_left_origin_xyxy",
+      "coordinate_bounds": "xmax and ymax are exclusive pixel edges",
+      "confidence_scale": "0-100",
+      "status": "completed",
+      "ocr_completed": true,
+      "word_count": 107,
+      "character_count": 728,
+      "text": "BORRISTON\nLABORATORIES, INC.\nBorriston Laboratories, Inc.\n5050 Beech Place\nTemple Hills, Maryland 20748\nTelephone: 301-899-3536 .\nTelex 248838\n* * & * INVOICE * * * *\nSeptember 24, 1982\nLORILLARD, INC.\n420 English Street\nGreensboro, N.C..27405\nAttention: Dr. Harry Minnemeyer\nREFERENCE: P. 0. #166C\nBLI REFERENCE: 2212011414\nInvoice No.: 1414-9\nDESCRIPTION AMOUNT\nStatistical Re-evaluation of $1,610.00\nCardiovascular Respiratory Data\nfor Compounds B-10, B-67, B-73,\nB-72, B-9, B-65 and B-17 @\n$230.00 per compound\nREMITTANCE ADDRESS:\nBorriston Laboratories, Inc.\nDYNAMAC BUILDING\n11140 Rockville Pike\nRockville, Md. 20852\nAttn: B. Belford\nAccounting\n* * * * INVOICE * * * *®\nA Subsidiary of Dynamac International, Inc.\nO9TTZ600",
+      "words": [
+        {
+          "token_id": 1,
+          "token_uid": "fzng0129:p001:t000001",
+          "source_tsv_row": 6,
+          "text": "BORRISTON",
+          "confidence": 90.479988,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 268,
+            "ymin": 111,
+            "xmax": 674,
+            "ymax": 158
+          },
+          "block_number": 1,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 2,
+          "token_uid": "fzng0129:p001:t000002",
+          "source_tsv_row": 10,
+          "text": "LABORATORIES,",
+          "confidence": 96.412285,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 268,
+            "ymin": 170,
+            "xmax": 465,
+            "ymax": 193
+          },
+          "block_number": 2,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 3,
+          "token_uid": "fzng0129:p001:t000003",
+          "source_tsv_row": 11,
+          "text": "INC.",
+          "confidence": 95.692749,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 477,
+            "ymin": 170,
+            "xmax": 526,
+            "ymax": 191
+          },
+          "block_number": 2,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 4,
+          "token_uid": "fzng0129:p001:t000004",
+          "source_tsv_row": 15,
+          "text": "Borriston",
+          "confidence": 65.458176,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 269,
+            "ymin": 252,
+            "xmax": 361,
+            "ymax": 271
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 5,
+          "token_uid": "fzng0129:p001:t000005",
+          "source_tsv_row": 16,
+          "text": "Laboratories,",
+          "confidence": 95.722427,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 371,
+            "ymin": 251,
+            "xmax": 504,
+            "ymax": 274
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 6,
+          "token_uid": "fzng0129:p001:t000006",
+          "source_tsv_row": 17,
+          "text": "Inc.",
+          "confidence": 92.794106,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 516,
+            "ymin": 252,
+            "xmax": 552,
+            "ymax": 271
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 7,
+          "token_uid": "fzng0129:p001:t000007",
+          "source_tsv_row": 19,
+          "text": "5050",
+          "confidence": 96.498871,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 268,
+            "ymin": 281,
+            "xmax": 317,
+            "ymax": 300
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 8,
+          "token_uid": "fzng0129:p001:t000008",
+          "source_tsv_row": 20,
+          "text": "Beech",
+          "confidence": 96.278938,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 327,
+            "ymin": 280,
+            "xmax": 391,
+            "ymax": 300
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 9,
+          "token_uid": "fzng0129:p001:t000009",
+          "source_tsv_row": 21,
+          "text": "Place",
+          "confidence": 96.837532,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 402,
+            "ymin": 280,
+            "xmax": 458,
+            "ymax": 300
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 10,
+          "token_uid": "fzng0129:p001:t000010",
+          "source_tsv_row": 23,
+          "text": "Temple",
+          "confidence": 96.283546,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 267,
+            "ymin": 308,
+            "xmax": 347,
+            "ymax": 332
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 1
+        },
+        {
+          "token_id": 11,
+          "token_uid": "fzng0129:p001:t000011",
+          "source_tsv_row": 24,
+          "text": "Hills,",
+          "confidence": 96.155281,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 357,
+            "ymin": 308,
+            "xmax": 409,
+            "ymax": 330
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 2
+        },
+        {
+          "token_id": 12,
+          "token_uid": "fzng0129:p001:t000012",
+          "source_tsv_row": 25,
+          "text": "Maryland",
+          "confidence": 96.985794,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 418,
+            "ymin": 308,
+            "xmax": 519,
+            "ymax": 332
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 3
+        },
+        {
+          "token_id": 13,
+          "token_uid": "fzng0129:p001:t000013",
+          "source_tsv_row": 26,
+          "text": "20748",
+          "confidence": 96.971825,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 528,
+            "ymin": 309,
+            "xmax": 590,
+            "ymax": 328
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 4
+        },
+        {
+          "token_id": 14,
+          "token_uid": "fzng0129:p001:t000014",
+          "source_tsv_row": 30,
+          "text": "Telephone:",
+          "confidence": 95.763603,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 267,
+            "ymin": 350,
+            "xmax": 384,
+            "ymax": 379
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 15,
+          "token_uid": "fzng0129:p001:t000015",
+          "source_tsv_row": 31,
+          "text": "301-899-3536",
+          "confidence": 96.56897,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 394,
+            "ymin": 352,
+            "xmax": 531,
+            "ymax": 371
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 16,
+          "token_uid": "fzng0129:p001:t000016",
+          "source_tsv_row": 32,
+          "text": ".",
+          "confidence": 0.0,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 688,
+            "ymin": 376,
+            "xmax": 692,
+            "ymax": 379
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 17,
+          "token_uid": "fzng0129:p001:t000017",
+          "source_tsv_row": 34,
+          "text": "Telex",
+          "confidence": 95.464485,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 267,
+            "ymin": 377,
+            "xmax": 329,
+            "ymax": 398
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 18,
+          "token_uid": "fzng0129:p001:t000018",
+          "source_tsv_row": 35,
+          "text": "248838",
+          "confidence": 95.464485,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 338,
+            "ymin": 378,
+            "xmax": 413,
+            "ymax": 398
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 19,
+          "token_uid": "fzng0129:p001:t000019",
+          "source_tsv_row": 37,
+          "text": "*",
+          "confidence": 73.32962,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 632,
+            "ymin": 407,
+            "xmax": 648,
+            "ymax": 422
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 1
+        },
+        {
+          "token_id": 20,
+          "token_uid": "fzng0129:p001:t000020",
+          "source_tsv_row": 38,
+          "text": "*",
+          "confidence": 43.289619,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 671,
+            "ymin": 406,
+            "xmax": 682,
+            "ymax": 422
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 2
+        },
+        {
+          "token_id": 21,
+          "token_uid": "fzng0129:p001:t000021",
+          "source_tsv_row": 39,
+          "text": "&",
+          "confidence": 28.067757,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 704,
+            "ymin": 408,
+            "xmax": 716,
+            "ymax": 422
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 3
+        },
+        {
+          "token_id": 22,
+          "token_uid": "fzng0129:p001:t000022",
+          "source_tsv_row": 40,
+          "text": "*",
+          "confidence": 42.814007,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 738,
+            "ymin": 408,
+            "xmax": 750,
+            "ymax": 422
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 4
+        },
+        {
+          "token_id": 23,
+          "token_uid": "fzng0129:p001:t000023",
+          "source_tsv_row": 41,
+          "text": "INVOICE",
+          "confidence": 92.052628,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 770,
+            "ymin": 408,
+            "xmax": 1020,
+            "ymax": 434
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 5
+        },
+        {
+          "token_id": 24,
+          "token_uid": "fzng0129:p001:t000024",
+          "source_tsv_row": 42,
+          "text": "*",
+          "confidence": 85.897469,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 908,
+            "ymin": 398,
+            "xmax": 925,
+            "ymax": 438
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 6
+        },
+        {
+          "token_id": 25,
+          "token_uid": "fzng0129:p001:t000025",
+          "source_tsv_row": 43,
+          "text": "*",
+          "confidence": 79.938934,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 938,
+            "ymin": 398,
+            "xmax": 959,
+            "ymax": 438
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 7
+        },
+        {
+          "token_id": 26,
+          "token_uid": "fzng0129:p001:t000026",
+          "source_tsv_row": 44,
+          "text": "*",
+          "confidence": 76.354218,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 971,
+            "ymin": 398,
+            "xmax": 989,
+            "ymax": 438
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 8
+        },
+        {
+          "token_id": 27,
+          "token_uid": "fzng0129:p001:t000027",
+          "source_tsv_row": 45,
+          "text": "*",
+          "confidence": 81.194748,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1001,
+            "ymin": 398,
+            "xmax": 1022,
+            "ymax": 438
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 9
+        },
+        {
+          "token_id": 28,
+          "token_uid": "fzng0129:p001:t000028",
+          "source_tsv_row": 49,
+          "text": "September",
+          "confidence": 96.143066,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 260,
+            "ymin": 563,
+            "xmax": 411,
+            "ymax": 595
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 29,
+          "token_uid": "fzng0129:p001:t000029",
+          "source_tsv_row": 50,
+          "text": "24,",
+          "confidence": 96.299721,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 430,
+            "ymin": 564,
+            "xmax": 475,
+            "ymax": 594
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 30,
+          "token_uid": "fzng0129:p001:t000030",
+          "source_tsv_row": 51,
+          "text": "1982",
+          "confidence": 96.641762,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 498,
+            "ymin": 564,
+            "xmax": 562,
+            "ymax": 590
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 31,
+          "token_uid": "fzng0129:p001:t000031",
+          "source_tsv_row": 55,
+          "text": "LORILLARD,",
+          "confidence": 92.03981,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 261,
+            "ymin": 737,
+            "xmax": 424,
+            "ymax": 768
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 32,
+          "token_uid": "fzng0129:p001:t000032",
+          "source_tsv_row": 56,
+          "text": "INC.",
+          "confidence": 96.388832,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 448,
+            "ymin": 738,
+            "xmax": 507,
+            "ymax": 764
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 33,
+          "token_uid": "fzng0129:p001:t000033",
+          "source_tsv_row": 58,
+          "text": "420",
+          "confidence": 96.216843,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 258,
+            "ymin": 771,
+            "xmax": 309,
+            "ymax": 797
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 34,
+          "token_uid": "fzng0129:p001:t000034",
+          "source_tsv_row": 59,
+          "text": "English",
+          "confidence": 95.946411,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 328,
+            "ymin": 771,
+            "xmax": 443,
+            "ymax": 805
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 35,
+          "token_uid": "fzng0129:p001:t000035",
+          "source_tsv_row": 60,
+          "text": "Street",
+          "confidence": 96.070534,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 462,
+            "ymin": 773,
+            "xmax": 562,
+            "ymax": 801
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 36,
+          "token_uid": "fzng0129:p001:t000036",
+          "source_tsv_row": 62,
+          "text": "Greensboro,",
+          "confidence": 93.301407,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 807,
+            "xmax": 441,
+            "ymax": 837
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 1
+        },
+        {
+          "token_id": 37,
+          "token_uid": "fzng0129:p001:t000037",
+          "source_tsv_row": 63,
+          "text": "N.C..27405",
+          "confidence": 88.913063,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 462,
+            "ymin": 807,
+            "xmax": 629,
+            "ymax": 834
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 2
+        },
+        {
+          "token_id": 38,
+          "token_uid": "fzng0129:p001:t000038",
+          "source_tsv_row": 67,
+          "text": "Attention:",
+          "confidence": 96.359138,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 875,
+            "xmax": 423,
+            "ymax": 901
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 39,
+          "token_uid": "fzng0129:p001:t000039",
+          "source_tsv_row": 68,
+          "text": "Dr.",
+          "confidence": 95.582565,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 462,
+            "ymin": 877,
+            "xmax": 506,
+            "ymax": 902
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 40,
+          "token_uid": "fzng0129:p001:t000040",
+          "source_tsv_row": 69,
+          "text": "Harry",
+          "confidence": 93.303093,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 877,
+            "xmax": 612,
+            "ymax": 909
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 41,
+          "token_uid": "fzng0129:p001:t000041",
+          "source_tsv_row": 70,
+          "text": "Minnemeyer",
+          "confidence": 92.248947,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 630,
+            "ymin": 877,
+            "xmax": 798,
+            "ymax": 909
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 42,
+          "token_uid": "fzng0129:p001:t000042",
+          "source_tsv_row": 72,
+          "text": "REFERENCE:",
+          "confidence": 94.025238,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 260,
+            "ymin": 928,
+            "xmax": 422,
+            "ymax": 981
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 43,
+          "token_uid": "fzng0129:p001:t000043",
+          "source_tsv_row": 73,
+          "text": "P.",
+          "confidence": 86.727966,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 945,
+            "xmax": 556,
+            "ymax": 971
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 44,
+          "token_uid": "fzng0129:p001:t000044",
+          "source_tsv_row": 74,
+          "text": "0.",
+          "confidence": 92.916855,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 580,
+            "ymin": 945,
+            "xmax": 607,
+            "ymax": 971
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 45,
+          "token_uid": "fzng0129:p001:t000045",
+          "source_tsv_row": 75,
+          "text": "#166C",
+          "confidence": 91.357574,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 631,
+            "ymin": 945,
+            "xmax": 712,
+            "ymax": 972
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 4
+        },
+        {
+          "token_id": 46,
+          "token_uid": "fzng0129:p001:t000046",
+          "source_tsv_row": 79,
+          "text": "BLI",
+          "confidence": 93.267433,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 979,
+            "xmax": 305,
+            "ymax": 1004
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 47,
+          "token_uid": "fzng0129:p001:t000047",
+          "source_tsv_row": 80,
+          "text": "REFERENCE:",
+          "confidence": 95.720718,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 327,
+            "ymin": 979,
+            "xmax": 489,
+            "ymax": 1005
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 48,
+          "token_uid": "fzng0129:p001:t000048",
+          "source_tsv_row": 81,
+          "text": "2212011414",
+          "confidence": 95.720718,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 979,
+            "xmax": 696,
+            "ymax": 1006
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 49,
+          "token_uid": "fzng0129:p001:t000049",
+          "source_tsv_row": 83,
+          "text": "Invoice",
+          "confidence": 93.291779,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 261,
+            "ymin": 1013,
+            "xmax": 375,
+            "ymax": 1039
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 50,
+          "token_uid": "fzng0129:p001:t000050",
+          "source_tsv_row": 84,
+          "text": "No.:",
+          "confidence": 87.651535,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 394,
+            "ymin": 1014,
+            "xmax": 455,
+            "ymax": 1040
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 51,
+          "token_uid": "fzng0129:p001:t000051",
+          "source_tsv_row": 85,
+          "text": "1414-9",
+          "confidence": 95.121902,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 1014,
+            "xmax": 629,
+            "ymax": 1040
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 52,
+          "token_uid": "fzng0129:p001:t000052",
+          "source_tsv_row": 93,
+          "text": "DESCRIPTION",
+          "confidence": 96.531448,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 411,
+            "ymin": 1116,
+            "xmax": 594,
+            "ymax": 1143
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 53,
+          "token_uid": "fzng0129:p001:t000053",
+          "source_tsv_row": 94,
+          "text": "AMOUNT",
+          "confidence": 96.116295,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1204,
+            "ymin": 1121,
+            "xmax": 1304,
+            "ymax": 1147
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 54,
+          "token_uid": "fzng0129:p001:t000054",
+          "source_tsv_row": 96,
+          "text": "Statistical",
+          "confidence": 96.587219,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 258,
+            "ymin": 1166,
+            "xmax": 437,
+            "ymax": 1192
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 55,
+          "token_uid": "fzng0129:p001:t000055",
+          "source_tsv_row": 97,
+          "text": "Re-evaluation",
+          "confidence": 96.329094,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 461,
+            "ymin": 1167,
+            "xmax": 680,
+            "ymax": 1194
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 56,
+          "token_uid": "fzng0129:p001:t000056",
+          "source_tsv_row": 98,
+          "text": "of",
+          "confidence": 96.329094,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 696,
+            "ymin": 1169,
+            "xmax": 730,
+            "ymax": 1194
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 57,
+          "token_uid": "fzng0129:p001:t000057",
+          "source_tsv_row": 99,
+          "text": "$1,610.00",
+          "confidence": 95.853424,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1172,
+            "ymin": 1170,
+            "xmax": 1321,
+            "ymax": 1202
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 4
+        },
+        {
+          "token_id": 58,
+          "token_uid": "fzng0129:p001:t000058",
+          "source_tsv_row": 103,
+          "text": "Cardiovascular",
+          "confidence": 96.300987,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 1200,
+            "xmax": 493,
+            "ymax": 1226
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 59,
+          "token_uid": "fzng0129:p001:t000059",
+          "source_tsv_row": 104,
+          "text": "Respiratory",
+          "confidence": 96.208977,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 512,
+            "ymin": 1202,
+            "xmax": 695,
+            "ymax": 1233
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 60,
+          "token_uid": "fzng0129:p001:t000060",
+          "source_tsv_row": 105,
+          "text": "Data",
+          "confidence": 96.841507,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 714,
+            "ymin": 1203,
+            "xmax": 778,
+            "ymax": 1228
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 61,
+          "token_uid": "fzng0129:p001:t000061",
+          "source_tsv_row": 107,
+          "text": "for",
+          "confidence": 95.419365,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 257,
+            "ymin": 1234,
+            "xmax": 307,
+            "ymax": 1259
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 62,
+          "token_uid": "fzng0129:p001:t000062",
+          "source_tsv_row": 108,
+          "text": "Compounds",
+          "confidence": 93.29863,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 325,
+            "ymin": 1235,
+            "xmax": 474,
+            "ymax": 1265
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 63,
+          "token_uid": "fzng0129:p001:t000063",
+          "source_tsv_row": 109,
+          "text": "B-10,",
+          "confidence": 90.615746,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 494,
+            "ymin": 1235,
+            "xmax": 573,
+            "ymax": 1264
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 64,
+          "token_uid": "fzng0129:p001:t000064",
+          "source_tsv_row": 110,
+          "text": "B-67,",
+          "confidence": 91.398544,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 595,
+            "ymin": 1236,
+            "xmax": 674,
+            "ymax": 1265
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 4
+        },
+        {
+          "token_id": 65,
+          "token_uid": "fzng0129:p001:t000065",
+          "source_tsv_row": 111,
+          "text": "B-73,",
+          "confidence": 89.974594,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 696,
+            "ymin": 1236,
+            "xmax": 776,
+            "ymax": 1266
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 5
+        },
+        {
+          "token_id": 66,
+          "token_uid": "fzng0129:p001:t000066",
+          "source_tsv_row": 113,
+          "text": "B-72,",
+          "confidence": 91.097656,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 257,
+            "ymin": 1267,
+            "xmax": 336,
+            "ymax": 1297
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 1
+        },
+        {
+          "token_id": 67,
+          "token_uid": "fzng0129:p001:t000067",
+          "source_tsv_row": 114,
+          "text": "B-9,",
+          "confidence": 90.996536,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 358,
+            "ymin": 1268,
+            "xmax": 421,
+            "ymax": 1298
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 2
+        },
+        {
+          "token_id": 68,
+          "token_uid": "fzng0129:p001:t000068",
+          "source_tsv_row": 115,
+          "text": "B-65",
+          "confidence": 92.943954,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 442,
+            "ymin": 1268,
+            "xmax": 509,
+            "ymax": 1294
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 3
+        },
+        {
+          "token_id": 69,
+          "token_uid": "fzng0129:p001:t000069",
+          "source_tsv_row": 116,
+          "text": "and",
+          "confidence": 93.270134,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 526,
+            "ymin": 1269,
+            "xmax": 576,
+            "ymax": 1294
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 4
+        },
+        {
+          "token_id": 70,
+          "token_uid": "fzng0129:p001:t000070",
+          "source_tsv_row": 117,
+          "text": "B-17",
+          "confidence": 91.529587,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 596,
+            "ymin": 1269,
+            "xmax": 660,
+            "ymax": 1295
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 5
+        },
+        {
+          "token_id": 71,
+          "token_uid": "fzng0129:p001:t000071",
+          "source_tsv_row": 118,
+          "text": "@",
+          "confidence": 90.582527,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 680,
+            "ymin": 1270,
+            "xmax": 695,
+            "ymax": 1296
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 3,
+          "word_number": 6
+        },
+        {
+          "token_id": 72,
+          "token_uid": "fzng0129:p001:t000072",
+          "source_tsv_row": 120,
+          "text": "$230.00",
+          "confidence": 96.09314,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 257,
+            "ymin": 1299,
+            "xmax": 373,
+            "ymax": 1330
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 4,
+          "word_number": 1
+        },
+        {
+          "token_id": 73,
+          "token_uid": "fzng0129:p001:t000073",
+          "source_tsv_row": 121,
+          "text": "per",
+          "confidence": 96.816917,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 392,
+            "ymin": 1308,
+            "xmax": 441,
+            "ymax": 1333
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 4,
+          "word_number": 2
+        },
+        {
+          "token_id": 74,
+          "token_uid": "fzng0129:p001:t000074",
+          "source_tsv_row": 122,
+          "text": "compound",
+          "confidence": 96.663277,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 458,
+            "ymin": 1303,
+            "xmax": 592,
+            "ymax": 1334
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 4,
+          "word_number": 3
+        },
+        {
+          "token_id": 75,
+          "token_uid": "fzng0129:p001:t000075",
+          "source_tsv_row": 126,
+          "text": "REMITTANCE",
+          "confidence": 95.826126,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 646,
+            "ymin": 1406,
+            "xmax": 812,
+            "ymax": 1431
+          },
+          "block_number": 12,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 76,
+          "token_uid": "fzng0129:p001:t000076",
+          "source_tsv_row": 127,
+          "text": "ADDRESS:",
+          "confidence": 96.110283,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 830,
+            "ymin": 1406,
+            "xmax": 960,
+            "ymax": 1432
+          },
+          "block_number": 12,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 77,
+          "token_uid": "fzng0129:p001:t000077",
+          "source_tsv_row": 131,
+          "text": "Borriston",
+          "confidence": 91.678955,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 644,
+            "ymin": 1456,
+            "xmax": 795,
+            "ymax": 1482
+          },
+          "block_number": 13,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 78,
+          "token_uid": "fzng0129:p001:t000078",
+          "source_tsv_row": 132,
+          "text": "Laboratories,",
+          "confidence": 96.037651,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 815,
+            "ymin": 1457,
+            "xmax": 1028,
+            "ymax": 1488
+          },
+          "block_number": 13,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 79,
+          "token_uid": "fzng0129:p001:t000079",
+          "source_tsv_row": 133,
+          "text": "Inc.",
+          "confidence": 96.598,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1053,
+            "ymin": 1460,
+            "xmax": 1113,
+            "ymax": 1485
+          },
+          "block_number": 13,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 80,
+          "token_uid": "fzng0129:p001:t000080",
+          "source_tsv_row": 135,
+          "text": "DYNAMAC",
+          "confidence": 92.053856,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 644,
+            "ymin": 1490,
+            "xmax": 760,
+            "ymax": 1515
+          },
+          "block_number": 13,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 81,
+          "token_uid": "fzng0129:p001:t000081",
+          "source_tsv_row": 136,
+          "text": "BUILDING",
+          "confidence": 96.702835,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 780,
+            "ymin": 1491,
+            "xmax": 914,
+            "ymax": 1516
+          },
+          "block_number": 13,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 82,
+          "token_uid": "fzng0129:p001:t000082",
+          "source_tsv_row": 139,
+          "text": "11140",
+          "confidence": 95.668617,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 646,
+            "ymin": 1523,
+            "xmax": 726,
+            "ymax": 1548
+          },
+          "block_number": 13,
+          "paragraph_number": 2,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 83,
+          "token_uid": "fzng0129:p001:t000083",
+          "source_tsv_row": 140,
+          "text": "Rockville",
+          "confidence": 95.647095,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 746,
+            "ymin": 1523,
+            "xmax": 896,
+            "ymax": 1549
+          },
+          "block_number": 13,
+          "paragraph_number": 2,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 84,
+          "token_uid": "fzng0129:p001:t000084",
+          "source_tsv_row": 141,
+          "text": "Pike",
+          "confidence": 96.499374,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 916,
+            "ymin": 1524,
+            "xmax": 980,
+            "ymax": 1550
+          },
+          "block_number": 13,
+          "paragraph_number": 2,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 85,
+          "token_uid": "fzng0129:p001:t000085",
+          "source_tsv_row": 143,
+          "text": "Rockville,",
+          "confidence": 96.240692,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 644,
+            "ymin": 1556,
+            "xmax": 808,
+            "ymax": 1586
+          },
+          "block_number": 13,
+          "paragraph_number": 2,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 86,
+          "token_uid": "fzng0129:p001:t000086",
+          "source_tsv_row": 144,
+          "text": "Md.",
+          "confidence": 95.173058,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 830,
+            "ymin": 1557,
+            "xmax": 875,
+            "ymax": 1582
+          },
+          "block_number": 13,
+          "paragraph_number": 2,
+          "line_number": 2,
+          "word_number": 2
+        },
+        {
+          "token_id": 87,
+          "token_uid": "fzng0129:p001:t000087",
+          "source_tsv_row": 145,
+          "text": "20852",
+          "confidence": 95.173058,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 899,
+            "ymin": 1557,
+            "xmax": 981,
+            "ymax": 1582
+          },
+          "block_number": 13,
+          "paragraph_number": 2,
+          "line_number": 2,
+          "word_number": 3
+        },
+        {
+          "token_id": 88,
+          "token_uid": "fzng0129:p001:t000088",
+          "source_tsv_row": 149,
+          "text": "Attn:",
+          "confidence": 92.738174,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 643,
+            "ymin": 1688,
+            "xmax": 722,
+            "ymax": 1713
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 89,
+          "token_uid": "fzng0129:p001:t000089",
+          "source_tsv_row": 150,
+          "text": "B.",
+          "confidence": 91.637459,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 762,
+            "ymin": 1690,
+            "xmax": 789,
+            "ymax": 1714
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 90,
+          "token_uid": "fzng0129:p001:t000090",
+          "source_tsv_row": 151,
+          "text": "Belford",
+          "confidence": 96.731018,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 813,
+            "ymin": 1690,
+            "xmax": 928,
+            "ymax": 1715
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 91,
+          "token_uid": "fzng0129:p001:t000091",
+          "source_tsv_row": 153,
+          "text": "Accounting",
+          "confidence": 96.079018,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 761,
+            "ymin": 1722,
+            "xmax": 928,
+            "ymax": 1756
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 2,
+          "word_number": 1
+        },
+        {
+          "token_id": 92,
+          "token_uid": "fzng0129:p001:t000092",
+          "source_tsv_row": 157,
+          "text": "*",
+          "confidence": 37.42955,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 591,
+            "ymin": 1998,
+            "xmax": 608,
+            "ymax": 2015
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 93,
+          "token_uid": "fzng0129:p001:t000093",
+          "source_tsv_row": 158,
+          "text": "*",
+          "confidence": 18.513077,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 629,
+            "ymin": 1998,
+            "xmax": 642,
+            "ymax": 2015
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 94,
+          "token_uid": "fzng0129:p001:t000094",
+          "source_tsv_row": 159,
+          "text": "*",
+          "confidence": 57.802422,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 662,
+            "ymin": 1999,
+            "xmax": 675,
+            "ymax": 2015
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 95,
+          "token_uid": "fzng0129:p001:t000095",
+          "source_tsv_row": 160,
+          "text": "*",
+          "confidence": 81.522499,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 698,
+            "ymin": 1999,
+            "xmax": 708,
+            "ymax": 2015
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 96,
+          "token_uid": "fzng0129:p001:t000096",
+          "source_tsv_row": 161,
+          "text": "INVOICE",
+          "confidence": 91.077065,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 734,
+            "ymin": 1999,
+            "xmax": 842,
+            "ymax": 2026
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 97,
+          "token_uid": "fzng0129:p001:t000097",
+          "source_tsv_row": 162,
+          "text": "*",
+          "confidence": 78.480972,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 869,
+            "ymin": 2000,
+            "xmax": 878,
+            "ymax": 2016
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 6
+        },
+        {
+          "token_id": 98,
+          "token_uid": "fzng0129:p001:t000098",
+          "source_tsv_row": 163,
+          "text": "*",
+          "confidence": 78.480972,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 899,
+            "ymin": 2001,
+            "xmax": 911,
+            "ymax": 2017
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 7
+        },
+        {
+          "token_id": 99,
+          "token_uid": "fzng0129:p001:t000099",
+          "source_tsv_row": 164,
+          "text": "*",
+          "confidence": 79.582062,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 932,
+            "ymin": 2001,
+            "xmax": 945,
+            "ymax": 2017
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 8
+        },
+        {
+          "token_id": 100,
+          "token_uid": "fzng0129:p001:t000100",
+          "source_tsv_row": 165,
+          "text": "*®",
+          "confidence": 21.629456,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 962,
+            "ymin": 1994,
+            "xmax": 979,
+            "ymax": 2030
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 9
+        },
+        {
+          "token_id": 101,
+          "token_uid": "fzng0129:p001:t000101",
+          "source_tsv_row": 169,
+          "text": "A",
+          "confidence": 96.912323,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 269,
+            "ymin": 2152,
+            "xmax": 282,
+            "ymax": 2191
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 102,
+          "token_uid": "fzng0129:p001:t000102",
+          "source_tsv_row": 170,
+          "text": "Subsidiary",
+          "confidence": 96.816505,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 301,
+            "ymin": 2156,
+            "xmax": 420,
+            "ymax": 2186
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 103,
+          "token_uid": "fzng0129:p001:t000103",
+          "source_tsv_row": 171,
+          "text": "of",
+          "confidence": 91.775124,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 429,
+            "ymin": 2158,
+            "xmax": 453,
+            "ymax": 2182
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 104,
+          "token_uid": "fzng0129:p001:t000104",
+          "source_tsv_row": 172,
+          "text": "Dynamac",
+          "confidence": 91.775124,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 464,
+            "ymin": 2159,
+            "xmax": 576,
+            "ymax": 2186
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 105,
+          "token_uid": "fzng0129:p001:t000105",
+          "source_tsv_row": 173,
+          "text": "International,",
+          "confidence": 95.545296,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 589,
+            "ymin": 2159,
+            "xmax": 742,
+            "ymax": 2186
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 106,
+          "token_uid": "fzng0129:p001:t000106",
+          "source_tsv_row": 174,
+          "text": "Inc.",
+          "confidence": 95.749664,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 756,
+            "ymin": 2161,
+            "xmax": 796,
+            "ymax": 2184
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 6
+        },
+        {
+          "token_id": 107,
+          "token_uid": "fzng0129:p001:t000107",
+          "source_tsv_row": 178,
+          "text": "O9TTZ600",
+          "confidence": 79.648132,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1467,
+            "ymin": 1785,
+            "xmax": 1513,
+            "ymax": 1990
+          },
+          "block_number": 17,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        }
+      ],
+      "token_statistics": {
+        "total_ocr_rows": 177,
+        "malformed_rows": 0,
+        "non_word_rows": 69,
+        "word_level_rows": 108,
+        "empty_word_rows": 1,
+        "invalid_word_rows": 0,
+        "valid_word_count": 107
+      },
+      "row_issues": [],
+      "confidence_statistics": {
+        "confidence_sum": 9427.163135,
+        "mean_word_confidence": 88.1043,
+        "median_word_confidence": 95.1731,
+        "minimum_word_confidence": 0.0,
+        "maximum_word_confidence": 96.985794,
+        "high_confidence_word_count": 91,
+        "medium_confidence_word_count": 9,
+        "low_confidence_word_count": 7,
+        "low_confidence_percentage": 6.54
+      },
+      "ocr_runtime_seconds": 0.36214,
+      "raw_tsv_sha256": "9f90c83c6c3b85922a6b409f4b8395cacc62e4f178bb460f7925feeabefa4ac5",
+      "stderr_present": false
+    },
+    "sparse_text": {
+      "document_id": "fzng0129",
+      "dataset_split": "development",
+      "page_number": 1,
+      "image_width": 1706,
+      "image_height": 2239,
+      "coordinate_space": "rendered_image_pixels",
+      "coordinate_convention": "top_left_origin_xyxy",
+      "coordinate_bounds": "xmax and ymax are exclusive pixel edges",
+      "confidence_scale": "0-100",
+      "status": "completed",
+      "ocr_completed": true,
+      "word_count": 98,
+      "character_count": 711,
+      "text": "BORRISTON\nLABORATORIES, INC.\nBorriston Laboratories, Inc.\n5050 Beech Place\nTemple Hills, Maryland 20748\nTelephone: 301-899-3536\nTelex 248838\n* a * INVOICE kaekk\nSeptember 24, 1982\nLORILLARD, INC.\n420 English Street\nGreensboro, N.C..27405\nAttention:\nDr. Harry Minnemeyer\nREFERENCE:\nP. 0. #166C\nBLI REFERENCE:\n2212011414\nInvoice No.:\n1414-9\nDESCRIPTION\nAMOUNT\nStatistical Re-evaluation of\n$1,610.00\nCardiovascular Respiratory Data\nfor Compounds B-10, B-67, B-73,\nB-72, B-9, B-65 and B-17 @\n$230.00 per compound\nREMITTANCE ADDRESS:\nBorriston Laboratories, Inc.\nDYNAMAC BUILDING\n11140 Rockville Pike\nRockville, Md. 20852\nAttn:\nB. Belford\nAccounting\nerkekek INVOICE * * * *\nA Subsidiary of Dynamac Intemational, Inc.",
+      "words": [
+        {
+          "token_id": 1,
+          "token_uid": "fzng0129:p001:t000001",
+          "source_tsv_row": 6,
+          "text": "BORRISTON",
+          "confidence": 90.479988,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 268,
+            "ymin": 111,
+            "xmax": 674,
+            "ymax": 158
+          },
+          "block_number": 1,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 2,
+          "token_uid": "fzng0129:p001:t000002",
+          "source_tsv_row": 10,
+          "text": "LABORATORIES,",
+          "confidence": 96.412285,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 268,
+            "ymin": 170,
+            "xmax": 465,
+            "ymax": 193
+          },
+          "block_number": 2,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 3,
+          "token_uid": "fzng0129:p001:t000003",
+          "source_tsv_row": 11,
+          "text": "INC.",
+          "confidence": 95.692749,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 477,
+            "ymin": 170,
+            "xmax": 526,
+            "ymax": 191
+          },
+          "block_number": 2,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 4,
+          "token_uid": "fzng0129:p001:t000004",
+          "source_tsv_row": 15,
+          "text": "Borriston",
+          "confidence": 65.458176,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 269,
+            "ymin": 252,
+            "xmax": 361,
+            "ymax": 271
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 5,
+          "token_uid": "fzng0129:p001:t000005",
+          "source_tsv_row": 16,
+          "text": "Laboratories,",
+          "confidence": 95.722427,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 371,
+            "ymin": 251,
+            "xmax": 504,
+            "ymax": 274
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 6,
+          "token_uid": "fzng0129:p001:t000006",
+          "source_tsv_row": 17,
+          "text": "Inc.",
+          "confidence": 92.794106,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 516,
+            "ymin": 252,
+            "xmax": 552,
+            "ymax": 271
+          },
+          "block_number": 3,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 7,
+          "token_uid": "fzng0129:p001:t000007",
+          "source_tsv_row": 21,
+          "text": "5050",
+          "confidence": 96.498871,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 268,
+            "ymin": 281,
+            "xmax": 317,
+            "ymax": 300
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 8,
+          "token_uid": "fzng0129:p001:t000008",
+          "source_tsv_row": 22,
+          "text": "Beech",
+          "confidence": 96.278938,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 327,
+            "ymin": 280,
+            "xmax": 391,
+            "ymax": 300
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 9,
+          "token_uid": "fzng0129:p001:t000009",
+          "source_tsv_row": 23,
+          "text": "Place",
+          "confidence": 96.837532,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 402,
+            "ymin": 280,
+            "xmax": 458,
+            "ymax": 300
+          },
+          "block_number": 4,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 10,
+          "token_uid": "fzng0129:p001:t000010",
+          "source_tsv_row": 27,
+          "text": "Temple",
+          "confidence": 96.034065,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 267,
+            "ymin": 308,
+            "xmax": 347,
+            "ymax": 332
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 11,
+          "token_uid": "fzng0129:p001:t000011",
+          "source_tsv_row": 28,
+          "text": "Hills,",
+          "confidence": 96.84053,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 357,
+            "ymin": 308,
+            "xmax": 409,
+            "ymax": 330
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 12,
+          "token_uid": "fzng0129:p001:t000012",
+          "source_tsv_row": 29,
+          "text": "Maryland",
+          "confidence": 96.425514,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 418,
+            "ymin": 308,
+            "xmax": 519,
+            "ymax": 332
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 13,
+          "token_uid": "fzng0129:p001:t000013",
+          "source_tsv_row": 30,
+          "text": "20748",
+          "confidence": 96.891083,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 528,
+            "ymin": 309,
+            "xmax": 590,
+            "ymax": 328
+          },
+          "block_number": 5,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 14,
+          "token_uid": "fzng0129:p001:t000014",
+          "source_tsv_row": 34,
+          "text": "Telephone:",
+          "confidence": 96.732475,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 267,
+            "ymin": 350,
+            "xmax": 384,
+            "ymax": 374
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 15,
+          "token_uid": "fzng0129:p001:t000015",
+          "source_tsv_row": 35,
+          "text": "301-899-3536",
+          "confidence": 96.248268,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 394,
+            "ymin": 352,
+            "xmax": 531,
+            "ymax": 371
+          },
+          "block_number": 6,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 16,
+          "token_uid": "fzng0129:p001:t000016",
+          "source_tsv_row": 39,
+          "text": "Telex",
+          "confidence": 0.747559,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 267,
+            "ymin": 375,
+            "xmax": 329,
+            "ymax": 398
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 17,
+          "token_uid": "fzng0129:p001:t000017",
+          "source_tsv_row": 40,
+          "text": "248838",
+          "confidence": 95.585358,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 338,
+            "ymin": 378,
+            "xmax": 413,
+            "ymax": 398
+          },
+          "block_number": 7,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 18,
+          "token_uid": "fzng0129:p001:t000018",
+          "source_tsv_row": 44,
+          "text": "*",
+          "confidence": 79.560699,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 632,
+            "ymin": 407,
+            "xmax": 648,
+            "ymax": 422
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 19,
+          "token_uid": "fzng0129:p001:t000019",
+          "source_tsv_row": 45,
+          "text": "a",
+          "confidence": 16.886208,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 667,
+            "ymin": 376,
+            "xmax": 716,
+            "ymax": 422
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 20,
+          "token_uid": "fzng0129:p001:t000020",
+          "source_tsv_row": 46,
+          "text": "*",
+          "confidence": 90.874451,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 734,
+            "ymin": 408,
+            "xmax": 750,
+            "ymax": 422
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 21,
+          "token_uid": "fzng0129:p001:t000021",
+          "source_tsv_row": 47,
+          "text": "INVOICE",
+          "confidence": 95.951416,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 770,
+            "ymin": 408,
+            "xmax": 884,
+            "ymax": 434
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 22,
+          "token_uid": "fzng0129:p001:t000022",
+          "source_tsv_row": 48,
+          "text": "kaekk",
+          "confidence": 3.923531,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 902,
+            "ymin": 409,
+            "xmax": 1020,
+            "ymax": 424
+          },
+          "block_number": 8,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 23,
+          "token_uid": "fzng0129:p001:t000023",
+          "source_tsv_row": 52,
+          "text": "September",
+          "confidence": 96.488831,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 260,
+            "ymin": 563,
+            "xmax": 411,
+            "ymax": 595
+          },
+          "block_number": 9,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 24,
+          "token_uid": "fzng0129:p001:t000024",
+          "source_tsv_row": 53,
+          "text": "24,",
+          "confidence": 96.321915,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 430,
+            "ymin": 564,
+            "xmax": 475,
+            "ymax": 594
+          },
+          "block_number": 9,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 25,
+          "token_uid": "fzng0129:p001:t000025",
+          "source_tsv_row": 54,
+          "text": "1982",
+          "confidence": 96.90535,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 498,
+            "ymin": 564,
+            "xmax": 562,
+            "ymax": 590
+          },
+          "block_number": 9,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 26,
+          "token_uid": "fzng0129:p001:t000026",
+          "source_tsv_row": 58,
+          "text": "LORILLARD,",
+          "confidence": 91.733757,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 261,
+            "ymin": 737,
+            "xmax": 424,
+            "ymax": 768
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 27,
+          "token_uid": "fzng0129:p001:t000027",
+          "source_tsv_row": 59,
+          "text": "INC.",
+          "confidence": 96.484138,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 448,
+            "ymin": 738,
+            "xmax": 507,
+            "ymax": 764
+          },
+          "block_number": 10,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 28,
+          "token_uid": "fzng0129:p001:t000028",
+          "source_tsv_row": 63,
+          "text": "420",
+          "confidence": 96.216843,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 258,
+            "ymin": 771,
+            "xmax": 309,
+            "ymax": 797
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 29,
+          "token_uid": "fzng0129:p001:t000029",
+          "source_tsv_row": 64,
+          "text": "English",
+          "confidence": 95.946411,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 328,
+            "ymin": 771,
+            "xmax": 443,
+            "ymax": 805
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 30,
+          "token_uid": "fzng0129:p001:t000030",
+          "source_tsv_row": 65,
+          "text": "Street",
+          "confidence": 96.070534,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 462,
+            "ymin": 773,
+            "xmax": 562,
+            "ymax": 801
+          },
+          "block_number": 11,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 31,
+          "token_uid": "fzng0129:p001:t000031",
+          "source_tsv_row": 69,
+          "text": "Greensboro,",
+          "confidence": 93.297707,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 807,
+            "xmax": 441,
+            "ymax": 837
+          },
+          "block_number": 12,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 32,
+          "token_uid": "fzng0129:p001:t000032",
+          "source_tsv_row": 70,
+          "text": "N.C..27405",
+          "confidence": 91.55175,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 462,
+            "ymin": 807,
+            "xmax": 629,
+            "ymax": 834
+          },
+          "block_number": 12,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 33,
+          "token_uid": "fzng0129:p001:t000033",
+          "source_tsv_row": 74,
+          "text": "Attention:",
+          "confidence": 96.513969,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 875,
+            "xmax": 423,
+            "ymax": 901
+          },
+          "block_number": 13,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 34,
+          "token_uid": "fzng0129:p001:t000034",
+          "source_tsv_row": 78,
+          "text": "Dr.",
+          "confidence": 96.76049,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 462,
+            "ymin": 877,
+            "xmax": 506,
+            "ymax": 902
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 35,
+          "token_uid": "fzng0129:p001:t000035",
+          "source_tsv_row": 79,
+          "text": "Harry",
+          "confidence": 93.301216,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 877,
+            "xmax": 612,
+            "ymax": 909
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 36,
+          "token_uid": "fzng0129:p001:t000036",
+          "source_tsv_row": 80,
+          "text": "Minnemeyer",
+          "confidence": 92.226227,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 630,
+            "ymin": 877,
+            "xmax": 798,
+            "ymax": 909
+          },
+          "block_number": 14,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 37,
+          "token_uid": "fzng0129:p001:t000037",
+          "source_tsv_row": 84,
+          "text": "REFERENCE:",
+          "confidence": 94.588058,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 260,
+            "ymin": 932,
+            "xmax": 422,
+            "ymax": 971
+          },
+          "block_number": 15,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 38,
+          "token_uid": "fzng0129:p001:t000038",
+          "source_tsv_row": 88,
+          "text": "P.",
+          "confidence": 86.623466,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 945,
+            "xmax": 556,
+            "ymax": 971
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 39,
+          "token_uid": "fzng0129:p001:t000039",
+          "source_tsv_row": 89,
+          "text": "0.",
+          "confidence": 77.980812,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 580,
+            "ymin": 945,
+            "xmax": 607,
+            "ymax": 971
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 40,
+          "token_uid": "fzng0129:p001:t000040",
+          "source_tsv_row": 90,
+          "text": "#166C",
+          "confidence": 89.724945,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 631,
+            "ymin": 945,
+            "xmax": 712,
+            "ymax": 972
+          },
+          "block_number": 16,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 41,
+          "token_uid": "fzng0129:p001:t000041",
+          "source_tsv_row": 94,
+          "text": "BLI",
+          "confidence": 91.848068,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 979,
+            "xmax": 305,
+            "ymax": 1004
+          },
+          "block_number": 17,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 42,
+          "token_uid": "fzng0129:p001:t000042",
+          "source_tsv_row": 95,
+          "text": "REFERENCE:",
+          "confidence": 96.351158,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 327,
+            "ymin": 979,
+            "xmax": 489,
+            "ymax": 1005
+          },
+          "block_number": 17,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 43,
+          "token_uid": "fzng0129:p001:t000043",
+          "source_tsv_row": 99,
+          "text": "2212011414",
+          "confidence": 96.25695,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 979,
+            "xmax": 696,
+            "ymax": 1006
+          },
+          "block_number": 18,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 44,
+          "token_uid": "fzng0129:p001:t000044",
+          "source_tsv_row": 103,
+          "text": "Invoice",
+          "confidence": 93.291779,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 261,
+            "ymin": 1013,
+            "xmax": 375,
+            "ymax": 1039
+          },
+          "block_number": 19,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 45,
+          "token_uid": "fzng0129:p001:t000045",
+          "source_tsv_row": 104,
+          "text": "No.:",
+          "confidence": 87.651535,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 394,
+            "ymin": 1014,
+            "xmax": 455,
+            "ymax": 1040
+          },
+          "block_number": 19,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 46,
+          "token_uid": "fzng0129:p001:t000046",
+          "source_tsv_row": 108,
+          "text": "1414-9",
+          "confidence": 96.628059,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 530,
+            "ymin": 1014,
+            "xmax": 629,
+            "ymax": 1040
+          },
+          "block_number": 20,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 47,
+          "token_uid": "fzng0129:p001:t000047",
+          "source_tsv_row": 112,
+          "text": "DESCRIPTION",
+          "confidence": 96.378647,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 411,
+            "ymin": 1116,
+            "xmax": 594,
+            "ymax": 1143
+          },
+          "block_number": 21,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 48,
+          "token_uid": "fzng0129:p001:t000048",
+          "source_tsv_row": 116,
+          "text": "AMOUNT",
+          "confidence": 96.24498,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1204,
+            "ymin": 1121,
+            "xmax": 1304,
+            "ymax": 1147
+          },
+          "block_number": 22,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 49,
+          "token_uid": "fzng0129:p001:t000049",
+          "source_tsv_row": 120,
+          "text": "Statistical",
+          "confidence": 96.587219,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 258,
+            "ymin": 1166,
+            "xmax": 437,
+            "ymax": 1192
+          },
+          "block_number": 23,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 50,
+          "token_uid": "fzng0129:p001:t000050",
+          "source_tsv_row": 121,
+          "text": "Re-evaluation",
+          "confidence": 96.329094,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 461,
+            "ymin": 1167,
+            "xmax": 680,
+            "ymax": 1194
+          },
+          "block_number": 23,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 51,
+          "token_uid": "fzng0129:p001:t000051",
+          "source_tsv_row": 122,
+          "text": "of",
+          "confidence": 96.329094,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 696,
+            "ymin": 1169,
+            "xmax": 730,
+            "ymax": 1194
+          },
+          "block_number": 23,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 52,
+          "token_uid": "fzng0129:p001:t000052",
+          "source_tsv_row": 126,
+          "text": "$1,610.00",
+          "confidence": 95.347748,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1172,
+            "ymin": 1170,
+            "xmax": 1321,
+            "ymax": 1202
+          },
+          "block_number": 24,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 53,
+          "token_uid": "fzng0129:p001:t000053",
+          "source_tsv_row": 130,
+          "text": "Cardiovascular",
+          "confidence": 96.300987,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 259,
+            "ymin": 1200,
+            "xmax": 493,
+            "ymax": 1226
+          },
+          "block_number": 25,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 54,
+          "token_uid": "fzng0129:p001:t000054",
+          "source_tsv_row": 131,
+          "text": "Respiratory",
+          "confidence": 96.208977,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 512,
+            "ymin": 1202,
+            "xmax": 695,
+            "ymax": 1233
+          },
+          "block_number": 25,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 55,
+          "token_uid": "fzng0129:p001:t000055",
+          "source_tsv_row": 132,
+          "text": "Data",
+          "confidence": 96.841507,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 714,
+            "ymin": 1203,
+            "xmax": 778,
+            "ymax": 1228
+          },
+          "block_number": 25,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 56,
+          "token_uid": "fzng0129:p001:t000056",
+          "source_tsv_row": 136,
+          "text": "for",
+          "confidence": 95.419365,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 257,
+            "ymin": 1234,
+            "xmax": 307,
+            "ymax": 1259
+          },
+          "block_number": 26,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 57,
+          "token_uid": "fzng0129:p001:t000057",
+          "source_tsv_row": 137,
+          "text": "Compounds",
+          "confidence": 93.29863,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 325,
+            "ymin": 1235,
+            "xmax": 474,
+            "ymax": 1265
+          },
+          "block_number": 26,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 58,
+          "token_uid": "fzng0129:p001:t000058",
+          "source_tsv_row": 138,
+          "text": "B-10,",
+          "confidence": 90.615746,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 494,
+            "ymin": 1235,
+            "xmax": 573,
+            "ymax": 1264
+          },
+          "block_number": 26,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 59,
+          "token_uid": "fzng0129:p001:t000059",
+          "source_tsv_row": 139,
+          "text": "B-67,",
+          "confidence": 91.398544,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 595,
+            "ymin": 1236,
+            "xmax": 674,
+            "ymax": 1265
+          },
+          "block_number": 26,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 60,
+          "token_uid": "fzng0129:p001:t000060",
+          "source_tsv_row": 140,
+          "text": "B-73,",
+          "confidence": 89.974594,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 696,
+            "ymin": 1236,
+            "xmax": 776,
+            "ymax": 1266
+          },
+          "block_number": 26,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 61,
+          "token_uid": "fzng0129:p001:t000061",
+          "source_tsv_row": 144,
+          "text": "B-72,",
+          "confidence": 90.574875,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 257,
+            "ymin": 1267,
+            "xmax": 336,
+            "ymax": 1297
+          },
+          "block_number": 27,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 62,
+          "token_uid": "fzng0129:p001:t000062",
+          "source_tsv_row": 145,
+          "text": "B-9,",
+          "confidence": 90.749687,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 358,
+            "ymin": 1268,
+            "xmax": 421,
+            "ymax": 1298
+          },
+          "block_number": 27,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 63,
+          "token_uid": "fzng0129:p001:t000063",
+          "source_tsv_row": 146,
+          "text": "B-65",
+          "confidence": 90.658005,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 442,
+            "ymin": 1268,
+            "xmax": 509,
+            "ymax": 1294
+          },
+          "block_number": 27,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 64,
+          "token_uid": "fzng0129:p001:t000064",
+          "source_tsv_row": 147,
+          "text": "and",
+          "confidence": 93.281593,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 526,
+            "ymin": 1269,
+            "xmax": 576,
+            "ymax": 1294
+          },
+          "block_number": 27,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 65,
+          "token_uid": "fzng0129:p001:t000065",
+          "source_tsv_row": 148,
+          "text": "B-17",
+          "confidence": 92.033096,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 596,
+            "ymin": 1269,
+            "xmax": 660,
+            "ymax": 1295
+          },
+          "block_number": 27,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 66,
+          "token_uid": "fzng0129:p001:t000066",
+          "source_tsv_row": 149,
+          "text": "@",
+          "confidence": 89.169022,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 680,
+            "ymin": 1270,
+            "xmax": 695,
+            "ymax": 1296
+          },
+          "block_number": 27,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 6
+        },
+        {
+          "token_id": 67,
+          "token_uid": "fzng0129:p001:t000067",
+          "source_tsv_row": 153,
+          "text": "$230.00",
+          "confidence": 96.09314,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 257,
+            "ymin": 1299,
+            "xmax": 373,
+            "ymax": 1330
+          },
+          "block_number": 28,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 68,
+          "token_uid": "fzng0129:p001:t000068",
+          "source_tsv_row": 154,
+          "text": "per",
+          "confidence": 96.816917,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 392,
+            "ymin": 1308,
+            "xmax": 441,
+            "ymax": 1333
+          },
+          "block_number": 28,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 69,
+          "token_uid": "fzng0129:p001:t000069",
+          "source_tsv_row": 155,
+          "text": "compound",
+          "confidence": 96.663277,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 458,
+            "ymin": 1303,
+            "xmax": 592,
+            "ymax": 1334
+          },
+          "block_number": 28,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 70,
+          "token_uid": "fzng0129:p001:t000070",
+          "source_tsv_row": 159,
+          "text": "REMITTANCE",
+          "confidence": 95.826126,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 646,
+            "ymin": 1406,
+            "xmax": 812,
+            "ymax": 1431
+          },
+          "block_number": 29,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 71,
+          "token_uid": "fzng0129:p001:t000071",
+          "source_tsv_row": 160,
+          "text": "ADDRESS:",
+          "confidence": 96.110283,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 830,
+            "ymin": 1406,
+            "xmax": 960,
+            "ymax": 1432
+          },
+          "block_number": 29,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 72,
+          "token_uid": "fzng0129:p001:t000072",
+          "source_tsv_row": 164,
+          "text": "Borriston",
+          "confidence": 91.678955,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 644,
+            "ymin": 1456,
+            "xmax": 795,
+            "ymax": 1482
+          },
+          "block_number": 30,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 73,
+          "token_uid": "fzng0129:p001:t000073",
+          "source_tsv_row": 165,
+          "text": "Laboratories,",
+          "confidence": 96.037651,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 815,
+            "ymin": 1457,
+            "xmax": 1028,
+            "ymax": 1488
+          },
+          "block_number": 30,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 74,
+          "token_uid": "fzng0129:p001:t000074",
+          "source_tsv_row": 166,
+          "text": "Inc.",
+          "confidence": 96.598,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 1053,
+            "ymin": 1460,
+            "xmax": 1113,
+            "ymax": 1485
+          },
+          "block_number": 30,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 75,
+          "token_uid": "fzng0129:p001:t000075",
+          "source_tsv_row": 170,
+          "text": "DYNAMAC",
+          "confidence": 91.268059,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 644,
+            "ymin": 1490,
+            "xmax": 760,
+            "ymax": 1515
+          },
+          "block_number": 31,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 76,
+          "token_uid": "fzng0129:p001:t000076",
+          "source_tsv_row": 171,
+          "text": "BUILDING",
+          "confidence": 96.065636,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 780,
+            "ymin": 1491,
+            "xmax": 914,
+            "ymax": 1516
+          },
+          "block_number": 31,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 77,
+          "token_uid": "fzng0129:p001:t000077",
+          "source_tsv_row": 175,
+          "text": "11140",
+          "confidence": 95.668617,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 646,
+            "ymin": 1523,
+            "xmax": 726,
+            "ymax": 1548
+          },
+          "block_number": 32,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 78,
+          "token_uid": "fzng0129:p001:t000078",
+          "source_tsv_row": 176,
+          "text": "Rockville",
+          "confidence": 95.647095,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 746,
+            "ymin": 1523,
+            "xmax": 896,
+            "ymax": 1549
+          },
+          "block_number": 32,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 79,
+          "token_uid": "fzng0129:p001:t000079",
+          "source_tsv_row": 177,
+          "text": "Pike",
+          "confidence": 96.499374,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 916,
+            "ymin": 1524,
+            "xmax": 980,
+            "ymax": 1550
+          },
+          "block_number": 32,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 80,
+          "token_uid": "fzng0129:p001:t000080",
+          "source_tsv_row": 181,
+          "text": "Rockville,",
+          "confidence": 96.240692,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 644,
+            "ymin": 1556,
+            "xmax": 808,
+            "ymax": 1586
+          },
+          "block_number": 33,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 81,
+          "token_uid": "fzng0129:p001:t000081",
+          "source_tsv_row": 182,
+          "text": "Md.",
+          "confidence": 95.173058,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 830,
+            "ymin": 1557,
+            "xmax": 875,
+            "ymax": 1582
+          },
+          "block_number": 33,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 82,
+          "token_uid": "fzng0129:p001:t000082",
+          "source_tsv_row": 183,
+          "text": "20852",
+          "confidence": 95.173058,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 899,
+            "ymin": 1557,
+            "xmax": 981,
+            "ymax": 1582
+          },
+          "block_number": 33,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 83,
+          "token_uid": "fzng0129:p001:t000083",
+          "source_tsv_row": 187,
+          "text": "Attn:",
+          "confidence": 96.407196,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 643,
+            "ymin": 1688,
+            "xmax": 722,
+            "ymax": 1713
+          },
+          "block_number": 34,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 84,
+          "token_uid": "fzng0129:p001:t000084",
+          "source_tsv_row": 191,
+          "text": "B.",
+          "confidence": 90.079041,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 762,
+            "ymin": 1690,
+            "xmax": 789,
+            "ymax": 1714
+          },
+          "block_number": 35,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 85,
+          "token_uid": "fzng0129:p001:t000085",
+          "source_tsv_row": 192,
+          "text": "Belford",
+          "confidence": 96.14399,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 813,
+            "ymin": 1690,
+            "xmax": 928,
+            "ymax": 1715
+          },
+          "block_number": 35,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 86,
+          "token_uid": "fzng0129:p001:t000086",
+          "source_tsv_row": 196,
+          "text": "Accounting",
+          "confidence": 96.079018,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 761,
+            "ymin": 1722,
+            "xmax": 928,
+            "ymax": 1756
+          },
+          "block_number": 36,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 87,
+          "token_uid": "fzng0129:p001:t000087",
+          "source_tsv_row": 200,
+          "text": "erkekek",
+          "confidence": 7.058525,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 591,
+            "ymin": 1998,
+            "xmax": 708,
+            "ymax": 2015
+          },
+          "block_number": 37,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 88,
+          "token_uid": "fzng0129:p001:t000088",
+          "source_tsv_row": 201,
+          "text": "INVOICE",
+          "confidence": 92.489281,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 729,
+            "ymin": 1999,
+            "xmax": 842,
+            "ymax": 2026
+          },
+          "block_number": 37,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 89,
+          "token_uid": "fzng0129:p001:t000089",
+          "source_tsv_row": 202,
+          "text": "*",
+          "confidence": 85.160805,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 862,
+            "ymin": 2000,
+            "xmax": 878,
+            "ymax": 2016
+          },
+          "block_number": 37,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 90,
+          "token_uid": "fzng0129:p001:t000090",
+          "source_tsv_row": 203,
+          "text": "*",
+          "confidence": 85.160805,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 896,
+            "ymin": 2001,
+            "xmax": 911,
+            "ymax": 2017
+          },
+          "block_number": 37,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 91,
+          "token_uid": "fzng0129:p001:t000091",
+          "source_tsv_row": 204,
+          "text": "*",
+          "confidence": 80.913895,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 930,
+            "ymin": 2001,
+            "xmax": 945,
+            "ymax": 2017
+          },
+          "block_number": 37,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 92,
+          "token_uid": "fzng0129:p001:t000092",
+          "source_tsv_row": 205,
+          "text": "*",
+          "confidence": 36.972038,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 964,
+            "ymin": 2002,
+            "xmax": 979,
+            "ymax": 2018
+          },
+          "block_number": 37,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 6
+        },
+        {
+          "token_id": 93,
+          "token_uid": "fzng0129:p001:t000093",
+          "source_tsv_row": 209,
+          "text": "A",
+          "confidence": 96.880363,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 269,
+            "ymin": 2152,
+            "xmax": 282,
+            "ymax": 2190
+          },
+          "block_number": 38,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 1
+        },
+        {
+          "token_id": 94,
+          "token_uid": "fzng0129:p001:t000094",
+          "source_tsv_row": 210,
+          "text": "Subsidiary",
+          "confidence": 96.880363,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 301,
+            "ymin": 2156,
+            "xmax": 420,
+            "ymax": 2186
+          },
+          "block_number": 38,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 2
+        },
+        {
+          "token_id": 95,
+          "token_uid": "fzng0129:p001:t000095",
+          "source_tsv_row": 211,
+          "text": "of",
+          "confidence": 93.290894,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 429,
+            "ymin": 2158,
+            "xmax": 453,
+            "ymax": 2182
+          },
+          "block_number": 38,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 3
+        },
+        {
+          "token_id": 96,
+          "token_uid": "fzng0129:p001:t000096",
+          "source_tsv_row": 212,
+          "text": "Dynamac",
+          "confidence": 92.993774,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 464,
+            "ymin": 2159,
+            "xmax": 576,
+            "ymax": 2186
+          },
+          "block_number": 38,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 4
+        },
+        {
+          "token_id": 97,
+          "token_uid": "fzng0129:p001:t000097",
+          "source_tsv_row": 213,
+          "text": "Intemational,",
+          "confidence": 95.080666,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 589,
+            "ymin": 2155,
+            "xmax": 742,
+            "ymax": 2212
+          },
+          "block_number": 38,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 5
+        },
+        {
+          "token_id": 98,
+          "token_uid": "fzng0129:p001:t000098",
+          "source_tsv_row": 214,
+          "text": "Inc.",
+          "confidence": 96.611343,
+          "page_number": 1,
+          "engine_page_number": 1,
+          "bbox": {
+            "xmin": 756,
+            "ymin": 2161,
+            "xmax": 796,
+            "ymax": 2184
+          },
+          "block_number": 38,
+          "paragraph_number": 1,
+          "line_number": 1,
+          "word_number": 6
+        }
+      ],
+      "token_statistics": {
+        "total_ocr_rows": 213,
+        "malformed_rows": 0,
+        "non_word_rows": 115,
+        "word_level_rows": 98,
+        "empty_word_rows": 0,
+        "invalid_word_rows": 0,
+        "valid_word_count": 98
+      },
+      "row_issues": [],
+      "confidence_statistics": {
+        "confidence_sum": 8769.143542,
+        "mean_word_confidence": 89.4811,
+        "median_word_confidence": 95.6807,
+        "minimum_word_confidence": 0.747559,
+        "maximum_word_confidence": 96.90535,
+        "high_confidence_word_count": 90,
+        "medium_confidence_word_count": 3,
+        "low_confidence_word_count": 5,
+        "low_confidence_percentage": 5.1
+      },
+      "ocr_runtime_seconds": 0.347468,
+      "raw_tsv_sha256": "8fe9f6a364bbbe433886f15b7a57dc9247ce15b9c78bdcb4814dc5d28375215a",
+      "stderr_present": false
+    }
+  },
+  "ocr_representation": "page-local; actual identity in page metadata",
+  "elapsed_seconds": 0.838215
+}

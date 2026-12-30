@@ -1,0 +1,1197 @@
+{
+  "version": "1.0",
+  "run_id": "ablation_dev_v1",
+  "dataset_split": "development",
+  "experiment_count": 8,
+  "field_metric_row_count": 120,
+  "evaluation_input_hashes": {
+    "baseline": "8d19c21e24f27212b8de8207e4d961e675999c1d3293be25d7da196eae236cb1",
+    "control": "99b090aaa9d59a72471186ba707ab1b9e8e8793055619e02ea268915fe8ff84d",
+    "contrast": "c1905951b1c980ca24837dee742fd6f403ccd771ae730ab597ffa7a7e35f9950",
+    "sparse": "1ce56766469847e47384e60f61d5200d90ced24c76ce65ab76f9865e9aea0628",
+    "full": "34ba41cf18d577ced749a43bd7dea6aeca1ae673aa03a52e801aa698687ff39c",
+    "no_bbox": "ab69b40a31d82f008114227f85515dec3e520487a452b43b3196493368db3b83",
+    "offline_policy": "545cf1028bf46d7c67860c14aded8fa83e87423bf6f42ace400b5f013f1f99d5",
+    "integrated_policy": "65c73d0cce4d1a7bf4bfc89d163594dbf220845c75c76f561b95b18f39ecf903"
+  },
+  "evaluation_inputs_unchanged": true,
+  "offline_integrated_metrics_equal": true,
+  "recommended_configuration": "integrated_policy",
+  "joint_f1_gain_over_baseline": 0.11511302467376838,
+  "runtime_reduction_vs_full": 0.43782728027141216,
+  "ground_truth_annotations_read_by_report": false,
+  "held_out_test_accessed": false,
+  "aggregate_results": [
+    {
+      "configuration": "baseline",
+      "method": "baseline",
+      "evaluation_run_id": "baseline_eval_v1",
+      "text_micro_average_precision": 0.6077981651376146,
+      "text_micro_average_recall": 0.41341653666146644,
+      "text_micro_average_f1": 0.49210770659238623,
+      "text_macro_average_precision": 0.5811453449404386,
+      "text_macro_average_recall": 0.36260327613212107,
+      "text_macro_average_f1": 0.4347575446228766,
+      "localization_micro_average_precision": 0.4825174825174825,
+      "localization_micro_average_recall": 0.3264984227129338,
+      "localization_micro_average_f1": 0.3894637817497648,
+      "localization_macro_average_precision": 0.4391115609536661,
+      "localization_macro_average_recall": 0.28314180431183644,
+      "localization_macro_average_f1": 0.33328451995336766,
+      "joint_micro_average_precision": 0.4125874125874126,
+      "joint_micro_average_recall": 0.27917981072555204,
+      "joint_micro_average_f1": 0.3330197554092192,
+      "joint_macro_average_precision": 0.38733671786303364,
+      "joint_macro_average_recall": 0.24535384325724968,
+      "joint_macro_average_f1": 0.2905658373706956,
+      "processing_seconds": 0.6158860000000003,
+      "runtime_measured": true
+    },
+    {
+      "configuration": "control",
+      "method": "improved",
+      "evaluation_run_id": "ablation_control_eval_v1",
+      "text_micro_average_precision": 0.5372848948374761,
+      "text_micro_average_recall": 0.43837753510140404,
+      "text_micro_average_f1": 0.48281786941580757,
+      "text_macro_average_precision": 0.5291257195040042,
+      "text_macro_average_recall": 0.3879674641647267,
+      "text_macro_average_f1": 0.43263772671594775,
+      "localization_micro_average_precision": 0.5213178294573644,
+      "localization_micro_average_recall": 0.4242902208201893,
+      "localization_micro_average_f1": 0.4678260869565218,
+      "localization_macro_average_precision": 0.4964716467982542,
+      "localization_macro_average_recall": 0.3736636489015205,
+      "localization_macro_average_f1": 0.40960408834809015,
+      "joint_micro_average_precision": 0.45930232558139533,
+      "joint_micro_average_recall": 0.37381703470031546,
+      "joint_micro_average_f1": 0.4121739130434782,
+      "joint_macro_average_precision": 0.44772034395153415,
+      "joint_macro_average_recall": 0.32682296751761764,
+      "joint_macro_average_f1": 0.3642485339265929,
+      "processing_seconds": 17.383871,
+      "runtime_measured": true
+    },
+    {
+      "configuration": "contrast",
+      "method": "improved",
+      "evaluation_run_id": "ablation_contrast_eval_v1",
+      "text_micro_average_precision": 0.539047619047619,
+      "text_micro_average_recall": 0.4414976599063963,
+      "text_micro_average_f1": 0.4854202401372213,
+      "text_macro_average_precision": 0.529798796427081,
+      "text_macro_average_recall": 0.38999792101751857,
+      "text_macro_average_f1": 0.4343314458408596,
+      "localization_micro_average_precision": 0.5231660231660231,
+      "localization_micro_average_recall": 0.4274447949526814,
+      "localization_micro_average_f1": 0.4704861111111111,
+      "localization_macro_average_precision": 0.4972900991792065,
+      "localization_macro_average_recall": 0.37571493095280256,
+      "localization_macro_average_f1": 0.41136329670432986,
+      "joint_micro_average_precision": 0.4613899613899614,
+      "joint_micro_average_recall": 0.37697160883280756,
+      "joint_micro_average_f1": 0.4149305555555556,
+      "joint_macro_average_precision": 0.4486132010943913,
+      "joint_macro_average_recall": 0.3288742495688997,
+      "joint_macro_average_f1": 0.3660308897612041,
+      "processing_seconds": 110.20047800000003,
+      "runtime_measured": true
+    },
+    {
+      "configuration": "sparse",
+      "method": "improved",
+      "evaluation_run_id": "ablation_sparse_eval_v1",
+      "text_micro_average_precision": 0.5119236883942766,
+      "text_micro_average_recall": 0.5023400936037441,
+      "text_micro_average_f1": 0.5070866141732282,
+      "text_macro_average_precision": 0.485488054847229,
+      "text_macro_average_recall": 0.4336538586650794,
+      "text_macro_average_f1": 0.4451934823162875,
+      "localization_micro_average_precision": 0.499194847020934,
+      "localization_micro_average_recall": 0.4889589905362776,
+      "localization_micro_average_f1": 0.49402390438247007,
+      "localization_macro_average_precision": 0.4641337537553384,
+      "localization_macro_average_recall": 0.42156710163609706,
+      "localization_macro_average_f1": 0.4273612953008617,
+      "joint_micro_average_precision": 0.44122383252818037,
+      "joint_micro_average_recall": 0.43217665615141954,
+      "joint_micro_average_f1": 0.43665338645418333,
+      "joint_macro_average_precision": 0.41518827437556355,
+      "joint_macro_average_recall": 0.3688084033631843,
+      "joint_macro_average_f1": 0.37900474232783815,
+      "processing_seconds": 126.14645999999999,
+      "runtime_measured": true
+    },
+    {
+      "configuration": "full",
+      "method": "improved",
+      "evaluation_run_id": "improved_eval_v1",
+      "text_micro_average_precision": 0.5119236883942766,
+      "text_micro_average_recall": 0.5023400936037441,
+      "text_micro_average_f1": 0.5070866141732282,
+      "text_macro_average_precision": 0.485488054847229,
+      "text_macro_average_recall": 0.4336538586650794,
+      "text_macro_average_f1": 0.4451934823162875,
+      "localization_micro_average_precision": 0.499194847020934,
+      "localization_micro_average_recall": 0.4889589905362776,
+      "localization_micro_average_f1": 0.49402390438247007,
+      "localization_macro_average_precision": 0.4641337537553384,
+      "localization_macro_average_recall": 0.42156710163609706,
+      "localization_macro_average_f1": 0.4273612953008617,
+      "joint_micro_average_precision": 0.44122383252818037,
+      "joint_micro_average_recall": 0.43217665615141954,
+      "joint_micro_average_f1": 0.43665338645418333,
+      "joint_macro_average_precision": 0.41518827437556355,
+      "joint_macro_average_recall": 0.3688084033631843,
+      "joint_macro_average_f1": 0.37900474232783815,
+      "processing_seconds": 235.820623,
+      "runtime_measured": true
+    },
+    {
+      "configuration": "no_bbox",
+      "method": "improved",
+      "evaluation_run_id": "ablation_no_bbox_eval_v1",
+      "text_micro_average_precision": 0.5119236883942766,
+      "text_micro_average_recall": 0.5023400936037441,
+      "text_micro_average_f1": 0.5070866141732282,
+      "text_macro_average_precision": 0.485488054847229,
+      "text_macro_average_recall": 0.4336538586650794,
+      "text_macro_average_f1": 0.4451934823162875,
+      "localization_micro_average_precision": 0.3977455716586151,
+      "localization_micro_average_recall": 0.38958990536277605,
+      "localization_micro_average_f1": 0.39362549800796814,
+      "localization_macro_average_precision": 0.3674996138330083,
+      "localization_macro_average_recall": 0.33488235313434894,
+      "localization_macro_average_f1": 0.3385938411342591,
+      "joint_micro_average_precision": 0.35104669887278583,
+      "joint_micro_average_recall": 0.3438485804416404,
+      "joint_micro_average_f1": 0.34741035856573704,
+      "joint_macro_average_precision": 0.3282317781458883,
+      "joint_macro_average_recall": 0.2936280780231942,
+      "joint_macro_average_f1": 0.3001030929603968,
+      "processing_seconds": 218.003965,
+      "runtime_measured": true
+    },
+    {
+      "configuration": "offline_policy",
+      "method": "improved",
+      "evaluation_run_id": "field_policy_eval_v1",
+      "text_micro_average_precision": 0.5501730103806228,
+      "text_micro_average_recall": 0.4960998439937597,
+      "text_micro_average_f1": 0.5217391304347827,
+      "text_macro_average_precision": 0.5282264774420128,
+      "text_macro_average_recall": 0.42635378529750784,
+      "text_macro_average_f1": 0.45546606115705945,
+      "localization_micro_average_precision": 0.532399299474606,
+      "localization_micro_average_recall": 0.4794952681388013,
+      "localization_micro_average_f1": 0.5045643153526971,
+      "localization_macro_average_precision": 0.4929619392239493,
+      "localization_macro_average_recall": 0.41024848250763074,
+      "localization_macro_average_f1": 0.43021365624628116,
+      "joint_micro_average_precision": 0.47285464098073554,
+      "joint_micro_average_recall": 0.42586750788643535,
+      "joint_micro_average_f1": 0.44813278008298757,
+      "joint_macro_average_precision": 0.4467521831972996,
+      "joint_macro_average_recall": 0.3613947078340388,
+      "joint_macro_average_f1": 0.38489856226809993,
+      "processing_seconds": null,
+      "runtime_measured": false
+    },
+    {
+      "configuration": "integrated_policy",
+      "method": "improved",
+      "evaluation_run_id": "field_policy_integrated_eval_v1",
+      "text_micro_average_precision": 0.5501730103806228,
+      "text_micro_average_recall": 0.4960998439937597,
+      "text_micro_average_f1": 0.5217391304347827,
+      "text_macro_average_precision": 0.5282264774420128,
+      "text_macro_average_recall": 0.42635378529750784,
+      "text_macro_average_f1": 0.45546606115705945,
+      "localization_micro_average_precision": 0.532399299474606,
+      "localization_micro_average_recall": 0.4794952681388013,
+      "localization_micro_average_f1": 0.5045643153526971,
+      "localization_macro_average_precision": 0.4929619392239493,
+      "localization_macro_average_recall": 0.41024848250763074,
+      "localization_macro_average_f1": 0.43021365624628116,
+      "joint_micro_average_precision": 0.47285464098073554,
+      "joint_micro_average_recall": 0.42586750788643535,
+      "joint_micro_average_f1": 0.44813278008298757,
+      "joint_macro_average_precision": 0.4467521831972996,
+      "joint_macro_average_recall": 0.3613947078340388,
+      "joint_macro_average_f1": 0.38489856226809993,
+      "processing_seconds": 132.57192099999997,
+      "runtime_measured": true
+    }
+  ],
+  "per_field_results": [
+    {
+      "configuration": "baseline",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.8909090909090909,
+      "recall": 0.49746192893401014,
+      "f1": 0.6384364820846906
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.6408450704225352,
+      "recall": 0.4789473684210526,
+      "f1": 0.5481927710843374
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.5970149253731343,
+      "recall": 0.3448275862068966,
+      "f1": 0.4371584699453552
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.6585365853658537,
+      "recall": 0.2872340425531915,
+      "f1": 0.4
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.11842105263157894,
+      "recall": 0.20454545454545456,
+      "f1": 0.15
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.6944444444444444,
+      "recall": 0.38461538461538464,
+      "f1": 0.49504950495049505
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.6,
+      "recall": 0.44680851063829785,
+      "f1": 0.5121951219512195
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.3076923076923077,
+      "recall": 0.17543859649122806,
+      "f1": 0.223463687150838
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.475,
+      "recall": 0.20430107526881722,
+      "f1": 0.2857142857142857
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.11842105263157894,
+      "recall": 0.20454545454545456,
+      "f1": 0.15
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.6759259259259259,
+      "recall": 0.37435897435897436,
+      "f1": 0.4818481848184818
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.42857142857142855,
+      "recall": 0.3191489361702128,
+      "f1": 0.36585365853658536
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.27692307692307694,
+      "recall": 0.15789473684210525,
+      "f1": 0.20111731843575417
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.45,
+      "recall": 0.1935483870967742,
+      "f1": 0.2706766917293233
+    },
+    {
+      "configuration": "baseline",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.10526315789473684,
+      "recall": 0.18181818181818182,
+      "f1": 0.13333333333333333
+    },
+    {
+      "configuration": "control",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.78125,
+      "recall": 0.5076142131979695,
+      "f1": 0.6153846153846154
+    },
+    {
+      "configuration": "control",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.5950920245398773,
+      "recall": 0.5105263157894737,
+      "f1": 0.5495750708215297
+    },
+    {
+      "configuration": "control",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.5348837209302325,
+      "recall": 0.39655172413793105,
+      "f1": 0.45544554455445546
+    },
+    {
+      "configuration": "control",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.6363636363636364,
+      "recall": 0.2978723404255319,
+      "f1": 0.40579710144927533
+    },
+    {
+      "configuration": "control",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.09803921568627451,
+      "recall": 0.22727272727272727,
+      "f1": 0.136986301369863
+    },
+    {
+      "configuration": "control",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.7380952380952381,
+      "recall": 0.47692307692307695,
+      "f1": 0.5794392523364486
+    },
+    {
+      "configuration": "control",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.66875,
+      "recall": 0.5691489361702128,
+      "f1": 0.6149425287356322
+    },
+    {
+      "configuration": "control",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.3764705882352941,
+      "recall": 0.2807017543859649,
+      "f1": 0.32160804020100503
+    },
+    {
+      "configuration": "control",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.5813953488372093,
+      "recall": 0.26881720430107525,
+      "f1": 0.3676470588235294
+    },
+    {
+      "configuration": "control",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.11764705882352941,
+      "recall": 0.2727272727272727,
+      "f1": 0.1643835616438356
+    },
+    {
+      "configuration": "control",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.7142857142857143,
+      "recall": 0.46153846153846156,
+      "f1": 0.5607476635514019
+    },
+    {
+      "configuration": "control",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.525,
+      "recall": 0.44680851063829785,
+      "f1": 0.48275862068965514
+    },
+    {
+      "configuration": "control",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.35294117647058826,
+      "recall": 0.2631578947368421,
+      "f1": 0.30150753768844224
+    },
+    {
+      "configuration": "control",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.5581395348837209,
+      "recall": 0.25806451612903225,
+      "f1": 0.3529411764705882
+    },
+    {
+      "configuration": "control",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.08823529411764706,
+      "recall": 0.20454545454545456,
+      "f1": 0.12328767123287673
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.7846153846153846,
+      "recall": 0.5177664974619289,
+      "f1": 0.6238532110091743
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.5950920245398773,
+      "recall": 0.5105263157894737,
+      "f1": 0.5495750708215297
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.5348837209302325,
+      "recall": 0.39655172413793105,
+      "f1": 0.45544554455445546
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.6363636363636364,
+      "recall": 0.2978723404255319,
+      "f1": 0.40579710144927533
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.09803921568627451,
+      "recall": 0.22727272727272727,
+      "f1": 0.136986301369863
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.7421875,
+      "recall": 0.48717948717948717,
+      "f1": 0.5882352941176471
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.66875,
+      "recall": 0.5691489361702128,
+      "f1": 0.6149425287356322
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.3764705882352941,
+      "recall": 0.2807017543859649,
+      "f1": 0.32160804020100503
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.5813953488372093,
+      "recall": 0.26881720430107525,
+      "f1": 0.3676470588235294
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.11764705882352941,
+      "recall": 0.2727272727272727,
+      "f1": 0.1643835616438356
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.71875,
+      "recall": 0.4717948717948718,
+      "f1": 0.5696594427244582
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.525,
+      "recall": 0.44680851063829785,
+      "f1": 0.48275862068965514
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.35294117647058826,
+      "recall": 0.2631578947368421,
+      "f1": 0.30150753768844224
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.5581395348837209,
+      "recall": 0.25806451612903225,
+      "f1": 0.3529411764705882
+    },
+    {
+      "configuration": "contrast",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.08823529411764706,
+      "recall": 0.20454545454545456,
+      "f1": 0.12328767123287673
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.7615894039735099,
+      "recall": 0.583756345177665,
+      "f1": 0.660919540229885
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.6102564102564103,
+      "recall": 0.6263157894736842,
+      "f1": 0.6181818181818182
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.4537037037037037,
+      "recall": 0.4224137931034483,
+      "f1": 0.4375
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.5178571428571429,
+      "recall": 0.30851063829787234,
+      "f1": 0.3866666666666667
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.08403361344537816,
+      "recall": 0.22727272727272727,
+      "f1": 0.1226993865030675
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.738255033557047,
+      "recall": 0.5641025641025641,
+      "f1": 0.6395348837209303
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.6510416666666666,
+      "recall": 0.6648936170212766,
+      "f1": 0.6578947368421052
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.33962264150943394,
+      "recall": 0.3157894736842105,
+      "f1": 0.3272727272727272
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.4909090909090909,
+      "recall": 0.2903225806451613,
+      "f1": 0.36486486486486486
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.10084033613445378,
+      "recall": 0.2727272727272727,
+      "f1": 0.147239263803681
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.697986577181208,
+      "recall": 0.5333333333333333,
+      "f1": 0.6046511627906976
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.5364583333333334,
+      "recall": 0.5478723404255319,
+      "f1": 0.5421052631578948
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.3113207547169811,
+      "recall": 0.2894736842105263,
+      "f1": 0.3
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.45454545454545453,
+      "recall": 0.26881720430107525,
+      "f1": 0.3378378378378378
+    },
+    {
+      "configuration": "sparse",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.07563025210084033,
+      "recall": 0.20454545454545456,
+      "f1": 0.11042944785276074
+    },
+    {
+      "configuration": "full",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.7615894039735099,
+      "recall": 0.583756345177665,
+      "f1": 0.660919540229885
+    },
+    {
+      "configuration": "full",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.6102564102564103,
+      "recall": 0.6263157894736842,
+      "f1": 0.6181818181818182
+    },
+    {
+      "configuration": "full",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.4537037037037037,
+      "recall": 0.4224137931034483,
+      "f1": 0.4375
+    },
+    {
+      "configuration": "full",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.5178571428571429,
+      "recall": 0.30851063829787234,
+      "f1": 0.3866666666666667
+    },
+    {
+      "configuration": "full",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.08403361344537816,
+      "recall": 0.22727272727272727,
+      "f1": 0.1226993865030675
+    },
+    {
+      "configuration": "full",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.738255033557047,
+      "recall": 0.5641025641025641,
+      "f1": 0.6395348837209303
+    },
+    {
+      "configuration": "full",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.6510416666666666,
+      "recall": 0.6648936170212766,
+      "f1": 0.6578947368421052
+    },
+    {
+      "configuration": "full",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.33962264150943394,
+      "recall": 0.3157894736842105,
+      "f1": 0.3272727272727272
+    },
+    {
+      "configuration": "full",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.4909090909090909,
+      "recall": 0.2903225806451613,
+      "f1": 0.36486486486486486
+    },
+    {
+      "configuration": "full",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.10084033613445378,
+      "recall": 0.2727272727272727,
+      "f1": 0.147239263803681
+    },
+    {
+      "configuration": "full",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.697986577181208,
+      "recall": 0.5333333333333333,
+      "f1": 0.6046511627906976
+    },
+    {
+      "configuration": "full",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.5364583333333334,
+      "recall": 0.5478723404255319,
+      "f1": 0.5421052631578948
+    },
+    {
+      "configuration": "full",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.3113207547169811,
+      "recall": 0.2894736842105263,
+      "f1": 0.3
+    },
+    {
+      "configuration": "full",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.45454545454545453,
+      "recall": 0.26881720430107525,
+      "f1": 0.3378378378378378
+    },
+    {
+      "configuration": "full",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.07563025210084033,
+      "recall": 0.20454545454545456,
+      "f1": 0.11042944785276074
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.7615894039735099,
+      "recall": 0.583756345177665,
+      "f1": 0.660919540229885
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.6102564102564103,
+      "recall": 0.6263157894736842,
+      "f1": 0.6181818181818182
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.4537037037037037,
+      "recall": 0.4224137931034483,
+      "f1": 0.4375
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.5178571428571429,
+      "recall": 0.30851063829787234,
+      "f1": 0.3866666666666667
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.08403361344537816,
+      "recall": 0.22727272727272727,
+      "f1": 0.1226993865030675
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.610738255033557,
+      "recall": 0.4666666666666667,
+      "f1": 0.5290697674418605
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.515625,
+      "recall": 0.526595744680851,
+      "f1": 0.5210526315789473
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.24528301886792453,
+      "recall": 0.22807017543859648,
+      "f1": 0.23636363636363636
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.38181818181818183,
+      "recall": 0.22580645161290322,
+      "f1": 0.28378378378378377
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.08403361344537816,
+      "recall": 0.22727272727272727,
+      "f1": 0.1226993865030675
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.5906040268456376,
+      "recall": 0.4512820512820513,
+      "f1": 0.5116279069767442
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.4114583333333333,
+      "recall": 0.42021276595744683,
+      "f1": 0.4157894736842106
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.22641509433962265,
+      "recall": 0.21052631578947367,
+      "f1": 0.21818181818181817
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.34545454545454546,
+      "recall": 0.20430107526881722,
+      "f1": 0.25675675675675674
+    },
+    {
+      "configuration": "no_bbox",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.06722689075630252,
+      "recall": 0.18181818181818182,
+      "f1": 0.09815950920245399
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.7615894039735099,
+      "recall": 0.583756345177665,
+      "f1": 0.660919540229885
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.6102564102564103,
+      "recall": 0.6263157894736842,
+      "f1": 0.6181818181818182
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.5348837209302325,
+      "recall": 0.39655172413793105,
+      "f1": 0.45544554455445546
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.6363636363636364,
+      "recall": 0.2978723404255319,
+      "f1": 0.40579710144927533
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.09803921568627451,
+      "recall": 0.22727272727272727,
+      "f1": 0.136986301369863
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.738255033557047,
+      "recall": 0.5641025641025641,
+      "f1": 0.6395348837209303
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.6510416666666666,
+      "recall": 0.6648936170212766,
+      "f1": 0.6578947368421052
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.3764705882352941,
+      "recall": 0.2807017543859649,
+      "f1": 0.32160804020100503
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.5813953488372093,
+      "recall": 0.26881720430107525,
+      "f1": 0.3676470588235294
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.11764705882352941,
+      "recall": 0.2727272727272727,
+      "f1": 0.1643835616438356
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.697986577181208,
+      "recall": 0.5333333333333333,
+      "f1": 0.6046511627906976
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.5364583333333334,
+      "recall": 0.5478723404255319,
+      "f1": 0.5421052631578948
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.35294117647058826,
+      "recall": 0.2631578947368421,
+      "f1": 0.30150753768844224
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.5581395348837209,
+      "recall": 0.25806451612903225,
+      "f1": 0.3529411764705882
+    },
+    {
+      "configuration": "offline_policy",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.08823529411764706,
+      "recall": 0.20454545454545456,
+      "f1": 0.12328767123287673
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "invoice_date",
+      "metric": "text",
+      "precision": 0.7615894039735099,
+      "recall": 0.583756345177665,
+      "f1": 0.660919540229885
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "invoice_number",
+      "metric": "text",
+      "precision": 0.6102564102564103,
+      "recall": 0.6263157894736842,
+      "f1": 0.6181818181818182
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "total_amount",
+      "metric": "text",
+      "precision": 0.5348837209302325,
+      "recall": 0.39655172413793105,
+      "f1": 0.45544554455445546
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "amount_due",
+      "metric": "text",
+      "precision": 0.6363636363636364,
+      "recall": 0.2978723404255319,
+      "f1": 0.40579710144927533
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "purchase_order",
+      "metric": "text",
+      "precision": 0.09803921568627451,
+      "recall": 0.22727272727272727,
+      "f1": 0.136986301369863
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "invoice_date",
+      "metric": "localization",
+      "precision": 0.738255033557047,
+      "recall": 0.5641025641025641,
+      "f1": 0.6395348837209303
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "invoice_number",
+      "metric": "localization",
+      "precision": 0.6510416666666666,
+      "recall": 0.6648936170212766,
+      "f1": 0.6578947368421052
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "total_amount",
+      "metric": "localization",
+      "precision": 0.3764705882352941,
+      "recall": 0.2807017543859649,
+      "f1": 0.32160804020100503
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "amount_due",
+      "metric": "localization",
+      "precision": 0.5813953488372093,
+      "recall": 0.26881720430107525,
+      "f1": 0.3676470588235294
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "purchase_order",
+      "metric": "localization",
+      "precision": 0.11764705882352941,
+      "recall": 0.2727272727272727,
+      "f1": 0.1643835616438356
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "invoice_date",
+      "metric": "joint",
+      "precision": 0.697986577181208,
+      "recall": 0.5333333333333333,
+      "f1": 0.6046511627906976
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "invoice_number",
+      "metric": "joint",
+      "precision": 0.5364583333333334,
+      "recall": 0.5478723404255319,
+      "f1": 0.5421052631578948
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "total_amount",
+      "metric": "joint",
+      "precision": 0.35294117647058826,
+      "recall": 0.2631578947368421,
+      "f1": 0.30150753768844224
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "amount_due",
+      "metric": "joint",
+      "precision": 0.5581395348837209,
+      "recall": 0.25806451612903225,
+      "f1": 0.3529411764705882
+    },
+    {
+      "configuration": "integrated_policy",
+      "field_name": "purchase_order",
+      "metric": "joint",
+      "precision": 0.08823529411764706,
+      "recall": 0.20454545454545456,
+      "f1": 0.12328767123287673
+    }
+  ],
+  "limitations": [
+    "Configuration selected using development results.",
+    "Baseline runtime excludes cached OCR generation.",
+    "Offline policy runtime was not measured.",
+    "Runtime values are not cold-start benchmarks.",
+    "Purchase order extraction remains weak.",
+    "Independent branch merging may introduce cross-field conflicts.",
+    "Held-out generalization has not yet been measured."
+  ]
+}

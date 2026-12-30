@@ -1,0 +1,2471 @@
+﻿
+================================================================================
+FILE: .\src\evaluate_predictions.py
+================================================================================
+
+import argparse
+import json
+import math
+import re
+import statistics
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from evaluation_metrics import (
+    METRIC_NAMES,
+    aggregate_field_results,
+    calculate_macro_average,
+    evaluate_field_group,
+)
+
+from load_ground_truth import (
+    ANNOTATION_DIR,
+    FIELD_CONFIG_PATH,
+    METADATA_PATH,
+    SPLIT_PATH,
+    GroundTruthLoader,
+    load_json,
+    sha256_file,
+)
+
+from normalize_fields import comparison_text
+from validate_predictions import PredictionValidator
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+EVALUATION_CONFIG_PATH = (
+    ROOT / "schemas" / "evaluation_config.json"
+)
+
+OUTPUT_ROOT = ROOT / "reports" / "evaluation"
+
+SOURCE_PATHS = (
+    SPLIT_PATH,
+    FIELD_CONFIG_PATH,
+    METADATA_PATH,
+    EVALUATION_CONFIG_PATH,
+    ROOT / "schemas" / "prediction.schema.json",
+    ROOT / "src" / "normalize_fields.py",
+    ROOT / "src" / "analyze_annotations.py",
+    ROOT / "src" / "validate_predictions.py",
+    ROOT / "src" / "load_ground_truth.py",
+    ROOT / "src" / "evaluation_metrics.py",
+    ROOT / "src" / "evaluate_predictions.py",
+)
+
+EXPECTED_BASELINE_COUNTS = {
+    "invoice_date": 110,
+    "invoice_number": 142,
+    "total_amount": 67,
+    "amount_due": 41,
+    "purchase_order": 76,
+}
+
+EXPECTED_GROUND_TRUTH_COUNTS = {
+    "invoice_date": 197,
+    "invoice_number": 190,
+    "total_amount": 116,
+    "amount_due": 94,
+    "purchase_order": 44,
+}
+
+
+def timestamp():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def save_json(path, data):
+    with Path(path).open("x", encoding="utf-8") as file:
+        json.dump(
+            data,
+            file,
+            indent=2,
+            ensure_ascii=False,
+            allow_nan=False,
+        )
+        file.write("\n")
+
+
+def validate_run_id(run_id):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", run_id):
+        raise ValueError("Invalid evaluation run ID")
+
+    return run_id
+
+
+def source_fingerprints():
+    return {
+        path.relative_to(ROOT).as_posix(): sha256_file(path)
+        for path in SOURCE_PATHS
+    }
+
+
+def validate_evaluation_config(config):
+    require(
+        config["evaluation_version"] == "1.0",
+        "Unsupported evaluation version",
+    )
+
+    require(
+        config["development_dataset_split"] == "development",
+        "Unexpected development split",
+    )
+
+    require(
+        config["primary_dataset_split"] == "test",
+        "Unexpected primary split",
+    )
+
+    require(
+        config["expected_development_documents"] == 200,
+        "Unexpected development document count",
+    )
+
+    require(
+        config["expected_test_documents"] == 150,
+        "Unexpected test document count",
+    )
+
+    require(
+        config["annotation_page_assumption"] == 1,
+        "Unsupported annotation page assumption",
+    )
+
+    require(
+        config["extraction_scope"]["page_numbers"] == [1],
+        "Unsupported extraction scope",
+    )
+
+    require(
+        config["bounding_box_format"] == "xyxy",
+        "Unsupported bounding-box format",
+    )
+
+    require(
+        config["coordinate_space"] == "rendered_page_pixels",
+        "Unsupported coordinate space",
+    )
+
+    require(
+        config["coordinate_origin"] == "top_left",
+        "Unsupported coordinate origin",
+    )
+
+    require(
+        config["iou_threshold"] == 0.5,
+        "Unexpected IoU threshold",
+    )
+
+    matching = config["matching_policy"]
+
+    for key in (
+        "same_document_required",
+        "same_field_required",
+        "one_to_one_matching",
+        "maximize_valid_matches",
+        "independent_matching_per_metric",
+        "allow_multiple_ground_truth_occurrences",
+        "allow_multiple_predicted_occurrences",
+        "recompute_normalized_text_during_evaluation",
+    ):
+        require(
+            matching[key] is True,
+            f"Unsupported matching policy: {key}",
+        )
+
+    require(
+        matching["text_match"]
+        == "normalized_exact_match_with_raw_fallback",
+        "Unsupported text comparison policy",
+    )
+
+    require(
+        matching["localization_match"]
+        == "same_page_and_iou_at_least_threshold",
+        "Unsupported localization policy",
+    )
+
+    require(
+        matching["joint_match"]
+        == "text_and_localization_match",
+        "Unsupported joint matching policy",
+    )
+
+    quality = config["annotation_quality_policy"]
+
+    for key in (
+        "invalid_bbox_localization_policy",
+        "unresolved_coordinate_mismatch_policy",
+    ):
+        require(
+            quality[key]
+            == "exclude_affected_document_field_group_from_localization_and_joint_metrics",
+            f"Unsupported annotation quality policy: {key}",
+        )
+
+    require(
+        quality["preserve_original_ground_truth"] is True,
+        "Original ground truth must be preserved",
+    )
+
+    require(
+        quality["primary_text_evaluation_uses_original_labels"]
+        is True,
+        "Original annotation labels must be preserved",
+    )
+
+    require(
+        config["metrics"]["macro_average_policy"]
+        == "include_all_selected_fields",
+        "Unsupported macro-average policy",
+    )
+
+    require(
+        config["metrics"]["zero_denominator_policy"]
+        == "return_zero_and_report_support",
+        "Unsupported zero-denominator policy",
+    )
+
+
+def processing_time_statistics(predictions):
+    values = [
+        record["processing_time_seconds"]
+        for record in predictions
+    ]
+
+    require(
+        all(
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+            and value >= 0
+            for value in values
+        ),
+        "Invalid processing time",
+    )
+
+    if not values:
+        return {
+            "documents": 0,
+            "total_seconds": 0.0,
+            "mean_seconds": 0.0,
+            "median_seconds": 0.0,
+            "minimum_seconds": 0.0,
+            "maximum_seconds": 0.0,
+        }
+
+    return {
+        "documents": len(values),
+        "total_seconds": sum(values),
+        "mean_seconds": statistics.mean(values),
+        "median_seconds": statistics.median(values),
+        "minimum_seconds": min(values),
+        "maximum_seconds": max(values),
+    }
+
+
+def evaluate_dataset(
+    predictions,
+    ground_truth,
+    selected_fields,
+    threshold,
+):
+    prediction_by_id = {
+        record["document_id"]: record
+        for record in predictions
+    }
+
+    require(
+        len(prediction_by_id) == len(predictions),
+        "Duplicate prediction document IDs",
+    )
+
+    require(
+        set(prediction_by_id)
+        == set(ground_truth["documents"]),
+        "Prediction and annotation coverage mismatch",
+    )
+
+    collected_metrics = {
+        metric: {
+            field_name: []
+            for field_name in selected_fields
+        }
+        for metric in METRIC_NAMES
+    }
+
+    exclusions = {
+        metric: {
+            field_name: {
+                "document_field_groups": 0,
+                "ground_truth_count": 0,
+                "prediction_count": 0,
+                "reason_group_counts": Counter(),
+            }
+            for field_name in selected_fields
+        }
+        for metric in METRIC_NAMES
+    }
+
+    document_details = []
+    normalization_differences = Counter()
+
+    for document_id in sorted(prediction_by_id):
+        prediction = prediction_by_id[document_id]
+
+        expected_document = ground_truth[
+            "documents"
+        ][document_id]
+
+        field_details = {}
+
+        for field_name in selected_fields:
+            predicted_fields = [
+                {
+                    **field,
+                    "document_id": document_id,
+                }
+                for field in prediction["fields"]
+                if field["field_name"] == field_name
+            ]
+
+            expected_fields = [
+                field
+                for field in expected_document["occurrences"]
+                if field["field_name"] == field_name
+            ]
+
+            for field in predicted_fields:
+                require(
+                    field["page_number"] == 1,
+                    "Out-of-scope prediction",
+                )
+
+                recomputed = comparison_text(
+                    field_name,
+                    field["raw_text"],
+                )
+
+                if recomputed != field["normalized_text"]:
+                    normalization_differences[field_name] += 1
+
+            reasons = expected_document[
+                "excluded_groups"
+            ].get(field_name, [])
+
+            results = evaluate_field_group(
+                predicted_fields,
+                expected_fields,
+                exclusion_reasons=reasons,
+                threshold=threshold,
+            )
+
+            for metric, result in results.items():
+                if result["excluded"]:
+                    exclusion = exclusions[metric][field_name]
+
+                    exclusion["document_field_groups"] += 1
+
+                    exclusion["ground_truth_count"] += result[
+                        "excluded_ground_truth_count"
+                    ]
+
+                    exclusion["prediction_count"] += result[
+                        "excluded_prediction_count"
+                    ]
+
+                    exclusion["reason_group_counts"].update(
+                        result["exclusion_reasons"]
+                    )
+
+                else:
+                    collected_metrics[metric][field_name].append(
+                        result["metrics"]
+                    )
+
+            field_details[field_name] = {
+                "predictions": predicted_fields,
+                "ground_truth": expected_fields,
+                "results": results,
+            }
+
+        document_details.append({
+            "document_id": document_id,
+            "prediction_status": prediction["status"],
+            "processing_time_seconds": prediction[
+                "processing_time_seconds"
+            ],
+            "dimensions_match": expected_document[
+                "dimensions_match"
+            ],
+            "fields": field_details,
+        })
+
+    metrics = {}
+
+    for metric in METRIC_NAMES:
+        per_field = {
+            field_name: aggregate_field_results(
+                collected_metrics[metric][field_name]
+            )
+            for field_name in selected_fields
+        }
+
+        metric_exclusions = exclusions[metric]
+
+        metrics[metric] = {
+            "per_field": per_field,
+            "micro_average": aggregate_field_results(
+                list(per_field.values())
+            ),
+            "macro_average": calculate_macro_average(
+                per_field
+            ),
+            "exclusions": {
+                "document_field_groups": sum(
+                    item["document_field_groups"]
+                    for item in metric_exclusions.values()
+                ),
+                "ground_truth_count": sum(
+                    item["ground_truth_count"]
+                    for item in metric_exclusions.values()
+                ),
+                "prediction_count": sum(
+                    item["prediction_count"]
+                    for item in metric_exclusions.values()
+                ),
+                "per_field": metric_exclusions,
+            },
+        }
+
+    return {
+        "metrics": metrics,
+        "document_details": document_details,
+        "normalization_differences": dict(
+            normalization_differences
+        ),
+    }
+
+
+def verify_metric_accounting(
+    metrics,
+    prediction_counts,
+    ground_truth_counts,
+    selected_fields,
+):
+    for metric in METRIC_NAMES:
+        result = metrics[metric]
+
+        for field_name in selected_fields:
+            counts = result["per_field"][field_name]
+
+            exclusions = result[
+                "exclusions"
+            ]["per_field"][field_name]
+
+            require(
+                counts["tp"] + counts["fp"]
+                + exclusions["prediction_count"]
+                == prediction_counts.get(field_name, 0),
+                f"Prediction accounting mismatch: "
+                f"{metric}, {field_name}",
+            )
+
+            require(
+                counts["tp"] + counts["fn"]
+                + exclusions["ground_truth_count"]
+                == ground_truth_counts.get(field_name, 0),
+                f"Ground-truth accounting mismatch: "
+                f"{metric}, {field_name}",
+            )
+
+            for key in ("precision", "recall", "f1"):
+                require(
+                    0 <= counts[key] <= 1,
+                    "Metric outside valid range",
+                )
+
+        micro = result["micro_average"]
+
+        for key in ("tp", "fp", "fn"):
+            require(
+                micro[key] == sum(
+                    item[key]
+                    for item in result["per_field"].values()
+                ),
+                "Micro-average accounting mismatch",
+            )
+
+        require(
+            result["macro_average"]["fields_included"]
+            == len(selected_fields),
+            "Incomplete macro-average field coverage",
+        )
+
+    for field_name in selected_fields:
+        text = metrics["text"]["per_field"][field_name]
+
+        localization = metrics[
+            "localization"
+        ]["per_field"][field_name]
+
+        joint = metrics["joint"]["per_field"][field_name]
+
+        require(
+            joint["tp"] <= text["tp"],
+            "Joint TP exceeds text TP",
+        )
+
+        require(
+            joint["tp"] <= localization["tp"],
+            "Joint TP exceeds localization TP",
+        )
+
+        for key in (
+            "ground_truth_support",
+            "prediction_support",
+        ):
+            require(
+                joint[key] == localization[key],
+                "Localization and joint support mismatch",
+            )
+
+
+def print_results(summary):
+    print("\nBASELINE DEVELOPMENT EVALUATION")
+    print("=" * 90)
+
+    print("Documents:", summary["documents_evaluated"])
+    print("Predicted fields:", summary["prediction_count"])
+    print("Ground-truth fields:", summary["ground_truth_count"])
+
+    for metric in METRIC_NAMES:
+        result = summary["metrics"][metric]
+
+        print(f"\n{metric.upper()} METRICS")
+        print("-" * 90)
+
+        print(
+            f"{'Field':<20}"
+            f"{'TP':>6}"
+            f"{'FP':>6}"
+            f"{'FN':>6}"
+            f"{'Precision':>13}"
+            f"{'Recall':>13}"
+            f"{'F1':>13}"
+        )
+
+        for field_name, counts in result["per_field"].items():
+            print(
+                f"{field_name:<20}"
+                f"{counts['tp']:>6}"
+                f"{counts['fp']:>6}"
+                f"{counts['fn']:>6}"
+                f"{counts['precision']:>13.4f}"
+                f"{counts['recall']:>13.4f}"
+                f"{counts['f1']:>13.4f}"
+            )
+
+        micro = result["micro_average"]
+        macro = result["macro_average"]
+
+        print("-" * 90)
+
+        print(
+            f"{'Micro-average':<20}"
+            f"{micro['tp']:>6}"
+            f"{micro['fp']:>6}"
+            f"{micro['fn']:>6}"
+            f"{micro['precision']:>13.4f}"
+            f"{micro['recall']:>13.4f}"
+            f"{micro['f1']:>13.4f}"
+        )
+
+        print(
+            f"{'Macro-average':<20}"
+            f"{'-':>6}"
+            f"{'-':>6}"
+            f"{'-':>6}"
+            f"{macro['precision']:>13.4f}"
+            f"{macro['recall']:>13.4f}"
+            f"{macro['f1']:>13.4f}"
+        )
+
+        print(
+            "Excluded document-field groups:",
+            result["exclusions"]["document_field_groups"],
+        )
+
+        print(
+            "Excluded ground-truth occurrences:",
+            result["exclusions"]["ground_truth_count"],
+        )
+
+        print(
+            "Excluded predictions:",
+            result["exclusions"]["prediction_count"],
+        )
+
+    print("\nEVALUATION INTEGRITY")
+    print("=" * 90)
+
+    for key in (
+        "prediction_file_unchanged",
+        "annotations_unchanged",
+        "source_files_unchanged",
+        "metric_accounting_passed",
+        "test_annotations_accessed",
+        "evaluation_passed",
+    ):
+        print(f"{key}: {summary[key]}")
+
+
+def run_evaluation(
+    prediction_path,
+    dataset_split,
+    method,
+    run_id,
+):
+    validate_run_id(run_id)
+
+    require(
+        dataset_split == "development",
+        "Held-out evaluation is disabled during development",
+    )
+
+    output_dir = OUTPUT_ROOT / dataset_split / method / run_id
+
+    require(
+        not output_dir.exists(),
+        f"Evaluation run already exists: {run_id}",
+    )
+
+    started_at = timestamp()
+
+    fingerprints_before = source_fingerprints()
+
+    config = load_json(EVALUATION_CONFIG_PATH)
+
+    validate_evaluation_config(config)
+
+    prediction_path = Path(prediction_path).resolve()
+
+    prediction_hash = sha256_file(prediction_path)
+
+    predictions = load_json(prediction_path)
+
+    require(
+        isinstance(predictions, list),
+        "Predictions must be a JSON list",
+    )
+
+    validator = PredictionValidator()
+
+    validation_errors = validator.validate_batch(
+        predictions,
+        expected_split=dataset_split,
+        expected_method=method,
+        require_complete=True,
+    )
+
+    require(
+        not validation_errors,
+        f"Prediction validation failed: "
+        f"{len(validation_errors)} errors",
+    )
+
+    require(
+        len(predictions) == 200,
+        "Incomplete development prediction coverage",
+    )
+
+    prediction_counts = Counter(
+        field["field_name"]
+        for record in predictions
+        for field in record["fields"]
+    )
+
+    if method == "baseline":
+        require(
+            dict(prediction_counts) == EXPECTED_BASELINE_COUNTS,
+            "Unexpected frozen baseline prediction counts",
+        )
+
+        batch_summary = load_json(
+            prediction_path.parent / "summary.json"
+        )
+
+        require(
+            batch_summary["prediction_sha256"]
+            == prediction_hash,
+            "Baseline prediction checksum mismatch",
+        )
+
+        require(
+            batch_summary["batch_completed"] is True,
+            "Baseline batch is incomplete",
+        )
+
+        require(
+            batch_summary["test_documents_processed"] is False,
+            "Unexpected held-out processing",
+        )
+
+    loader = GroundTruthLoader()
+
+    ground_truth = loader.load(dataset_split)
+
+    require(
+        ground_truth["field_counts"]
+        == EXPECTED_GROUND_TRUTH_COUNTS,
+        "Ground-truth counts differ from development analysis",
+    )
+
+    selected_fields = ground_truth["selected_fields"]
+
+    result = evaluate_dataset(
+        predictions,
+        ground_truth,
+        selected_fields,
+        config["iou_threshold"],
+    )
+
+    verify_metric_accounting(
+        result["metrics"],
+        prediction_counts,
+        ground_truth["field_counts"],
+        selected_fields,
+    )
+
+    status_counts = Counter(
+        record["status"]
+        for record in predictions
+    )
+
+    prediction_unchanged = (
+        sha256_file(prediction_path) == prediction_hash
+    )
+
+    annotations_unchanged = all(
+        sha256_file(
+            ANNOTATION_DIR / f"{document_id}.json"
+        ) == source_hash
+        for document_id, source_hash
+        in ground_truth["annotation_sha256"].items()
+    )
+
+    sources_unchanged = (
+        source_fingerprints() == fingerprints_before
+    )
+
+    require(
+        prediction_unchanged,
+        "Prediction file changed during evaluation",
+    )
+
+    require(
+        annotations_unchanged,
+        "Original annotations changed during evaluation",
+    )
+
+    require(
+        sources_unchanged,
+        "Evaluation source files changed during evaluation",
+    )
+
+    summary = {
+        "evaluation_version": config["evaluation_version"],
+        "run_id": run_id,
+        "dataset_split": dataset_split,
+        "method": method,
+        "started_at_utc": started_at,
+        "finished_at_utc": timestamp(),
+        "documents_evaluated": len(predictions),
+        "selected_fields": selected_fields,
+        "iou_threshold": config["iou_threshold"],
+        "prediction_count": sum(prediction_counts.values()),
+        "ground_truth_count": ground_truth["total_occurrences"],
+        "prediction_field_counts": dict(prediction_counts),
+        "ground_truth_field_counts": ground_truth["field_counts"],
+        "document_status_counts": {
+            status: status_counts.get(status, 0)
+            for status in ("success", "partial", "failed")
+        },
+        "document_failure_rate": (
+            status_counts.get("failed", 0) / len(predictions)
+        ),
+        "documents_without_predictions": sum(
+            not record["fields"]
+            for record in predictions
+        ),
+        "processing_time_statistics": processing_time_statistics(
+            predictions
+        ),
+        "processing_time_note": (
+            "Statistics use the processing_time_seconds "
+            "stored in prediction records."
+        ),
+        "annotation_quality": {
+            "invalid_bbox_counts": ground_truth[
+                "invalid_bbox_counts"
+            ],
+            "dimension_mismatch_documents": ground_truth[
+                "dimension_mismatch_documents"
+            ],
+            "excluded_document_field_groups": ground_truth[
+                "excluded_document_field_groups"
+            ],
+            "original_annotations_used": True,
+            "coordinate_scaling_applied": False,
+        },
+        "normalization_policy": (
+            "Recomputed from original raw text using "
+            "comparison_text; stored normalized_text is "
+            "not used for matching."
+        ),
+        "stored_normalization_difference_counts": result[
+            "normalization_differences"
+        ],
+        "metrics": result["metrics"],
+        "prediction_sha256": prediction_hash,
+        "split_sha256": ground_truth["split_sha256"],
+        "field_config_sha256": ground_truth[
+            "field_config_sha256"
+        ],
+        "source_fingerprints": fingerprints_before,
+        "prediction_file_unchanged": prediction_unchanged,
+        "annotations_unchanged": annotations_unchanged,
+        "source_files_unchanged": sources_unchanged,
+        "metric_accounting_passed": True,
+        "annotation_files_accessed": True,
+        "test_annotations_accessed": False,
+        "evaluation_passed": True,
+    }
+
+    details = {
+        "run_id": run_id,
+        "dataset_split": dataset_split,
+        "method": method,
+        "prediction_sha256": prediction_hash,
+        "annotation_sha256": ground_truth["annotation_sha256"],
+        "documents": result["document_details"],
+    }
+
+    output_dir.mkdir(parents=True, exist_ok=False)
+
+    details_path = output_dir / "matching_details.json"
+
+    save_json(details_path, details)
+
+    summary["matching_details_sha256"] = sha256_file(
+        details_path
+    )
+
+    save_json(output_dir / "summary.json", summary)
+
+    print_results(summary)
+
+    print("\nReports saved to:", output_dir)
+
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Evaluate complete development predictions"
+    )
+
+    parser.add_argument(
+        "prediction_path",
+        type=Path,
+    )
+
+    parser.add_argument(
+        "--split",
+        choices=["development"],
+        default="development",
+    )
+
+    parser.add_argument(
+        "--method",
+        choices=["baseline", "improved", "human_reviewed"],
+        required=True,
+    )
+
+    parser.add_argument(
+        "--run-id",
+        required=True,
+    )
+
+    args = parser.parse_args()
+
+    try:
+        run_evaluation(
+            args.prediction_path,
+            args.split,
+            args.method,
+            args.run_id,
+        )
+
+        return 0
+
+    except KeyboardInterrupt:
+        print("\nEvaluation interrupted", file=sys.stderr)
+        return 130
+
+    except Exception as error:
+        print(
+            f"EVALUATION FAILED: {error}",
+            file=sys.stderr,
+        )
+
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+
+================================================================================
+FILE: .\src\evaluation_metrics.py
+================================================================================
+
+import math
+
+from normalize_fields import comparison_text
+
+
+METRIC_NAMES = (
+    "text",
+    "localization",
+    "joint",
+)
+
+BBOX_KEYS = (
+    "xmin",
+    "ymin",
+    "xmax",
+    "ymax",
+)
+
+
+def bbox_coordinates(bbox):
+    if not isinstance(bbox, dict):
+        return None
+
+    if not all(key in bbox for key in BBOX_KEYS):
+        return None
+
+    values = tuple(bbox[key] for key in BBOX_KEYS)
+
+    if not all(
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+        for value in values
+    ):
+        return None
+
+    xmin, ymin, xmax, ymax = values
+
+    if xmin < 0 or ymin < 0:
+        return None
+
+    if xmax <= xmin or ymax <= ymin:
+        return None
+
+    return values
+
+
+def bbox_iou(first, second):
+    first_coordinates = bbox_coordinates(first)
+    second_coordinates = bbox_coordinates(second)
+
+    if first_coordinates is None or second_coordinates is None:
+        return 0.0
+
+    ax1, ay1, ax2, ay2 = first_coordinates
+    bx1, by1, bx2, by2 = second_coordinates
+
+    intersection_width = max(
+        0,
+        min(ax2, bx2) - max(ax1, bx1),
+    )
+
+    intersection_height = max(
+        0,
+        min(ay2, by2) - max(ay1, by1),
+    )
+
+    intersection = intersection_width * intersection_height
+
+    first_area = (ax2 - ax1) * (ay2 - ay1)
+    second_area = (bx2 - bx1) * (by2 - by1)
+
+    union = first_area + second_area - intersection
+
+    if union <= 0:
+        return 0.0
+
+    return intersection / union
+
+
+def text_matches(prediction, ground_truth):
+    if prediction["field_name"] != ground_truth["field_name"]:
+        return False
+
+    field_name = prediction["field_name"]
+
+    predicted_text = comparison_text(
+        field_name,
+        prediction["raw_text"],
+    )
+
+    expected_text = comparison_text(
+        field_name,
+        ground_truth["raw_text"],
+    )
+
+    return (
+        predicted_text is not None
+        and expected_text is not None
+        and predicted_text == expected_text
+    )
+
+
+def localization_matches(
+    prediction,
+    ground_truth,
+    threshold=0.5,
+):
+    if prediction["field_name"] != ground_truth["field_name"]:
+        return False
+
+    if prediction["page_number"] != ground_truth["page_number"]:
+        return False
+
+    if not ground_truth.get("bbox_valid", True):
+        return False
+
+    if not ground_truth.get("dimensions_match", True):
+        return False
+
+    if bbox_coordinates(prediction.get("bbox")) is None:
+        return False
+
+    if bbox_coordinates(ground_truth.get("bbox")) is None:
+        return False
+
+    return bbox_iou(
+        prediction["bbox"],
+        ground_truth["bbox"],
+    ) >= threshold
+
+
+def maximum_bipartite_matching(
+    adjacency,
+    ground_truth_count,
+):
+    matched_ground_truth = [-1] * ground_truth_count
+
+    def augment(prediction_index, visited):
+        for ground_truth_index in adjacency[prediction_index]:
+            if not 0 <= ground_truth_index < ground_truth_count:
+                raise ValueError("Invalid matching graph index")
+
+            if ground_truth_index in visited:
+                continue
+
+            visited.add(ground_truth_index)
+
+            previous_prediction = matched_ground_truth[
+                ground_truth_index
+            ]
+
+            if previous_prediction == -1 or augment(
+                previous_prediction,
+                visited,
+            ):
+                matched_ground_truth[
+                    ground_truth_index
+                ] = prediction_index
+
+                return True
+
+        return False
+
+    for prediction_index in range(len(adjacency)):
+        augment(prediction_index, set())
+
+    return sorted(
+        (prediction_index, ground_truth_index)
+        for ground_truth_index, prediction_index
+        in enumerate(matched_ground_truth)
+        if prediction_index != -1
+    )
+
+
+def calculate_metrics(tp, fp, fn):
+    if any(
+        type(value) is not int or value < 0
+        for value in (tp, fp, fn)
+    ):
+        raise ValueError("Metric counts must be non-negative integers")
+
+    precision = tp / (tp + fp) if tp + fp else 0.0
+
+    recall = tp / (tp + fn) if tp + fn else 0.0
+
+    f1 = (
+        2 * precision * recall / (precision + recall)
+        if precision + recall
+        else 0.0
+    )
+
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "prediction_support": tp + fp,
+        "ground_truth_support": tp + fn,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
+
+
+def match_occurrences(
+    predictions,
+    ground_truth,
+    metric,
+    threshold=0.5,
+):
+    if metric not in METRIC_NAMES:
+        raise ValueError(f"Unsupported metric: {metric}")
+
+    if not 0 < threshold <= 1:
+        raise ValueError("Invalid IoU threshold")
+
+    field_names = {
+        item["field_name"]
+        for item in predictions + ground_truth
+    }
+
+    if len(field_names) > 1:
+        raise ValueError("Matching requires a single field group")
+
+    document_ids = {
+        item["document_id"]
+        for item in predictions + ground_truth
+        if "document_id" in item
+    }
+
+    if len(document_ids) > 1:
+        raise ValueError("Cross-document matching is prohibited")
+
+    adjacency = []
+
+    for prediction in predictions:
+        valid_matches = []
+
+        for gt_index, expected in enumerate(ground_truth):
+            text_ok = text_matches(prediction, expected)
+
+            localization_ok = localization_matches(
+                prediction,
+                expected,
+                threshold,
+            )
+
+            if metric == "text":
+                valid = text_ok
+            elif metric == "localization":
+                valid = localization_ok
+            else:
+                valid = text_ok and localization_ok
+
+            if valid:
+                valid_matches.append(gt_index)
+
+        adjacency.append(valid_matches)
+
+    pairs = maximum_bipartite_matching(
+        adjacency,
+        len(ground_truth),
+    )
+
+    matched_predictions = {
+        prediction_index
+        for prediction_index, _ in pairs
+    }
+
+    matched_ground_truth = {
+        gt_index
+        for _, gt_index in pairs
+    }
+
+    matches = []
+
+    for prediction_index, gt_index in pairs:
+        prediction = predictions[prediction_index]
+        expected = ground_truth[gt_index]
+
+        matches.append({
+            "prediction_index": prediction_index,
+            "ground_truth_index": gt_index,
+            "text_match": text_matches(
+                prediction,
+                expected,
+            ),
+            "iou": bbox_iou(
+                prediction.get("bbox"),
+                expected.get("bbox"),
+            ) if (
+                expected.get("bbox_valid", True)
+                and expected.get("dimensions_match", True)
+                and prediction["page_number"]
+                == expected["page_number"]
+            ) else None,
+        })
+
+    tp = len(pairs)
+    fp = len(predictions) - tp
+    fn = len(ground_truth) - tp
+
+    return {
+        "excluded": False,
+        "metrics": calculate_metrics(tp, fp, fn),
+        "matches": matches,
+        "unmatched_prediction_indices": [
+            index
+            for index in range(len(predictions))
+            if index not in matched_predictions
+        ],
+        "unmatched_ground_truth_indices": [
+            index
+            for index in range(len(ground_truth))
+            if index not in matched_ground_truth
+        ],
+    }
+
+
+def evaluate_field_group(
+    predictions,
+    ground_truth,
+    exclusion_reasons=None,
+    threshold=0.5,
+):
+    reasons = sorted(set(exclusion_reasons or []))
+
+    if any(
+        not item.get("bbox_valid", True)
+        for item in ground_truth
+    ):
+        reasons = sorted(set(
+            reasons + ["invalid_ground_truth_bbox"]
+        ))
+
+    if any(
+        not item.get("dimensions_match", True)
+        for item in ground_truth
+    ):
+        reasons = sorted(set(
+            reasons + ["unresolved_coordinate_mismatch"]
+        ))
+
+    result = {}
+
+    for metric in METRIC_NAMES:
+        if metric != "text" and reasons:
+            result[metric] = {
+                "excluded": True,
+                "exclusion_reasons": reasons,
+                "excluded_ground_truth_count": len(
+                    ground_truth
+                ),
+                "excluded_prediction_count": len(
+                    predictions
+                ),
+                "metrics": None,
+                "matches": [],
+            }
+        else:
+            result[metric] = match_occurrences(
+                predictions,
+                ground_truth,
+                metric,
+                threshold,
+            )
+
+    return result
+
+
+def aggregate_field_results(field_results):
+    return calculate_metrics(
+        sum(item["tp"] for item in field_results),
+        sum(item["fp"] for item in field_results),
+        sum(item["fn"] for item in field_results),
+    )
+
+
+def calculate_macro_average(per_field_metrics):
+    values = list(per_field_metrics.values())
+
+    if not values:
+        return {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fields_included": 0,
+        }
+
+    return {
+        metric: sum(
+            item[metric] for item in values
+        ) / len(values)
+        for metric in ("precision", "recall", "f1")
+    } | {
+        "fields_included": len(values),
+    }
+
+
+================================================================================
+FILE: .\src\load_ground_truth.py
+================================================================================
+
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+from analyze_annotations import (
+    normalize_label,
+    parse_image_dimensions,
+    validate_bbox,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+SPLIT_PATH = ROOT / "artifacts" / "dataset_split.json"
+METADATA_PATH = ROOT / "artifacts" / "image_metadata.json"
+FIELD_CONFIG_PATH = ROOT / "schemas" / "field_config.json"
+ANNOTATION_DIR = ROOT / "data" / "annotations"
+
+EXPECTED_SPLIT_SHA256 = (
+    "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879"
+)
+
+EXPECTED_FIELD_SHA256 = (
+    "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37"
+)
+
+EXPECTED_FIELDS = (
+    "invoice_date",
+    "invoice_number",
+    "total_amount",
+    "amount_due",
+    "purchase_order",
+)
+
+
+def load_json(path):
+    with Path(path).open("r", encoding="utf-8-sig") as file:
+        return json.load(file)
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+
+    with Path(path).open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+
+    return digest.hexdigest()
+
+
+def load_frozen_context():
+    split_hash = sha256_file(SPLIT_PATH)
+    field_hash = sha256_file(FIELD_CONFIG_PATH)
+
+    if split_hash != EXPECTED_SPLIT_SHA256:
+        raise ValueError("Frozen dataset split checksum mismatch")
+
+    if field_hash != EXPECTED_FIELD_SHA256:
+        raise ValueError("Frozen field configuration checksum mismatch")
+
+    split = load_json(SPLIT_PATH)
+    field_config = load_json(FIELD_CONFIG_PATH)
+
+    development = split["development"]
+    test = split["test"]
+
+    if len(development) != 200 or len(set(development)) != 200:
+        raise ValueError("Invalid development split")
+
+    if len(test) != 150 or len(set(test)) != 150:
+        raise ValueError("Invalid test split")
+
+    if set(development) & set(test):
+        raise ValueError("Dataset split overlap detected")
+
+    selected_fields = tuple(field_config["selected_fields"])
+
+    if set(selected_fields) != set(EXPECTED_FIELDS):
+        raise ValueError("Unexpected selected fields")
+
+    metadata = load_json(METADATA_PATH)
+
+    metadata_by_id = {
+        document["document_id"]: document
+        for document in metadata
+    }
+
+    if len(metadata_by_id) != len(metadata):
+        raise ValueError("Duplicate metadata document IDs")
+
+    if set(metadata_by_id) != set(development) | set(test):
+        raise ValueError("Metadata coverage mismatch")
+
+    return {
+        "split": split,
+        "split_sha256": split_hash,
+        "field_config_sha256": field_hash,
+        "selected_fields": selected_fields,
+        "metadata": metadata_by_id,
+    }
+
+
+def get_first_page(document_metadata):
+    pages = [
+        page
+        for page in document_metadata["pages"]
+        if page["page_number"] == 1
+    ]
+
+    if len(pages) != 1:
+        raise ValueError("Expected exactly one first-page metadata record")
+
+    page = pages[0]
+
+    width = page["image_width"]
+    height = page["image_height"]
+
+    if type(width) is not int or type(height) is not int:
+        raise ValueError("Invalid rendered image dimensions")
+
+    if width <= 0 or height <= 0:
+        raise ValueError("Non-positive rendered image dimensions")
+
+    return page
+
+
+def parse_annotation(
+    document_id,
+    annotation,
+    page_metadata,
+    selected_fields,
+):
+    annotation_width, annotation_height = parse_image_dimensions(
+        annotation["image_dims"]
+    )
+
+    rendered_width = page_metadata["image_width"]
+    rendered_height = page_metadata["image_height"]
+
+    dimensions_match = (
+        annotation_width == rendered_width
+        and annotation_height == rendered_height
+    )
+
+    fields = annotation["Fields"]
+
+    if not isinstance(fields, list):
+        raise ValueError("Annotation Fields must be a list")
+
+    occurrences = []
+    field_counts = Counter()
+    invalid_bbox_counts = Counter()
+    excluded_groups = {}
+    ignored_annotations = 0
+
+    for index, entry in enumerate(fields):
+        if not isinstance(entry, dict):
+            raise ValueError("Malformed annotation entry")
+
+        value = entry.get("value")
+
+        if not isinstance(value, dict):
+            raise ValueError("Malformed annotation value")
+
+        field_name = normalize_label(value.get("label"))
+
+        if field_name not in selected_fields:
+            ignored_annotations += 1
+            continue
+
+        raw_text = value.get("tag")
+
+        if not isinstance(raw_text, str) or not raw_text.strip():
+            raise ValueError(
+                f"Missing selected-field annotation text: "
+                f"{document_id}, annotation {index}"
+            )
+
+        bbox = value.get("bbox")
+
+        bbox_error = validate_bbox(
+            bbox,
+            annotation_width,
+            annotation_height,
+        )
+
+        reasons = []
+
+        if bbox_error is not None:
+            reasons.append("invalid_ground_truth_bbox")
+            invalid_bbox_counts[field_name] += 1
+
+        if not dimensions_match:
+            reasons.append("unresolved_coordinate_mismatch")
+
+        if reasons:
+            group_reasons = excluded_groups.setdefault(
+                field_name,
+                set(),
+            )
+            group_reasons.update(reasons)
+
+        occurrences.append({
+            "occurrence_id": f"{document_id}:gt:{index}",
+            "document_id": document_id,
+            "field_name": field_name,
+            "original_label": value.get("label"),
+            "raw_text": raw_text,
+            "page_number": 1,
+            "bbox": bbox,
+            "bbox_valid": bbox_error is None,
+            "bbox_error": bbox_error,
+            "dimensions_match": dimensions_match,
+        })
+
+        field_counts[field_name] += 1
+
+    return {
+        "document_id": document_id,
+        "annotation_dimensions": {
+            "width": annotation_width,
+            "height": annotation_height,
+        },
+        "rendered_dimensions": {
+            "width": rendered_width,
+            "height": rendered_height,
+        },
+        "dimensions_match": dimensions_match,
+        "occurrences": occurrences,
+        "field_counts": dict(field_counts),
+        "invalid_bbox_counts": dict(invalid_bbox_counts),
+        "excluded_groups": {
+            field_name: sorted(reasons)
+            for field_name, reasons in excluded_groups.items()
+        },
+        "ignored_annotations": ignored_annotations,
+    }
+
+
+class GroundTruthLoader:
+    def __init__(self):
+        self.context = load_frozen_context()
+
+    def load(self, dataset_split="development"):
+        if dataset_split != "development":
+            raise ValueError(
+                "Held-out annotation access is disabled during development"
+            )
+
+        document_ids = self.context["split"]["development"]
+
+        documents = {}
+        annotation_hashes = {}
+        field_counts = Counter()
+        invalid_bbox_counts = Counter()
+
+        for document_id in document_ids:
+            annotation_path = ANNOTATION_DIR / f"{document_id}.json"
+
+            if not annotation_path.is_file():
+                raise FileNotFoundError(
+                    f"Missing annotation for {document_id}"
+                )
+
+            source_hash = sha256_file(annotation_path)
+
+            annotation = load_json(annotation_path)
+
+            page_metadata = get_first_page(
+                self.context["metadata"][document_id]
+            )
+
+            document = parse_annotation(
+                document_id,
+                annotation,
+                page_metadata,
+                self.context["selected_fields"],
+            )
+
+            if sha256_file(annotation_path) != source_hash:
+                raise RuntimeError("Annotation changed during loading")
+
+            documents[document_id] = document
+            annotation_hashes[document_id] = source_hash
+
+            field_counts.update(document["field_counts"])
+            invalid_bbox_counts.update(
+                document["invalid_bbox_counts"]
+            )
+
+        if len(documents) != 200:
+            raise RuntimeError("Incomplete development ground truth")
+
+        return {
+            "dataset_split": dataset_split,
+            "documents": documents,
+            "annotation_sha256": annotation_hashes,
+            "selected_fields": list(
+                self.context["selected_fields"]
+            ),
+            "split_sha256": self.context["split_sha256"],
+            "field_config_sha256": (
+                self.context["field_config_sha256"]
+            ),
+            "documents_loaded": len(documents),
+            "total_occurrences": sum(field_counts.values()),
+            "field_counts": dict(field_counts),
+            "invalid_bbox_counts": dict(invalid_bbox_counts),
+            "dimension_mismatch_documents": sum(
+                not document["dimensions_match"]
+                for document in documents.values()
+            ),
+            "excluded_document_field_groups": sum(
+                len(document["excluded_groups"])
+                for document in documents.values()
+            ),
+            "test_annotations_accessed": False,
+        }
+
+
+def main():
+    loader = GroundTruthLoader()
+    ground_truth = loader.load()
+
+    print("\nDEVELOPMENT GROUND TRUTH")
+    print("=" * 70)
+
+    print("Documents loaded:", ground_truth["documents_loaded"])
+    print("Selected occurrences:", ground_truth["total_occurrences"])
+
+    for field_name in ground_truth["selected_fields"]:
+        print(
+            f"{field_name}: "
+            f"{ground_truth['field_counts'].get(field_name, 0)}"
+        )
+
+    print(
+        "Invalid selected-field bounding boxes:",
+        sum(ground_truth["invalid_bbox_counts"].values()),
+    )
+
+    print(
+        "Dimension mismatch documents:",
+        ground_truth["dimension_mismatch_documents"],
+    )
+
+    print(
+        "Excluded document-field groups:",
+        ground_truth["excluded_document_field_groups"],
+    )
+
+    print("Test annotations accessed: False")
+
+
+if __name__ == "__main__":
+    main()
+
+
+================================================================================
+FILE: .\src\validate_predictions.py
+================================================================================
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+SCHEMA_PATH = ROOT / "schemas" / "prediction.schema.json"
+CONFIG_PATH = ROOT / "schemas" / "field_config.json"
+SPLIT_PATH = ROOT / "artifacts" / "dataset_split.json"
+SPLIT_REPORT_PATH = ROOT / "reports" / "split_validation.json"
+METADATA_PATH = ROOT / "artifacts" / "image_metadata.json"
+
+
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+class PredictionValidator:
+    def __init__(self):
+        self.schema = load_json(SCHEMA_PATH)
+        self.config = load_json(CONFIG_PATH)
+        self.split = load_json(SPLIT_PATH)
+        split_report = load_json(SPLIT_REPORT_PATH)
+
+        checksum = hashlib.sha256(
+            SPLIT_PATH.read_bytes()
+        ).hexdigest()
+
+        if checksum != split_report["split_sha256"]:
+            raise RuntimeError("Frozen split checksum mismatch.")
+
+        Draft202012Validator.check_schema(self.schema)
+
+        self.validator = Draft202012Validator(self.schema)
+
+        self.selected_fields = set(
+            self.config["selected_fields"]
+        )
+
+        schema_fields = set(
+            self.schema["$defs"]["field"]["properties"]
+            ["field_name"]["enum"]
+        )
+
+        if schema_fields != self.selected_fields:
+            raise RuntimeError(
+                "Schema and field configuration disagree."
+            )
+
+        development = self.split["development"]
+        test = self.split["test"]
+
+        if len(development) != 200 or len(set(development)) != 200:
+            raise RuntimeError("Invalid development split.")
+
+        if len(test) != 150 or len(set(test)) != 150:
+            raise RuntimeError("Invalid test split.")
+
+        if set(development) & set(test):
+            raise RuntimeError("Split overlap detected.")
+
+        self.split_ids = {
+            "development": set(development),
+            "test": set(test),
+        }
+
+        metadata = load_json(METADATA_PATH)
+
+        self.metadata = {
+            item["document_id"]: item
+            for item in metadata
+        }
+
+        if len(metadata) != len(self.metadata):
+            raise RuntimeError("Duplicate image metadata IDs.")
+
+        expected_ids = set(development) | set(test)
+
+        if set(self.metadata) != expected_ids:
+            raise RuntimeError("Image metadata coverage mismatch.")
+
+    def validate(self, prediction):
+        errors = []
+
+        for error in self.validator.iter_errors(prediction):
+            location = ".".join(
+                str(part) for part in error.absolute_path
+            )
+
+            errors.append(
+                f"{location or 'root'}: {error.message}"
+            )
+
+        if errors:
+            return errors
+
+        document_id = prediction["document_id"]
+        split_name = prediction["dataset_split"]
+
+        if document_id not in self.split_ids[split_name]:
+            errors.append(
+                f"{document_id} does not belong to {split_name}."
+            )
+
+        metadata = self.metadata.get(document_id)
+
+        if metadata is None:
+            errors.append("Document metadata missing.")
+            return errors
+
+        page_metadata = {
+            page["page_number"]: page
+            for page in metadata["pages"]
+        }
+
+        processed_pages = set(
+            prediction["pages_processed"]
+        )
+
+        if not processed_pages.issubset(page_metadata):
+            errors.append("Invalid processed page number.")
+
+        elapsed = prediction["processing_time_seconds"]
+
+        if not math.isfinite(elapsed):
+            errors.append("Non-finite processing time.")
+
+        seen = set()
+
+        for index, field in enumerate(prediction["fields"]):
+            prefix = f"fields[{index}]"
+
+            if not field["raw_text"].strip():
+                errors.append(f"{prefix}: Empty raw text.")
+
+            normalized = field["normalized_text"]
+
+            if normalized is not None and not normalized.strip():
+                errors.append(f"{prefix}: Empty normalized text.")
+
+            if field["field_name"] not in self.selected_fields:
+                errors.append(f"{prefix}: Unselected field.")
+
+            page_number = field["page_number"]
+
+            if page_number not in processed_pages:
+                errors.append(
+                    f"{prefix}: Field page was not processed."
+                )
+
+            page = page_metadata.get(page_number)
+
+            if page is None:
+                errors.append(f"{prefix}: Unknown page.")
+                continue
+
+            bbox = field["bbox"]
+
+            xmin = bbox["xmin"]
+            ymin = bbox["ymin"]
+            xmax = bbox["xmax"]
+            ymax = bbox["ymax"]
+
+            coordinates = (xmin, ymin, xmax, ymax)
+
+            if not all(math.isfinite(v) for v in coordinates):
+                errors.append(
+                    f"{prefix}: Non-finite bounding box."
+                )
+                continue
+
+            width = page["image_width"]
+            height = page["image_height"]
+
+            if not (0 <= xmin < xmax <= width):
+                errors.append(
+                    f"{prefix}: Invalid horizontal coordinates."
+                )
+
+            if not (0 <= ymin < ymax <= height):
+                errors.append(
+                    f"{prefix}: Invalid vertical coordinates."
+                )
+
+            confidence = field["confidence"]
+
+            if confidence is not None:
+                if not math.isfinite(confidence):
+                    errors.append(
+                        f"{prefix}: Non-finite confidence."
+                    )
+
+            signature = (
+                field["field_name"],
+                field["raw_text"],
+                page_number,
+                coordinates,
+            )
+
+            if signature in seen:
+                errors.append(
+                    f"{prefix}: Exact duplicate field prediction."
+                )
+
+            seen.add(signature)
+
+        return errors
+
+    def validate_or_raise(self, prediction):
+        errors = self.validate(prediction)
+
+        if errors:
+            raise ValueError("\n".join(errors))
+
+    def validate_batch(
+        self,
+        predictions,
+        expected_split,
+        expected_method=None,
+        require_complete=False,
+    ):
+        errors = []
+        seen_ids = set()
+
+        for index, prediction in enumerate(predictions):
+            record_errors = self.validate(prediction)
+
+            if record_errors:
+                errors.extend(
+                    f"Record {index}: {error}"
+                    for error in record_errors
+                )
+                continue
+
+            document_id = prediction["document_id"]
+
+            if document_id in seen_ids:
+                errors.append(
+                    f"Duplicate prediction record: {document_id}"
+                )
+
+            seen_ids.add(document_id)
+
+            if prediction["dataset_split"] != expected_split:
+                errors.append(
+                    f"Unexpected split: {document_id}"
+                )
+
+            if (
+                expected_method
+                and prediction["method"] != expected_method
+            ):
+                errors.append(
+                    f"Unexpected method: {document_id}"
+                )
+
+        if require_complete:
+            expected_ids = self.split_ids[expected_split]
+
+            missing = expected_ids - seen_ids
+            unexpected = seen_ids - expected_ids
+
+            if missing:
+                errors.append(
+                    f"Missing documents: {sorted(missing)}"
+                )
+
+            if unexpected:
+                errors.append(
+                    f"Unexpected documents: {sorted(unexpected)}"
+                )
+
+        return errors
+
+
+def load_predictions(path):
+    if path.suffix.lower() == ".jsonl":
+        records = []
+
+        with path.open(encoding="utf-8-sig") as file:
+            for line in file:
+                if line.strip():
+                    records.append(json.loads(line))
+
+        return records
+
+    data = load_json(path)
+
+    if isinstance(data, list):
+        return data
+
+    return [data]
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Validate invoice prediction records"
+    )
+
+    parser.add_argument("path", type=Path)
+
+    parser.add_argument(
+        "--split",
+        choices=["development", "test"],
+        required=True,
+    )
+
+    parser.add_argument(
+        "--method",
+        choices=["baseline", "improved", "human_reviewed"],
+    )
+
+    parser.add_argument(
+        "--require-complete",
+        action="store_true",
+    )
+
+    args = parser.parse_args()
+
+    validator = PredictionValidator()
+
+    predictions = load_predictions(args.path)
+
+    errors = validator.validate_batch(
+        predictions,
+        expected_split=args.split,
+        expected_method=args.method,
+        require_complete=args.require_complete,
+    )
+
+    print("\nPREDICTION VALIDATION")
+    print("=" * 70)
+    print(f"Records: {len(predictions)}")
+    print(f"Expected split: {args.split}")
+    print(f"Complete split required: {args.require_complete}")
+    print(f"Validation errors: {len(errors)}")
+    print("Ground-truth annotations accessed: False")
+
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+
+        raise SystemExit(1)
+
+    print("Prediction validation passed: True")
+
+
+if __name__ == "__main__":
+    main()
+
+
+================================================================================
+FILE: .\src\normalize_fields.py
+================================================================================
+
+import re
+import unicodedata
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+
+IDENTIFIER_FIELDS = {
+    "invoice_number",
+    "purchase_order",
+}
+
+AMOUNT_FIELDS = {
+    "total_amount",
+    "amount_due",
+    "total_tax",
+}
+
+DATE_FIELDS = {
+    "invoice_date",
+    "due_date",
+}
+
+MONTHS = {
+    "JAN": 1,
+    "FEB": 2,
+    "MAR": 3,
+    "APR": 4,
+    "MAY": 5,
+    "JUN": 6,
+    "JUL": 7,
+    "AUG": 8,
+    "SEP": 9,
+    "OCT": 10,
+    "NOV": 11,
+    "DEC": 12,
+}
+
+DASH_TRANSLATION = str.maketrans({
+    "\u2010": "-",
+    "\u2011": "-",
+    "\u2012": "-",
+    "\u2013": "-",
+    "\u2014": "-",
+    "\u2212": "-",
+})
+
+
+def clean_text(value):
+    if value is None:
+        return ""
+
+    text = unicodedata.normalize("NFKC", str(value))
+    text = text.translate(DASH_TRANSLATION)
+
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_identifier(value):
+    text = clean_text(value).upper()
+
+    if not text:
+        return None
+
+    text = re.sub(r"\s*([/-])\s*", r"\1", text)
+
+    return text
+
+
+def normalize_amount(value):
+    text = clean_text(value)
+
+    if not text:
+        return None
+
+    text = re.sub(
+        r"^(USD|GBP|EUR|INR)\s*",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    text = re.sub(
+        r"\s*(USD|GBP|EUR|INR)$",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    text = re.sub(r"[$Â£â‚¬â‚¹]", "", text).strip()
+
+    negative = False
+
+    if text.startswith("(") and text.endswith(")"):
+        negative = True
+        text = text[1:-1].strip()
+
+    elif text.endswith("-"):
+        negative = True
+        text = text[:-1].strip()
+
+    if negative and text.startswith(("-", "+")):
+        return None
+
+    pattern = (
+        r"[+-]?"
+        r"(?:\d{1,3}(?:,\d{3})+|\d+)"
+        r"(?:\.\d+)?"
+    )
+
+    if not re.fullmatch(pattern, text):
+        return None
+
+    text = text.replace(",", "")
+
+    try:
+        amount = Decimal(text)
+
+        if not amount.is_finite():
+            return None
+
+        if negative:
+            amount = -amount
+
+        if amount == 0:
+            amount = Decimal("0")
+
+        result = format(amount, "f")
+
+        if "." in result:
+            result = result.rstrip("0").rstrip(".")
+
+        if "." not in result:
+            result += ".00"
+
+        elif len(result.split(".")[1]) == 1:
+            result += "0"
+
+        return result
+
+    except InvalidOperation:
+        return None
+
+
+def expand_year(year):
+    year = int(year)
+
+    if year < 100:
+        return 1900 + year if year >= 50 else 2000 + year
+
+    return year
+
+
+def make_date(year, month, day):
+    try:
+        return date(
+            expand_year(year),
+            int(month),
+            int(day),
+        ).isoformat()
+
+    except (ValueError, OverflowError):
+        return None
+
+
+def normalize_date(value):
+    text = clean_text(value).upper()
+
+    if not text:
+        return None
+
+    match = re.fullmatch(
+        r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})",
+        text,
+    )
+
+    if match:
+        return make_date(*match.groups())
+
+    match = re.fullmatch(
+        r"(\d{1,2})\s*[-/.]\s*(\d{1,2})"
+        r"\s*[-/.]\s*(\d{2}|\d{4})",
+        text,
+    )
+
+    if match:
+        first, second, year = map(int, match.groups())
+
+        if first > 12 and second <= 12:
+            return make_date(year, second, first)
+
+        return make_date(year, first, second)
+
+    match = re.fullmatch(
+        r"([A-Z]{3,9})[\s/-]*(\d{1,2})"
+        r"[\s,/-]*(\d{2}|\d{4})",
+        text,
+    )
+
+    if match:
+        month_name, day, year = match.groups()
+        month = MONTHS.get(month_name[:3])
+
+        if month:
+            return make_date(year, month, day)
+
+    match = re.fullmatch(
+        r"(\d{1,2})[\s/-]*([A-Z]{3,9})"
+        r"[\s,/-]*(\d{2}|\d{4})",
+        text,
+    )
+
+    if match:
+        day, month_name, year = match.groups()
+        month = MONTHS.get(month_name[:3])
+
+        if month:
+            return make_date(year, month, day)
+
+    return None
+
+
+def normalize_field(field_name, value):
+    if field_name in IDENTIFIER_FIELDS:
+        return normalize_identifier(value)
+
+    if field_name in AMOUNT_FIELDS:
+        return normalize_amount(value)
+
+    if field_name in DATE_FIELDS:
+        return normalize_date(value)
+
+    raise ValueError(f"Unsupported field: {field_name}")
+
+
+def comparison_text(field_name, value):
+    normalized = normalize_field(field_name, value)
+
+    if normalized is not None:
+        return normalized
+
+    fallback = clean_text(value).casefold()
+
+    return fallback or None
+
+
+================================================================================
+FILE: .\schemas\evaluation_config.json
+================================================================================
+
+{
+  "evaluation_version": "1.0",
+  "primary_dataset_split": "test",
+  "development_dataset_split": "development",
+  "expected_test_documents": 150,
+  "expected_development_documents": 200,
+  "selected_fields_source": "schemas/field_config.json",
+  "prediction_schema": "schemas/prediction.schema.json",
+  "normalization_module": "src/normalize_fields.py",
+  "annotation_page_assumption": 1,
+  "extraction_scope": {
+    "page_numbers": [1],
+    "same_scope_for_all_methods": true,
+    "out_of_scope_predictions": "reject_before_evaluation"
+  },
+  "bounding_box_format": "xyxy",
+  "coordinate_space": "rendered_page_pixels",
+  "coordinate_origin": "top_left",
+  "iou_threshold": 0.5,
+  "matching_policy": {
+    "same_document_required": true,
+    "same_field_required": true,
+    "one_to_one_matching": true,
+    "maximize_valid_matches": true,
+    "independent_matching_per_metric": true,
+    "allow_multiple_ground_truth_occurrences": true,
+    "allow_multiple_predicted_occurrences": true,
+    "text_match": "normalized_exact_match_with_raw_fallback",
+    "localization_match": "same_page_and_iou_at_least_threshold",
+    "joint_match": "text_and_localization_match",
+    "recompute_normalized_text_during_evaluation": true
+  },
+  "metrics": {
+    "text_precision_recall_f1": true,
+    "localization_precision_recall_f1": true,
+    "joint_precision_recall_f1": true,
+    "per_field_metrics": true,
+    "micro_average": true,
+    "macro_average": true,
+    "document_failure_rate": true,
+    "processing_time_statistics": true,
+    "report_ground_truth_support": true,
+    "report_prediction_support": true,
+    "report_document_status_counts": true,
+    "zero_denominator_policy": "return_zero_and_report_support",
+    "macro_average_policy": "include_all_selected_fields"
+  },
+  "missing_field_policy": {
+    "missing_prediction_for_annotated_field": "false_negative",
+    "prediction_without_matching_annotation": "false_positive",
+    "absent_prediction_and_absent_annotation": "no_tp_fp_fn",
+    "incorrect_text": "false_positive_and_false_negative_for_text",
+    "incorrect_localization": "false_positive_and_false_negative_for_localization"
+  },
+  "failed_document_policy": {
+    "retain_prediction_record": true,
+    "count_missing_annotated_fields_as_false_negatives": true,
+    "include_in_document_failure_rate": true,
+    "include_in_processing_time_statistics": true
+  },
+  "annotation_quality_policy": {
+    "preserve_original_ground_truth": true,
+    "primary_text_evaluation_uses_original_labels": true,
+    "invalid_ground_truth_bbox": "retain_for_text_evaluation_and_report_as_unscorable_for_localization",
+    "invalid_bbox_localization_policy": "exclude_affected_document_field_group_from_localization_and_joint_metrics",
+    "unresolved_coordinate_mismatch": "report_separately_without_silent_exclusion",
+    "unresolved_coordinate_mismatch_policy": "exclude_affected_document_field_group_from_localization_and_joint_metrics",
+    "report_excluded_localization_instances": true,
+    "report_excluded_ground_truth_count": true,
+    "report_excluded_prediction_count": true,
+    "human_reviewed_development_annotations_stored_separately": true,
+    "silently_correct_test_annotations": false
+  },
+  "test_integrity": {
+    "freeze_final_method_before_test": true,
+    "generate_all_baseline_predictions_before_test_evaluation": true,
+    "generate_all_final_predictions_before_test_evaluation": true,
+    "require_complete_test_prediction_coverage": true,
+    "use_test_annotations_for_tuning": false,
+    "use_test_annotations_for_field_selection": false,
+    "allow_human_corrected_test_predictions": false
+  }
+}
+
+
+================================================================================
+PREDICTION ARTIFACTS
+================================================================================
+
+
+FullName : C:\Users\Anupras\Downloads\CMUL8 Interview 
+           assignment\artifacts\predictions\baseline\development\baseline_dev_v1\predictions.json
+Length   : 196045
+
+
+
+
+
+
+Algorithm : SHA256
+Hash      : C54148262F85192449266A44A61A1CD3C6532F0D9A8E96AE9423A1D55CFF5C96
+Path      : C:\Users\Anupras\Downloads\CMUL8 Interview 
+            assignment\artifacts\predictions\baseline\development\baseline_dev_v1\predictions.json
+
+
+
+
+
+
+FullName : C:\Users\Anupras\Downloads\CMUL8 Interview assignment\artifacts\predictions\improved\development
+           \field_policy_integrated_dev_v1\predictions.json
+Length   : 240914
+
+
+
+
+
+
+Algorithm : SHA256
+Hash      : BB591B384A6B78DDDEA74F77F92442E2D76252A2F476ACBCBFB560BEDF42080F
+Path      : C:\Users\Anupras\Downloads\CMUL8 Interview assignment\artifacts\predictions\improved\developmen
+            t\field_policy_integrated_dev_v1\predictions.json
+
+
+
+
+
+
+FullName : C:\Users\Anupras\Downloads\CMUL8 Interview 
+           assignment\artifacts\label_studio\reviewed\human_review_dev_v1\predictions.json
+Length   : 28365
+
+
+
+
+
+
+Algorithm : SHA256
+Hash      : CD2E0BFA7E5A1989340152B209EC8F785A588C79D746049AD70147E1B3C78619
+Path      : C:\Users\Anupras\Downloads\CMUL8 Interview 
+            assignment\artifacts\label_studio\reviewed\human_review_dev_v1\predictions.json
+
+
+
+
+
+================================================================================
+EXISTING EVALUATION TEST FILES
+================================================================================
+
+Name               Length
+----               ------
+test_evaluation.py  21833
+
+
+

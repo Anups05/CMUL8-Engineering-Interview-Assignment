@@ -1,0 +1,642 @@
+{
+  "version": "1.0",
+  "document_id": "fmnp0115",
+  "dataset_split": "development",
+  "method": "improved",
+  "status": "success",
+  "configuration": {
+    "version": "1.0",
+    "pipeline": {
+      "alternative_sources": [
+        "contrast",
+        "sparse_text"
+      ],
+      "enable_bbox_refinement": false,
+      "require_baseline_cache": true
+    },
+    "spatial": {
+      "minimum_vertical_overlap": 0.5,
+      "maximum_center_offset": 0.45,
+      "maximum_gap_in_word_heights": 8.0,
+      "maximum_gap_page_fraction": 0.12,
+      "minimum_height_ratio": 0.4
+    },
+    "scoring": {
+      "baseline_weight": 0.4,
+      "confidence_weight": 0.2,
+      "label_weight": 0.15,
+      "relation_weight": 0.15,
+      "agreement_weight": 0.05,
+      "layout_weight": 0.05,
+      "baseline_score_scale": 8.0,
+      "minimum_confidence": 0.2,
+      "minimum_score": 0.5,
+      "overlap_threshold": 0.5,
+      "alternative_margin": 0.08
+    },
+    "refinement": {
+      "horizontal_padding_ratio": 0.08,
+      "vertical_padding_ratio": 0.12,
+      "maximum_padding_pixels": 6,
+      "currency_maximum_gap_ratio": 0.5,
+      "currency_minimum_vertical_overlap": 0.7,
+      "include_currency_symbols": true,
+      "protect_neighboring_words": true
+    }
+  },
+  "ocr_sources": {
+    "control": {
+      "word_count": 114,
+      "cache_hit": true,
+      "elapsed_seconds": 0.062037,
+      "status": "completed"
+    },
+    "contrast": {
+      "word_count": 114,
+      "cache_hit": false,
+      "elapsed_seconds": 0.374178,
+      "status": "completed"
+    },
+    "sparse_text": {
+      "word_count": 125,
+      "cache_hit": false,
+      "elapsed_seconds": 0.512648,
+      "status": "completed"
+    }
+  },
+  "extraction": {
+    "fields": [
+      {
+        "field_name": "invoice_number",
+        "raw_text": "1576-10",
+        "normalized_text": "1576-10",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "confidence": 0.968222
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "346-",
+        "normalized_text": "346-",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 724,
+          "ymin": 731,
+          "xmax": 785,
+          "ymax": 777
+        },
+        "confidence": 0.925233
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "115760",
+        "normalized_text": "115760",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 671,
+          "ymax": 791
+        },
+        "confidence": 0.461139
+      }
+    ],
+    "candidate_count": 8,
+    "selected_count": 3,
+    "rejected_count": 5,
+    "refined_count": 3,
+    "duplicate_fields_removed": 0,
+    "ambiguous_count": 2,
+    "selected_candidates": [
+      {
+        "field_name": "invoice_number",
+        "raw_text": "1576-10",
+        "normalized_text": "1576-10",
+        "bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "confidence": 0.968222,
+        "baseline_score": 6.49436499,
+        "token_ids": [
+          61
+        ],
+        "label": "invoice no",
+        "relation": "same_line",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.90336265,
+        "score_features": {
+          "baseline": 0.81179562375,
+          "confidence": 0.968222,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected"
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "346-",
+        "normalized_text": "346-",
+        "bbox": {
+          "xmin": 724,
+          "ymin": 731,
+          "xmax": 785,
+          "ymax": 777
+        },
+        "confidence": 0.925233,
+        "baseline_score": 6.71292312,
+        "token_ids": [
+          53
+        ],
+        "label": "purchase order no",
+        "relation": "same_line",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.87069276,
+        "score_features": {
+          "baseline": 0.83911539,
+          "confidence": 0.925233,
+          "label": 1.0,
+          "relation": 1.0,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected"
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "115760",
+        "normalized_text": "115760",
+        "bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 671,
+          "ymax": 791
+        },
+        "confidence": 0.461139,
+        "baseline_score": 5.65568479,
+        "token_ids": [
+          58
+        ],
+        "label": "purchase order no",
+        "relation": "below",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.67251204,
+        "score_features": {
+          "baseline": 0.70696059875,
+          "confidence": 0.461139,
+          "label": 1.0,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected"
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "field_name": "invoice_number",
+        "raw_text": "1576-10",
+        "normalized_text": "1576-10",
+        "bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "confidence": 0.962233,
+        "baseline_score": 6.48837614,
+        "token_ids": [
+          48
+        ],
+        "label": "invoice no",
+        "relation": "same_line",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.90186541,
+        "score_features": {
+          "baseline": 0.8110470175,
+          "confidence": 0.962233,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "invoice_number",
+        "conflicting_selected_value": "1576-10",
+        "conflicting_selected_bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "score_margin": 0.00149724
+      },
+      {
+        "field_name": "invoice_number",
+        "raw_text": "1576-10",
+        "normalized_text": "1576-10",
+        "bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "confidence": 0.962233,
+        "baseline_score": 6.48837614,
+        "token_ids": [
+          48
+        ],
+        "label": "invoice no",
+        "relation": "same_line",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.90186541,
+        "score_features": {
+          "baseline": 0.8110470175,
+          "confidence": 0.962233,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "invoice_number",
+        "conflicting_selected_value": "1576-10",
+        "conflicting_selected_bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "score_margin": 0.00149724
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "1576-10",
+        "normalized_text": "1576-10",
+        "bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "confidence": 0.968222,
+        "baseline_score": 6.0507654,
+        "token_ids": [
+          61
+        ],
+        "label": "purchase order no",
+        "relation": "below",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines"
+        ],
+        "improved_score": 0.76868267,
+        "score_features": {
+          "baseline": 0.756345675,
+          "confidence": 0.968222,
+          "label": 1.0,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 0.5
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "cross_field_conflict",
+        "conflicting_selected_field": "invoice_number",
+        "conflicting_selected_value": "1576-10",
+        "conflicting_selected_bbox": {
+          "xmin": 441,
+          "ymin": 801,
+          "xmax": 555,
+          "ymax": 826
+        },
+        "score_margin": 0.13467998
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "2115760",
+        "normalized_text": "2115760",
+        "bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 510,
+          "ymax": 791
+        },
+        "confidence": 0.346103,
+        "baseline_score": 5.18610321,
+        "token_ids": [
+          45
+        ],
+        "label": "purchase order no",
+        "relation": "below",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.62602576,
+        "score_features": {
+          "baseline": 0.64826290125,
+          "confidence": 0.346103,
+          "label": 1.0,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "recognition_conflict",
+        "conflicting_selected_field": "purchase_order",
+        "conflicting_selected_value": "115760",
+        "conflicting_selected_bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 671,
+          "ymax": 791
+        },
+        "score_margin": 0.04648628
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "2115760",
+        "normalized_text": "2115760",
+        "bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 510,
+          "ymax": 791
+        },
+        "confidence": 0.346103,
+        "baseline_score": 5.18610321,
+        "token_ids": [
+          45
+        ],
+        "label": "purchase order no",
+        "relation": "below",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.62602576,
+        "score_features": {
+          "baseline": 0.64826290125,
+          "confidence": 0.346103,
+          "label": 1.0,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "recognition_conflict",
+        "conflicting_selected_field": "purchase_order",
+        "conflicting_selected_value": "115760",
+        "conflicting_selected_bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 671,
+          "ymax": 791
+        },
+        "score_margin": 0.04648628
+      }
+    ],
+    "ambiguous_alternatives": [
+      {
+        "field_name": "purchase_order",
+        "raw_text": "2115760",
+        "normalized_text": "2115760",
+        "bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 510,
+          "ymax": 791
+        },
+        "confidence": 0.346103,
+        "baseline_score": 5.18610321,
+        "token_ids": [
+          45
+        ],
+        "label": "purchase order no",
+        "relation": "below",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.62602576,
+        "score_features": {
+          "baseline": 0.64826290125,
+          "confidence": 0.346103,
+          "label": 1.0,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "recognition_conflict",
+        "conflicting_selected_field": "purchase_order",
+        "conflicting_selected_value": "115760",
+        "conflicting_selected_bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 671,
+          "ymax": 791
+        },
+        "score_margin": 0.04648628,
+        "requires_additional_evidence": true
+      },
+      {
+        "field_name": "purchase_order",
+        "raw_text": "2115760",
+        "normalized_text": "2115760",
+        "bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 510,
+          "ymax": 791
+        },
+        "confidence": 0.346103,
+        "baseline_score": 5.18610321,
+        "token_ids": [
+          45
+        ],
+        "label": "purchase order no",
+        "relation": "below",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.62602576,
+        "score_features": {
+          "baseline": 0.64826290125,
+          "confidence": 0.346103,
+          "label": 1.0,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "recognition_conflict",
+        "conflicting_selected_field": "purchase_order",
+        "conflicting_selected_value": "115760",
+        "conflicting_selected_bbox": {
+          "xmin": 406,
+          "ymin": 764,
+          "xmax": 671,
+          "ymax": 791
+        },
+        "score_margin": 0.04648628,
+        "requires_additional_evidence": true
+      }
+    ],
+    "changed_bbox_count": 0
+  },
+  "field_count": 3,
+  "processing_time_seconds": 0.984283,
+  "errors": [],
+  "ground_truth_used": false,
+  "held_out_test_accessed": false
+}

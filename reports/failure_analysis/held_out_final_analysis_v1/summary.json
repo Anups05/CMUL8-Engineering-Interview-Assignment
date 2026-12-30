@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0",
+  "run_id": "held_out_final_analysis_v1",
+  "created_at_utc": "2026-12-29T16:32:29.033139+00:00",
+  "analysis_run_id": "held_out_failures_v1",
+  "evidence_run_id": "held_out_failures_v1",
+  "dataset_split": "test",
+  "document_count": 150,
+  "document_field_group_count": 750,
+  "ground_truth_count": 494,
+  "baseline_joint_error_count": 530,
+  "improved_joint_error_count": 514,
+  "joint_error_count_change": -16,
+  "joint_error_reduction_percent": 3.018868,
+  "document_directions": {
+    "improved": 57,
+    "unchanged": 65,
+    "regressed": 28
+  },
+  "failure_category_counts": [
+    {
+      "error_type": "false_negative",
+      "observed_category": "location_match_without_joint_match",
+      "count": 24
+    },
+    {
+      "error_type": "false_negative",
+      "observed_category": "missing_field_prediction",
+      "count": 176
+    },
+    {
+      "error_type": "false_negative",
+      "observed_category": "neither_text_nor_location_matched",
+      "count": 42
+    },
+    {
+      "error_type": "false_negative",
+      "observed_category": "text_match_without_joint_match",
+      "count": 27
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "location_match_without_joint_match",
+      "count": 24
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "prediction_without_reference_field",
+      "count": 72
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "text_match_without_joint_match",
+      "count": 32
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "unmatched_prediction",
+      "count": 117
+    }
+  ],
+  "reviewed_case_count": 12,
+  "unique_reviewed_document_count": 12,
+  "root_cause_distribution": [
+    {
+      "root_cause": "wrong_field_association",
+      "count": 5,
+      "percentage": 41.666667
+    },
+    {
+      "root_cause": "ocr_recognition_failure",
+      "count": 2,
+      "percentage": 16.666667
+    },
+    {
+      "root_cause": "bbox_extent_mismatch",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "root_cause": "candidate_generation_failure",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "root_cause": "candidate_selection_failure",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "root_cause": "extraction_rule_failure",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "root_cause": "normalization_failure",
+      "count": 1,
+      "percentage": 8.333333
+    }
+  ],
+  "secondary_cause_distribution": [
+    {
+      "secondary_cause": "ambiguous_label_matching",
+      "count": 2,
+      "percentage": 16.666667
+    },
+    {
+      "secondary_cause": "amount_token_fragmentation",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "annotation_ambiguity",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "annotation_extent_difference",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "candidate_selection_failure",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "date_plausibility_validation",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "numeric_context_validation",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "ocr_punctuation_artifact",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "ocr_token_fragmentation",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "restricted_ocr_source_policy",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "secondary_cause": "wrong_field_association",
+      "count": 1,
+      "percentage": 8.333333
+    }
+  ],
+  "ocr_availability_distribution": [
+    {
+      "ocr_value_available": "yes",
+      "count": 10,
+      "percentage": 83.333333
+    },
+    {
+      "ocr_value_available": "no",
+      "count": 1,
+      "percentage": 8.333333
+    },
+    {
+      "ocr_value_available": "not_applicable",
+      "count": 1,
+      "percentage": 8.333333
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "area": "Semantic field association",
+      "supporting_cases": [
+        "HOF-001",
+        "HOF-004",
+        "HOF-007",
+        "HOF-009",
+        "HOF-010"
+      ],
+      "recommendation": "Introduce negative label patterns, semantic boundaries and context-aware field association.",
+      "status": "future_work"
+    },
+    {
+      "priority": 2,
+      "area": "OCR recovery and source selection",
+      "supporting_cases": [
+        "HOF-002",
+        "HOF-005",
+        "HOF-008"
+      ],
+      "recommendation": "Investigate targeted OCR recovery, handwritten identifier handling and conditional alternate-source fallback.",
+      "status": "future_work"
+    },
+    {
+      "priority": 3,
+      "area": "Candidate completeness and selection",
+      "supporting_cases": [
+        "HOF-011",
+        "HOF-012"
+      ],
+      "recommendation": "Reconstruct fragmented tokens and prefer complete values over overlapping fragments.",
+      "status": "future_work"
+    },
+    {
+      "priority": 4,
+      "area": "Identifier normalization",
+      "supporting_cases": [
+        "HOF-003"
+      ],
+      "recommendation": "Handle extraneous terminal punctuation without removing meaningful characters.",
+      "status": "future_work"
+    },
+    {
+      "priority": 5,
+      "area": "Bounding-box localization",
+      "supporting_cases": [
+        "HOF-006"
+      ],
+      "recommendation": "Investigate adaptive refinement and annotation extent conventions.",
+      "status": "future_work"
+    }
+  ],
+  "review_method": "AI-assisted visual and diagnostic review",
+  "qualitative_review_completed": true,
+  "independent_human_verification": false,
+  "selection_is_representative": false,
+  "new_annotation_access": false,
+  "ocr_rerun": false,
+  "prediction_tuning_performed": false,
+  "limitations": [
+    "The 12 cases form a purposive diagnostic sample, not a statistically representative sample.",
+    "Root-cause assignments are AI-assisted visual and diagnostic assessments.",
+    "Independent human verification was not performed.",
+    "One primary cause is assigned per case, although multiple contributing causes may exist.",
+    "OCR availability refers to the supplied regional evidence rather than exhaustive full-page matching.",
+    "False positives and false negatives are matching outcomes and may describe the same underlying mistake.",
+    "Potential annotation ambiguity is documented without changing the reference annotations.",
+    "All proposed improvements are future work and require evaluation on fresh independent data."
+  ],
+  "input_sha256": {
+    "artifacts/ocr_cache/test/control/ffyb0108/page_001/bbfe21d301b84a57a238d64779f005c9bc50671f4633996e798505a8cd57afbf.json": "889c6f6ac43490606b31d11b9b94913107b1c5770071e5aa3c84d23fdb09de72",
+    "artifacts/ocr_cache/test/control/fhfy0085/page_001/cb5764fa8d03d75dfb3c74d0ce7d05dbf19d4e709d950188dcaa2e55b1cb69cb.json": "c49b9311615a07a3f2e9cc589cd82281bf4393ac5b8674c87064e4fcd8751742",
+    "artifacts/ocr_cache/test/control/fmjb0108/page_001/e5ee02b97cd69bbae16219ce6af330ef848e45d7f4478135cacc012fbd8c4fd4.json": "9c07c2b01ffe81a449a23c11b44f94c214923370bd415d8bf90f04c8831650b1",
+    "artifacts/ocr_cache/test/control/fqxk0189/page_001/f7d8c86463facf266e3fc8f64ead12fa00aad6feec2882fa5919d62f2f0686f2.json": "9d0dc39fdfcae609ab5c687777697467c4d4767de2cf27c508360f975a971279",
+    "artifacts/ocr_cache/test/control/gxgm0045/page_001/00e3c949162065322a5ab86c3bd02520ed58f6912f3ac8f04c29291a9777a535.json": "3869939789dac9ef4b43b3a6bce763b9c712612131412e6e074d8feb527f3d30",
+    "artifacts/ocr_cache/test/control/jnkn0094/page_001/13bf83d185e5b1e8a588dd536253d9eaef85d036e31bedb6f8d4fcbd2b49bab2.json": "e200da14071508a0089764295e121d829e4ca336d81803a7b0dd211847512a81",
+    "artifacts/ocr_cache/test/control/lqlh0050/page_001/153a0e95c163f4756014f165fe7e152674de1e6f8f8d8782c871c722174200f0.json": "6d614ec16f2c6527b5f4b659a451f019e10cfca634d8b4ffea3dd8b3224737b7",
+    "artifacts/ocr_cache/test/control/mmvy0082/page_001/f1dfaab66a5dbbe7e393cce8d12ba7b3c8b496fc3bda574d434a2f6701437c48.json": "204e7986d4c414bfe4aaec1f6fc4df927f9c8d3ec22109bb4867b93fc492d24e",
+    "artifacts/ocr_cache/test/control/qhpb0025/page_001/ef4e30c10ebd3f5be734d1b470394b7fb831b57bb447f9f3820a0dee2a3356dc.json": "00625591ddb820b4b7ae327cb6dfd6121147d14d217e843e77709affb8c958b6",
+    "artifacts/ocr_cache/test/control/rhyb0108/page_001/fcf454783bcf23199dcff9817c1bb23ed0e57504182bd74a716c97e589de3f91.json": "24f63a3758985fd548822b047ef6dc8b6135b367cb71d45d319ca8016a56b360",
+    "artifacts/ocr_cache/test/control/rskw0073/page_001/d5864e16ccfde60766b646d101cce0853bc2a14e8217edefed4e41c04f95fd37.json": "2de34153d78d5e6e1fb3272b1fe69b3660fc25219ffa90b5a02f094eb37f7287",
+    "artifacts/ocr_cache/test/control/tfnh0039/page_001/c60430ee89e753954312ccae15771b31b8f56d8856e24f4336baf7b218be0d68.json": "689053602e61b3f8bb4cbcf0aa1a4e9d7d57df1a98e64b0097a08ac00f3e5222",
+    "artifacts/ocr_cache/test/sparse_text/ffyb0108/page_001/5c8d905a14c6edb65f52b244ef31ca1758717428e6463036113e44beed37a080.json": "eccf658a44bc700a1c14826b36cb5b62eefe8fd92f6416bebadcbfbd8a2be42c",
+    "artifacts/ocr_cache/test/sparse_text/fhfy0085/page_001/e9a989a5c4febe927bcafbfa17130e2cebf1c621d0cefdd0c23615e2688bca33.json": "8c0a8e672b335ac230249003a2c96ec2eeb1d3bbf997afbaba37146086701179",
+    "artifacts/ocr_cache/test/sparse_text/fmjb0108/page_001/c29c6604e42af87a50392de0d761f593a028e8e697106becdebd49da322097d9.json": "788f71ffaae470db1382fa6eaa055db2e885f1621754d8a418c552ce3b0e461c",
+    "artifacts/ocr_cache/test/sparse_text/fqxk0189/page_001/2cdaeb0f025ec0312d5472f2073086f611e45315c24528741026831c34fb29b2.json": "3fc369daf5f8588c4e98400fbb388ec59571727680493bf8407c74f41d9eb053",
+    "artifacts/ocr_cache/test/sparse_text/gxgm0045/page_001/68c69d3e3f922957f2ddb4c63125958585e861a627b047017c19252bfea39b39.json": "c681e257b32732e0a0c7cd0948671702309ea5581e336d3c7ef6b5bb8c0354c5",
+    "artifacts/ocr_cache/test/sparse_text/jnkn0094/page_001/a531d8bc8bb836f9e66ab6576e97eeebcaf2c278f2706139c6824033d516fb5e.json": "d141a8a513d6e771634da7b21cdb14af9f148d8a7860acfc1b057b2332c90152",
+    "artifacts/ocr_cache/test/sparse_text/lqlh0050/page_001/6f426dfd3976a454e9cef9e4f37edf8d25568fec0393e6c33a6f6b91ee04539a.json": "bad5f0926f7e4ca09d60444cd2f518c85cfe12cf98e0765ac647400a474632ea",
+    "artifacts/ocr_cache/test/sparse_text/mmvy0082/page_001/2ca1a7ce0bedbe1bc058bb80fd2f5cf86d0ea02141c3c04ad10896d54e4507bb.json": "b68985e406b878fc0c21b743e9cc80fe564e7499347a3aceb98a35c46603e40c",
+    "artifacts/ocr_cache/test/sparse_text/qhpb0025/page_001/ad8045b199c1120f54693938685e906bc02c0144ecdb3ebd36f04b7524a745dc.json": "3587669a302530d1b007009a1dec40018022956e1b57fc71aa8628bb8a249111",
+    "artifacts/ocr_cache/test/sparse_text/rhyb0108/page_001/cc81e2ba577b5c1cf334f75b009efab990e1519fae4ecbe8e2a3300da472f723.json": "b2c93f30703a46f8c3b0e49ccdcbbc5f1f9358fb7bd1d21bb1f5f0870cd67ba6",
+    "artifacts/ocr_cache/test/sparse_text/rskw0073/page_001/2f93fcb77688f0d291b2f3bce4ff436391675723b31d6fd721748a6c59757414.json": "8be4007c837c972d48ae95cb2a9004958ea03361cc156eb4f26656236601456c",
+    "artifacts/ocr_cache/test/sparse_text/tfnh0039/page_001/a30a3de01b7e4d206124d661c10fd60182d23a1685d1dd042523dbe622953f8a.json": "8c8964f93bc026b190dccc73b2be6665555edbd7e4e88f863a07f6c99edf1c20",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/ffyb0108.json": "0b8e87b466cb325e711ae0feda68f33bc8c3e077a4c063a106b1470629120ca2",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/fhfy0085.json": "1b60fc4fc862e2967b668d91a84c3d47c19920173a87ec95db01580d9507997a",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/fmjb0108.json": "a3c27cda0e939c332e12a341feaeca80ca93ff3c07c55d8f0e864fb85cc8e78d",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/fqxk0189.json": "6bb98df21cb56eaa10c2ea6ea52d838e8f12960e3887ac576bed5f2835494e6c",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/gxgm0045.json": "5e14776f8b00089904ff65aac5adaa8b6517ce81970647c7872390e425e034a6",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/jnkn0094.json": "fe7762bd51d4069f8827acc3412daaf6bd51e4fe5f483c143c852e7973fd6cf6",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/lqlh0050.json": "a6a53605c79e643534061f598a82554accd779093bba234bd75371e320aaa132",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/mmvy0082.json": "e4efe679cdcd8ca2ea64312ad4ae75034076f2015cf2bae40f4558f94c3ebeea",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/qhpb0025.json": "f23e32f342d559ee75b31bb3baa019ae51afde6fc2825972d04a10463e5f7939",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/rhyb0108.json": "de1853b3e041aa4d19baa46e3a350562692e97f170fdc000e462e2a666aa6b13",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/rskw0073.json": "2b16e04b2fc6f16af8b5de2c72db7ee28f0aa1f219d69018824774377f4548aa",
+    "artifacts/predictions/held_out/held_out_inference_v1/improved/diagnostics/tfnh0039.json": "530b07a9472dd44111fe6da4ead6b5f4dec51d4fc651f1e5b66bf95d8a5df753",
+    "data/images/ffyb0108/page_001.png": "3af10ea871c4b2337501e26a68cc769dd1598881b26b3c2422db2a7e09b03c6b",
+    "data/images/fhfy0085/page_001.png": "afa87e3d6ea13af103e55fe7891a8433bee219e46481f7d25f2752980cd17606",
+    "data/images/fmjb0108/page_001.png": "118dbd5cf1080508373a492f228eaa2441b9041514a71711a038e0d6941ae37c",
+    "data/images/fqxk0189/page_001.png": "9d0ac175db071aa526acf3046211c5c40a3e677289d775ff5f4dc13e232957af",
+    "data/images/gxgm0045/page_001.png": "a1e4aaecf3e376d0b8de34c67ff1ac29bf7ff1a27b676da1aab06d59169fdb96",
+    "data/images/jnkn0094/page_001.png": "dc807ea65afad2e8f2c942bf3c1d305661e939f5d279b3efe4714374c55d342b",
+    "data/images/lqlh0050/page_001.png": "a2d96fd3aea42ef0593949cc40feb7fa9e548752dc0f789c9e3f23664717f538",
+    "data/images/mmvy0082/page_001.png": "2451b29ec189537d05a35bd67ff4d1b7bdeb9d8a88b030d961890a05146b40df",
+    "data/images/qhpb0025/page_001.png": "1a05bdd08eb1c8994a64fb36660a6ed4d9dc75c0cfa6bcec3c0ade519899d8fc",
+    "data/images/rhyb0108/page_001.png": "b1d2d2f042febf28675791bf5df96741ccd9902bd108d27ea567042bfb00d29a",
+    "data/images/rskw0073/page_001.png": "b77e0ad439f2905a85e749cc850cbb444c2948e5f634acf873a28240800295a6",
+    "data/images/tfnh0039/page_001.png": "67ebaac6eab1f9cb1f7bde17902693c768ebf8940e32d6a13e56504c8e23757d",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-001/context.json": "71e0e4eef34bed15e9ed0ef272e71bb29b83c6541b50f1d3f2ad18c158bc09e8",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-001/evidence.png": "7d74e070b60f6e485123317dad898de588162242a647001c9599ad821a64c042",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-001/review.md": "687a9632d7f952ecf5f72dde28d87e1734f841523e892127420ee1aee218c3a4",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-002/context.json": "6336f63c8fdd6dad1b99cb9a1ef9792eb84dd8473c0cb9150ef848752d520eac",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-002/evidence.png": "feeb37276a644d9c4eff3d794e18ecf9bd9bed9ce0ed5e4ed1c59ae53e13163e",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-002/review.md": "7731f081b2a9220eb439079e1593a33202c4f999829464fa7f74f97759f7a718",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-003/context.json": "c354da146c2e0e6d3c3ceef88f984bbeb0ce21b0af2610426bbd546ff29e1e4e",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-003/evidence.png": "5a0043f1208bbb1a042b4b454b204eb67812c1f55f3ae37020049d35517f1a35",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-003/review.md": "539c158f2bed4cab79e2e21d41d22daae6c05e6bffdbc63800986fe190041e28",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-004/context.json": "3359648a1a1186cf8ccee4a18399269d28a004e174c1b5753dba01cf13ddb789",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-004/evidence.png": "4e4153b2951b20f10485b4b67d78d52f7ae1cabcb55648fbd0aca2f08d34f606",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-004/review.md": "4b8ba4d300d2195f7c61ba9891d5c3a07339f5c783b0c76ec843eb50f8877541",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-005/context.json": "36c4bd10f0f1ba4d3f4d08ac410df7fb9ec3be3aae45755bd3436d66bce8e201",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-005/evidence.png": "ec561707c417af5a2fda3efa212f2a2d04d23c3e3e9a67c3c11f70c387a70e4a",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-005/review.md": "e1c4a078e6d414886b8b8a277ec7d7f48f260c444fa87cb0ce45af1231859289",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-006/context.json": "a1cf6565ea59cca362a701f55d40bb90a6bb1c4bb06e8712518be0f95209c6e3",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-006/evidence.png": "e68e6b1c57a478b1dd9cf7777db4436e09dc5640421c623db75a061df9723bf1",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-006/review.md": "e1741f4cd460536ceaaf7d91cc5e6473f00babe316e062708856ab767b373686",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-007/context.json": "609bbb75e3bf7706518e5c03e52f790811c23f34c1588f56ee2d1e55969816aa",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-007/evidence.png": "03bebd5443e257821f405884c5bb63bd2f337b4f81520439ed556c2b41dbefc0",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-007/review.md": "5ab0fdd077b52de9a3a3939e8a37e851b167b40f55b1ddf424e23b78d6a276ce",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-008/context.json": "88a642fd9866315c1520b8a45d6acb19dae017b6c2caa8988c86fb97774de22b",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-008/evidence.png": "50c6bf8525025c8b7dabaaab04e65db35045ade0779bcdc4b6483ff50d1dadad",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-008/review.md": "d962d8eb228268f021b12580e6dcdeb9c0aa31a12b9269b068d9b740f3dece74",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-009/context.json": "09dca457cfb251a1f113fe3ee9ef5bf709503c3b551d93dc44d57adab347aebe",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-009/evidence.png": "7b8ff353d21579250b931395afbf96cdecc98fd5b0d6dc25cedcb84e91f1ee98",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-009/review.md": "729666bc46c2bcbf8d3a9e01453e27ddedb7e77d604093f0ce642a495b3df835",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-010/context.json": "6f5bae12b800373ef28b9e99c53599b056cf1c0a839dc0f2e22fc45c9af4eefa",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-010/evidence.png": "fa6986345fa64ba4453ab11a0250c341acc41f81b61b81993444d7dc9d64a71d",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-010/review.md": "167fe19a89479c94b5b061a4337a20e2069ba81eb26b952a98cd3a50b387f0c7",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-011/context.json": "aa7f63f6698b8bbd19b880890c3251d1996e321f543c48f9d021a609fb7a6cb3",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-011/evidence.png": "c37c55884047bf8d3ef256f1eeea09a6c65d24aa358794ff9ded4a2b58a7abe5",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-011/review.md": "aa9323c577b638c665d70314cd075b837724ce4f0a454f42b0e17b13e2941f0a",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-012/context.json": "4d51acad3fd9c658c2062004f9984ba63d45045b5d3cb5e62a4060ef988a7d3d",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-012/evidence.png": "b5291c762bea3f72b0885c25509143354b8ba739ad04a1525cbe456798a77240",
+    "evidence/held_out_failures/held_out_failures_v1/HOF-012/review.md": "e23f0ba7153b042596233cbd7de7235a9560d16ae36ea3d7625602999014fdb1",
+    "evidence/held_out_failures/held_out_failures_v1/index.md": "184daae60eecfbf9420e3f70214dc3898cfba58e94aa8402180b4d7e6eae4834",
+    "evidence/held_out_failures/held_out_failures_v1/summary.json": "a1d8acb8f189d74553ea0910c5b252268675987acd599b90a8e360d1040168f2",
+    "reports/evaluation/development/baseline/baseline_eval_v1/summary.json": "8d19c21e24f27212b8de8207e4d961e675999c1d3293be25d7da196eae236cb1",
+    "reports/evaluation/development/improved/field_policy_integrated_eval_v1/summary.json": "65c73d0cce4d1a7bf4bfc89d163594dbf220845c75c76f561b95b18f39ecf903",
+    "reports/evaluation/test/held_out_evaluation_v1/baseline_matching_details.json": "b2e32406f4dd98398a2d8ddcb9b38068ee73b977a1ec57f2e83f185b56f16dd0",
+    "reports/evaluation/test/held_out_evaluation_v1/baseline_summary.json": "ee474e634ef5d0446ec7bb2b09e7de58e02c16a9214bef3516b90b2de6feeb5d",
+    "reports/evaluation/test/held_out_evaluation_v1/evaluation_manifest.json": "50308115cf7968a46b08071ee2edb201ac5d00532a6c6eade1196ecf3dddcdca",
+    "reports/evaluation/test/held_out_evaluation_v1/improved_matching_details.json": "62360b12fa3b9e1aee846bb07e19241fe670e7a6602e84d8d30bc40fdb0d03b2",
+    "reports/evaluation/test/held_out_evaluation_v1/improved_summary.json": "f82c89e375f605e2ec665ee5591ef17005c42628ca03689d727400dcf4035d0a",
+    "reports/failure_analysis/held_out_failures_v1/document_comparison.csv": "e2c02540a149e5bb0b2b8ecc033d029719c13e541096dd3a195f080acfacce45",
+    "reports/failure_analysis/held_out_failures_v1/failure_analysis.md": "69653b8f64e9ed816b7878eb9cae9197a784f15a1236b4789570cd9861fd0c87",
+    "reports/failure_analysis/held_out_failures_v1/failure_category_counts.csv": "33a74dd35b4a544dcb5e6d9c75594d537fa12c2c3a6eacd854d73b87efcf9777",
+    "reports/failure_analysis/held_out_failures_v1/failure_occurrences.json": "602fe816ebcb04107e287526c361e32f83be696f7fb01458beb562456bea4b1c",
+    "reports/failure_analysis/held_out_failures_v1/field_failure_summary.csv": "a186ae1c520e81db642ec54896e337b9dc4613e2a6936d1a3a1fcbb79dc6fdb5",
+    "reports/failure_analysis/held_out_failures_v1/manual_review.csv": "ce49bc8de6566a951e0932bc88994ca25e43e78f916c58998edfb258da2cf55b",
+    "reports/failure_analysis/held_out_failures_v1/manual_review_completed.csv": "596a113d80c53e1da3c137a3e0d2c4edad800a2156414bc83b7759db637e96dc",
+    "reports/failure_analysis/held_out_failures_v1/selected_failure_cases.csv": "871d98ab94b774f68a53816049e889b59f00a47370d47a99d55ab1eb368eb41a",
+    "reports/failure_analysis/held_out_failures_v1/selected_failure_cases.json": "09c9a27517a225dc940ad7c65a0da49429060f7ea949a16adb3d19ad77ccea91",
+    "reports/failure_analysis/held_out_failures_v1/summary.json": "04c6d79560aeb8b148f8dc35b9a6ec04feac4e3b8d4dd601f88dd4b55d3b8292"
+  },
+  "inputs_unchanged": true,
+  "finalized_predictions_unchanged": true,
+  "frozen_pipeline_unchanged": true,
+  "finalization_completed": true,
+  "output_sha256": {
+    "field_root_cause_distribution.csv": "1d2d8148253c79318970e771e8aec8819c29206d71162555f2cf81b850f8cda4",
+    "final_failure_analysis.md": "43c763bd63519371565a22e56b9c70480db993d8dbf43ada2260fa51d3f8e72b",
+    "future_work.json": "734f61df4902f97a4f2ea4af92692b7630aecac850cfa9c40e4fa0913754d716",
+    "ocr_availability_distribution.csv": "7de3aae4bde024e95bfffd41a327005ce7e6421855b55dadec2727dbe9131385",
+    "reviewed_cases.csv": "596a113d80c53e1da3c137a3e0d2c4edad800a2156414bc83b7759db637e96dc",
+    "root_cause_distribution.csv": "1811269ae0e29dc2ebe48db6966ad43496c26e3f83c3a891e1944ae32b5f0c17",
+    "secondary_cause_distribution.csv": "5ced6d3c98da742acef72941d055f25c14dc7571eebb6a970907f5d4d8a2f01e"
+  }
+}

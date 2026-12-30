@@ -1,0 +1,421 @@
+{
+  "evaluation_version": "1.0",
+  "run_id": "ablation_contrast_eval_v1",
+  "dataset_split": "development",
+  "method": "improved",
+  "started_at_utc": "2026-12-29T07:45:27.672848+00:00",
+  "finished_at_utc": "2026-12-29T07:45:28.140619+00:00",
+  "documents_evaluated": 200,
+  "selected_fields": [
+    "invoice_date",
+    "invoice_number",
+    "total_amount",
+    "amount_due",
+    "purchase_order"
+  ],
+  "iou_threshold": 0.5,
+  "prediction_count": 525,
+  "ground_truth_count": 641,
+  "prediction_field_counts": {
+    "amount_due": 44,
+    "invoice_number": 163,
+    "invoice_date": 130,
+    "total_amount": 86,
+    "purchase_order": 102
+  },
+  "ground_truth_field_counts": {
+    "invoice_number": 190,
+    "invoice_date": 197,
+    "purchase_order": 44,
+    "amount_due": 94,
+    "total_amount": 116
+  },
+  "document_status_counts": {
+    "success": 200,
+    "partial": 0,
+    "failed": 0
+  },
+  "document_failure_rate": 0.0,
+  "documents_without_predictions": 17,
+  "processing_time_statistics": {
+    "documents": 200,
+    "total_seconds": 110.20047800000003,
+    "mean_seconds": 0.55100239,
+    "median_seconds": 0.5063875,
+    "minimum_seconds": 0.280365,
+    "maximum_seconds": 1.32808
+  },
+  "processing_time_note": "Statistics use the processing_time_seconds stored in prediction records.",
+  "annotation_quality": {
+    "invalid_bbox_counts": {},
+    "dimension_mismatch_documents": 2,
+    "excluded_document_field_groups": 7,
+    "original_annotations_used": true,
+    "coordinate_scaling_applied": false
+  },
+  "normalization_policy": "Recomputed from original raw text using comparison_text; stored normalized_text is not used for matching.",
+  "stored_normalization_difference_counts": {},
+  "metrics": {
+    "text": {
+      "per_field": {
+        "invoice_date": {
+          "tp": 102,
+          "fp": 28,
+          "fn": 95,
+          "prediction_support": 130,
+          "ground_truth_support": 197,
+          "precision": 0.7846153846153846,
+          "recall": 0.5177664974619289,
+          "f1": 0.6238532110091743
+        },
+        "invoice_number": {
+          "tp": 97,
+          "fp": 66,
+          "fn": 93,
+          "prediction_support": 163,
+          "ground_truth_support": 190,
+          "precision": 0.5950920245398773,
+          "recall": 0.5105263157894737,
+          "f1": 0.5495750708215297
+        },
+        "total_amount": {
+          "tp": 46,
+          "fp": 40,
+          "fn": 70,
+          "prediction_support": 86,
+          "ground_truth_support": 116,
+          "precision": 0.5348837209302325,
+          "recall": 0.39655172413793105,
+          "f1": 0.45544554455445546
+        },
+        "amount_due": {
+          "tp": 28,
+          "fp": 16,
+          "fn": 66,
+          "prediction_support": 44,
+          "ground_truth_support": 94,
+          "precision": 0.6363636363636364,
+          "recall": 0.2978723404255319,
+          "f1": 0.40579710144927533
+        },
+        "purchase_order": {
+          "tp": 10,
+          "fp": 92,
+          "fn": 34,
+          "prediction_support": 102,
+          "ground_truth_support": 44,
+          "precision": 0.09803921568627451,
+          "recall": 0.22727272727272727,
+          "f1": 0.136986301369863
+        }
+      },
+      "micro_average": {
+        "tp": 283,
+        "fp": 242,
+        "fn": 358,
+        "prediction_support": 525,
+        "ground_truth_support": 641,
+        "precision": 0.539047619047619,
+        "recall": 0.4414976599063963,
+        "f1": 0.4854202401372213
+      },
+      "macro_average": {
+        "precision": 0.529798796427081,
+        "recall": 0.38999792101751857,
+        "f1": 0.4343314458408596,
+        "fields_included": 5
+      },
+      "exclusions": {
+        "document_field_groups": 0,
+        "ground_truth_count": 0,
+        "prediction_count": 0,
+        "per_field": {
+          "invoice_date": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          },
+          "invoice_number": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          },
+          "total_amount": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          },
+          "amount_due": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          },
+          "purchase_order": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          }
+        }
+      }
+    },
+    "localization": {
+      "per_field": {
+        "invoice_date": {
+          "tp": 95,
+          "fp": 33,
+          "fn": 100,
+          "prediction_support": 128,
+          "ground_truth_support": 195,
+          "precision": 0.7421875,
+          "recall": 0.48717948717948717,
+          "f1": 0.5882352941176471
+        },
+        "invoice_number": {
+          "tp": 107,
+          "fp": 53,
+          "fn": 81,
+          "prediction_support": 160,
+          "ground_truth_support": 188,
+          "precision": 0.66875,
+          "recall": 0.5691489361702128,
+          "f1": 0.6149425287356322
+        },
+        "total_amount": {
+          "tp": 32,
+          "fp": 53,
+          "fn": 82,
+          "prediction_support": 85,
+          "ground_truth_support": 114,
+          "precision": 0.3764705882352941,
+          "recall": 0.2807017543859649,
+          "f1": 0.32160804020100503
+        },
+        "amount_due": {
+          "tp": 25,
+          "fp": 18,
+          "fn": 68,
+          "prediction_support": 43,
+          "ground_truth_support": 93,
+          "precision": 0.5813953488372093,
+          "recall": 0.26881720430107525,
+          "f1": 0.3676470588235294
+        },
+        "purchase_order": {
+          "tp": 12,
+          "fp": 90,
+          "fn": 32,
+          "prediction_support": 102,
+          "ground_truth_support": 44,
+          "precision": 0.11764705882352941,
+          "recall": 0.2727272727272727,
+          "f1": 0.1643835616438356
+        }
+      },
+      "micro_average": {
+        "tp": 271,
+        "fp": 247,
+        "fn": 363,
+        "prediction_support": 518,
+        "ground_truth_support": 634,
+        "precision": 0.5231660231660231,
+        "recall": 0.4274447949526814,
+        "f1": 0.4704861111111111
+      },
+      "macro_average": {
+        "precision": 0.4972900991792065,
+        "recall": 0.37571493095280256,
+        "f1": 0.41136329670432986,
+        "fields_included": 5
+      },
+      "exclusions": {
+        "document_field_groups": 7,
+        "ground_truth_count": 7,
+        "prediction_count": 7,
+        "per_field": {
+          "invoice_date": {
+            "document_field_groups": 2,
+            "ground_truth_count": 2,
+            "prediction_count": 2,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 2
+            }
+          },
+          "invoice_number": {
+            "document_field_groups": 2,
+            "ground_truth_count": 2,
+            "prediction_count": 3,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 2
+            }
+          },
+          "total_amount": {
+            "document_field_groups": 2,
+            "ground_truth_count": 2,
+            "prediction_count": 1,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 2
+            }
+          },
+          "amount_due": {
+            "document_field_groups": 1,
+            "ground_truth_count": 1,
+            "prediction_count": 1,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 1
+            }
+          },
+          "purchase_order": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          }
+        }
+      }
+    },
+    "joint": {
+      "per_field": {
+        "invoice_date": {
+          "tp": 92,
+          "fp": 36,
+          "fn": 103,
+          "prediction_support": 128,
+          "ground_truth_support": 195,
+          "precision": 0.71875,
+          "recall": 0.4717948717948718,
+          "f1": 0.5696594427244582
+        },
+        "invoice_number": {
+          "tp": 84,
+          "fp": 76,
+          "fn": 104,
+          "prediction_support": 160,
+          "ground_truth_support": 188,
+          "precision": 0.525,
+          "recall": 0.44680851063829785,
+          "f1": 0.48275862068965514
+        },
+        "total_amount": {
+          "tp": 30,
+          "fp": 55,
+          "fn": 84,
+          "prediction_support": 85,
+          "ground_truth_support": 114,
+          "precision": 0.35294117647058826,
+          "recall": 0.2631578947368421,
+          "f1": 0.30150753768844224
+        },
+        "amount_due": {
+          "tp": 24,
+          "fp": 19,
+          "fn": 69,
+          "prediction_support": 43,
+          "ground_truth_support": 93,
+          "precision": 0.5581395348837209,
+          "recall": 0.25806451612903225,
+          "f1": 0.3529411764705882
+        },
+        "purchase_order": {
+          "tp": 9,
+          "fp": 93,
+          "fn": 35,
+          "prediction_support": 102,
+          "ground_truth_support": 44,
+          "precision": 0.08823529411764706,
+          "recall": 0.20454545454545456,
+          "f1": 0.12328767123287673
+        }
+      },
+      "micro_average": {
+        "tp": 239,
+        "fp": 279,
+        "fn": 395,
+        "prediction_support": 518,
+        "ground_truth_support": 634,
+        "precision": 0.4613899613899614,
+        "recall": 0.37697160883280756,
+        "f1": 0.4149305555555556
+      },
+      "macro_average": {
+        "precision": 0.4486132010943913,
+        "recall": 0.3288742495688997,
+        "f1": 0.3660308897612041,
+        "fields_included": 5
+      },
+      "exclusions": {
+        "document_field_groups": 7,
+        "ground_truth_count": 7,
+        "prediction_count": 7,
+        "per_field": {
+          "invoice_date": {
+            "document_field_groups": 2,
+            "ground_truth_count": 2,
+            "prediction_count": 2,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 2
+            }
+          },
+          "invoice_number": {
+            "document_field_groups": 2,
+            "ground_truth_count": 2,
+            "prediction_count": 3,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 2
+            }
+          },
+          "total_amount": {
+            "document_field_groups": 2,
+            "ground_truth_count": 2,
+            "prediction_count": 1,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 2
+            }
+          },
+          "amount_due": {
+            "document_field_groups": 1,
+            "ground_truth_count": 1,
+            "prediction_count": 1,
+            "reason_group_counts": {
+              "unresolved_coordinate_mismatch": 1
+            }
+          },
+          "purchase_order": {
+            "document_field_groups": 0,
+            "ground_truth_count": 0,
+            "prediction_count": 0,
+            "reason_group_counts": {}
+          }
+        }
+      }
+    }
+  },
+  "prediction_sha256": "ae132592a25e1f7afff8775aa4481ae2740898049cc12ab61aa5e439c283a886",
+  "split_sha256": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+  "field_config_sha256": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+  "source_fingerprints": {
+    "artifacts/dataset_split.json": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+    "schemas/field_config.json": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+    "artifacts/image_metadata.json": "658b30a92b6ddc3cf2da84442a49f412bfd383ab2173f4f6272b2a14e13f32e9",
+    "schemas/evaluation_config.json": "b6d70ad0e3989f8a6725e89669523df0a7ddbf2e14433b14a041f9b70dde4c8b",
+    "schemas/prediction.schema.json": "2f5ed4ac0624a0effa9920eb6f2e00694299e1e46fb17715836756d6d7b71116",
+    "src/normalize_fields.py": "db1dbffc228daca472bc7438cf5fd9dd0670e6a698cf1aa6a44c463cd31be1e0",
+    "src/analyze_annotations.py": "35b2631037e93964400d1c7187df3f7f452b47423b4d9bb238f8d3678d429d24",
+    "src/validate_predictions.py": "f3a90dbdf6eb6894b7ffd1503f8bb83b58881463a046d14772937802a013cb8d",
+    "src/load_ground_truth.py": "344c4a5a1cc42b11936204ba61f80f60bcc21291b1f910f72e8739ebabbef9e9",
+    "src/evaluation_metrics.py": "b03786dab80d208f7d0fc421d3b64724f5d27c705c056b7f2617d89029cac2ef",
+    "src/evaluate_predictions.py": "bcf33d9a630b9a434974b92bfbac6ec63aa05992b87caf13651d4a8058b9ea2b"
+  },
+  "prediction_file_unchanged": true,
+  "annotations_unchanged": true,
+  "source_files_unchanged": true,
+  "metric_accounting_passed": true,
+  "annotation_files_accessed": true,
+  "test_annotations_accessed": false,
+  "evaluation_passed": true,
+  "matching_details_sha256": "349eac3a18638c5c8a54fc714b591ae1f56f726b7a4c39fd5da83b171c7a66a4"
+}

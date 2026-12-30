@@ -1,0 +1,313 @@
+{
+  "version": "1.0",
+  "document_id": "tphh0144",
+  "dataset_split": "development",
+  "method": "improved",
+  "status": "success",
+  "configuration": {
+    "version": "1.0",
+    "pipeline": {
+      "alternative_sources": [],
+      "enable_bbox_refinement": true,
+      "require_baseline_cache": true
+    },
+    "spatial": {
+      "minimum_vertical_overlap": 0.5,
+      "maximum_center_offset": 0.45,
+      "maximum_gap_in_word_heights": 8.0,
+      "maximum_gap_page_fraction": 0.12,
+      "minimum_height_ratio": 0.4
+    },
+    "scoring": {
+      "baseline_weight": 0.4,
+      "confidence_weight": 0.2,
+      "label_weight": 0.15,
+      "relation_weight": 0.15,
+      "agreement_weight": 0.05,
+      "layout_weight": 0.05,
+      "baseline_score_scale": 8.0,
+      "minimum_confidence": 0.2,
+      "minimum_score": 0.5,
+      "overlap_threshold": 0.5,
+      "alternative_margin": 0.08
+    },
+    "refinement": {
+      "horizontal_padding_ratio": 0.08,
+      "vertical_padding_ratio": 0.12,
+      "maximum_padding_pixels": 6,
+      "currency_maximum_gap_ratio": 0.5,
+      "currency_minimum_vertical_overlap": 0.7,
+      "include_currency_symbols": true,
+      "protect_neighboring_words": true
+    }
+  },
+  "ocr_sources": {
+    "control": {
+      "word_count": 97,
+      "cache_hit": true,
+      "elapsed_seconds": 0.049483,
+      "status": "completed"
+    }
+  },
+  "extraction": {
+    "fields": [
+      {
+        "field_name": "amount_due",
+        "raw_text": "$3,986.47",
+        "normalized_text": "3986.47",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 1286,
+          "ymin": 1600,
+          "xmax": 1421,
+          "ymax": 1627
+        },
+        "confidence": 0.666558
+      },
+      {
+        "field_name": "total_amount",
+        "raw_text": "05",
+        "normalized_text": "5.00",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 1390,
+          "ymin": 810,
+          "xmax": 1414,
+          "ymax": 831
+        },
+        "confidence": 0.833217
+      },
+      {
+        "field_name": "total_amount",
+        "raw_text": "190.42",
+        "normalized_text": "190.42",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 1330,
+          "ymin": 839,
+          "xmax": 1414,
+          "ymax": 861
+        },
+        "confidence": 0.930277
+      }
+    ],
+    "candidate_count": 3,
+    "selected_count": 3,
+    "rejected_count": 0,
+    "refined_count": 3,
+    "duplicate_fields_removed": 0,
+    "ambiguous_count": 0,
+    "selected_candidates": [
+      {
+        "field_name": "amount_due",
+        "raw_text": "$3,986.47",
+        "normalized_text": "3986.47",
+        "bbox": {
+          "xmin": 1286,
+          "ymin": 1600,
+          "xmax": 1421,
+          "ymax": 1627
+        },
+        "confidence": 0.666558,
+        "baseline_score": 7.63093323,
+        "token_ids": [
+          96
+        ],
+        "label": "please pay this amount",
+        "relation": "same_line",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.86485826,
+        "score_features": {
+          "baseline": 0.95386665375,
+          "confidence": 0.666558,
+          "label": 1.0,
+          "relation": 1.0,
+          "agreement": 0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected",
+        "original_bbox": {
+          "xmin": 1288,
+          "ymin": 1603,
+          "xmax": 1419,
+          "ymax": 1624
+        },
+        "original_raw_text": "$3,986.47",
+        "original_token_ids": [
+          96
+        ],
+        "bbox_refinement": {
+          "version": "1.0",
+          "actions": [
+            "applied_adaptive_padding"
+          ],
+          "bbox_changed": true,
+          "raw_text_changed": false,
+          "normalized_value_preserved": true,
+          "original_area": 2751,
+          "refined_area": 3645,
+          "original_refined_iou": 0.75473251,
+          "horizontal_padding_requested": 2,
+          "vertical_padding_requested": 3,
+          "ground_truth_used": false
+        }
+      },
+      {
+        "field_name": "total_amount",
+        "raw_text": "05",
+        "normalized_text": "5.00",
+        "bbox": {
+          "xmin": 1390,
+          "ymin": 810,
+          "xmax": 1414,
+          "ymax": 831
+        },
+        "confidence": 0.833217,
+        "baseline_score": 4.02410941,
+        "token_ids": [
+          83
+        ],
+        "label": "total",
+        "relation": "below",
+        "ocr_source": "control",
+        "layout_sources": [
+          "visual_rows"
+        ],
+        "improved_score": 0.55784887,
+        "score_features": {
+          "baseline": 0.50301367625,
+          "confidence": 0.833217,
+          "label": 0.45,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 0.5
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected",
+        "original_bbox": {
+          "xmin": 1391,
+          "ymin": 812,
+          "xmax": 1413,
+          "ymax": 829
+        },
+        "original_raw_text": "05",
+        "original_token_ids": [
+          83
+        ],
+        "bbox_refinement": {
+          "version": "1.0",
+          "actions": [
+            "applied_adaptive_padding"
+          ],
+          "bbox_changed": true,
+          "raw_text_changed": false,
+          "normalized_value_preserved": true,
+          "original_area": 374,
+          "refined_area": 504,
+          "original_refined_iou": 0.74206349,
+          "horizontal_padding_requested": 1,
+          "vertical_padding_requested": 2,
+          "ground_truth_used": false
+        }
+      },
+      {
+        "field_name": "total_amount",
+        "raw_text": "190.42",
+        "normalized_text": "190.42",
+        "bbox": {
+          "xmin": 1330,
+          "ymin": 839,
+          "xmax": 1414,
+          "ymax": 861
+        },
+        "confidence": 0.930277,
+        "baseline_score": 4.84224169,
+        "token_ids": [
+          90
+        ],
+        "label": "total",
+        "relation": "below",
+        "ocr_source": "control",
+        "layout_sources": [
+          "visual_rows"
+        ],
+        "improved_score": 0.61816748,
+        "score_features": {
+          "baseline": 0.60528021125,
+          "confidence": 0.930277,
+          "label": 0.45,
+          "relation": 0.65,
+          "agreement": 0,
+          "layout": 0.5
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "control"
+        ],
+        "supporting_recognition_families": [
+          "primary"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected",
+        "original_bbox": {
+          "xmin": 1331,
+          "ymin": 841,
+          "xmax": 1413,
+          "ymax": 859
+        },
+        "original_raw_text": "190.42",
+        "original_token_ids": [
+          90
+        ],
+        "bbox_refinement": {
+          "version": "1.0",
+          "actions": [
+            "applied_adaptive_padding"
+          ],
+          "bbox_changed": true,
+          "raw_text_changed": false,
+          "normalized_value_preserved": true,
+          "original_area": 1476,
+          "refined_area": 1848,
+          "original_refined_iou": 0.7987013,
+          "horizontal_padding_requested": 1,
+          "vertical_padding_requested": 2,
+          "ground_truth_used": false
+        }
+      }
+    ],
+    "rejected_candidates": [],
+    "ambiguous_alternatives": [],
+    "changed_bbox_count": 3
+  },
+  "field_count": 3,
+  "processing_time_seconds": 0.05677,
+  "errors": [],
+  "ground_truth_used": false,
+  "held_out_test_accessed": false
+}

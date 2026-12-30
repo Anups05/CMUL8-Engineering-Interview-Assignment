@@ -1,0 +1,2616 @@
+{
+  "run_id": "baseline_failures_v1",
+  "cases": [
+    {
+      "case_id": "ffcy0002__purchase_order",
+      "document_id": "ffcy0002",
+      "field_name": "purchase_order",
+      "document_status": "success",
+      "category": "text_and_location_error",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [
+        {
+          "prediction_index": 0,
+          "field_name": "purchase_order",
+          "raw_text": "ERMS__ 7",
+          "stored_normalized_text": "ERMS__7",
+          "recomputed_comparison_text": "ERMS__ 7"
+        }
+      ],
+      "predictions": [
+        {
+          "field_name": "purchase_order",
+          "raw_text": "ERMS__ 7",
+          "normalized_text": "ERMS__7",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 987,
+            "ymin": 503,
+            "xmax": 1224,
+            "ymax": 546
+          },
+          "confidence": 0.143147,
+          "document_id": "ffcy0002"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "ffcy0002:gt:2",
+          "document_id": "ffcy0002",
+          "field_name": "purchase_order",
+          "original_label": "Purchase_order",
+          "raw_text": "M10874-M-193",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1238,
+            "ymin": 444,
+            "xmax": 1435,
+            "ymax": 483
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "fxnb0017__invoice_number",
+      "document_id": "fxnb0017",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [
+        {
+          "prediction_index": 0,
+          "field_name": "invoice_number",
+          "raw_text": "|PM1002",
+          "stored_normalized_text": "PM1002",
+          "recomputed_comparison_text": "|PM1002"
+        }
+      ],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "|PM1002",
+          "normalized_text": "PM1002",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1303,
+            "ymin": 388,
+            "xmax": 1396,
+            "ymax": 408
+          },
+          "confidence": 0.597378,
+          "document_id": "fxnb0017"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "fxnb0017:gt:0",
+          "document_id": "fxnb0017",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "PM1002",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1296,
+            "ymin": 381,
+            "xmax": 1398,
+            "ymax": 415
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.5363321799307958
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.5363321799307958
+        }
+      ]
+    },
+    {
+      "case_id": "gqpk0010__invoice_date",
+      "document_id": "gqpk0010",
+      "field_name": "invoice_date",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [
+        {
+          "prediction_index": 0,
+          "field_name": "invoice_date",
+          "raw_text": "10/23/87|",
+          "stored_normalized_text": "1987-10-23",
+          "recomputed_comparison_text": "10/23/87|"
+        }
+      ],
+      "predictions": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "10/23/87|",
+          "normalized_text": "1987-10-23",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1149,
+            "ymin": 432,
+            "xmax": 1291,
+            "ymax": 456
+          },
+          "confidence": 0.903574,
+          "document_id": "gqpk0010"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "gqpk0010:gt:0",
+          "document_id": "gqpk0010",
+          "field_name": "invoice_date",
+          "original_label": "Invoice_date",
+          "raw_text": "10/23/87",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1141,
+            "ymin": 422,
+            "xmax": 1296,
+            "ymax": 462
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.5496774193548387
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.5496774193548387
+        }
+      ]
+    },
+    {
+      "case_id": "mlfm0033__invoice_number",
+      "document_id": "mlfm0033",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [
+        {
+          "prediction_index": 0,
+          "field_name": "invoice_number",
+          "raw_text": ";3896",
+          "stored_normalized_text": "3896",
+          "recomputed_comparison_text": ";3896"
+        }
+      ],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": ";3896",
+          "normalized_text": "3896",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1128,
+            "ymin": 520,
+            "xmax": 1219,
+            "ymax": 546
+          },
+          "confidence": 0.735241,
+          "document_id": "mlfm0033"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "mlfm0033:gt:1",
+          "document_id": "mlfm0033",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "3896",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1141,
+            "ymin": 522,
+            "xmax": 1231,
+            "ymax": 551
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.6030927835051546
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.6030927835051546
+        }
+      ]
+    },
+    {
+      "case_id": "rgyg0129__invoice_number",
+      "document_id": "rgyg0129",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [
+        {
+          "prediction_index": 0,
+          "field_name": "invoice_number",
+          "raw_text": ":1457-1",
+          "stored_normalized_text": "1457-1",
+          "recomputed_comparison_text": ":1457-1"
+        }
+      ],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": ":1457-1",
+          "normalized_text": "1457-1",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 460,
+            "ymin": 1150,
+            "xmax": 566,
+            "ymax": 1174
+          },
+          "confidence": 0.839484,
+          "document_id": "rgyg0129"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "rgyg0129:gt:2",
+          "document_id": "rgyg0129",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "1457-1",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 467,
+            "ymin": 1151,
+            "xmax": 579,
+            "ymax": 1178
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.6918869644484958
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.6918869644484958
+        }
+      ]
+    },
+    {
+      "case_id": "sfbx0063__invoice_number",
+      "document_id": "sfbx0063",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "text_and_location_error",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [
+        {
+          "prediction_index": 0,
+          "field_name": "invoice_number",
+          "raw_text": "1.S. FROM",
+          "stored_normalized_text": "1.S.FROM",
+          "recomputed_comparison_text": "1.S. FROM"
+        }
+      ],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "1.S. FROM",
+          "normalized_text": "1.S.FROM",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 804,
+            "ymin": 1162,
+            "xmax": 930,
+            "ymax": 1178
+          },
+          "confidence": 0.618192,
+          "document_id": "sfbx0063"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "sfbx0063:gt:2",
+          "document_id": "sfbx0063",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "10052 R",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1322,
+            "ymin": 1039,
+            "xmax": 1430,
+            "ymax": 1067
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "fflb0108__amount_due",
+      "document_id": "fflb0108",
+      "field_name": "amount_due",
+      "document_status": "success",
+      "category": "missing_prediction",
+      "prediction_count": 0,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [],
+      "ground_truth": [
+        {
+          "occurrence_id": "fflb0108:gt:3",
+          "document_id": "fflb0108",
+          "field_name": "amount_due",
+          "original_label": "amount_due",
+          "raw_text": "$5,450.00",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1326,
+            "ymin": 1372,
+            "xmax": 1513,
+            "ymax": 1427
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "ffcy0002__invoice_date",
+      "document_id": "ffcy0002",
+      "field_name": "invoice_date",
+      "document_status": "success",
+      "category": "missing_prediction",
+      "prediction_count": 0,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [],
+      "ground_truth": [
+        {
+          "occurrence_id": "ffcy0002:gt:1",
+          "document_id": "ffcy0002",
+          "field_name": "invoice_date",
+          "original_label": "Invoice_date",
+          "raw_text": "12/16/88",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1233,
+            "ymin": 316,
+            "xmax": 1366,
+            "ymax": 363
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "fhhh0144__invoice_number",
+      "document_id": "fhhh0144",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "missing_prediction",
+      "prediction_count": 0,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [],
+      "ground_truth": [
+        {
+          "occurrence_id": "fhhh0144:gt:1",
+          "document_id": "fhhh0144",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "#808448",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 839,
+            "ymin": 486,
+            "xmax": 964,
+            "ymax": 530
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "fflb0108__purchase_order",
+      "document_id": "fflb0108",
+      "field_name": "purchase_order",
+      "document_status": "success",
+      "category": "missing_prediction",
+      "prediction_count": 0,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [],
+      "ground_truth": [
+        {
+          "occurrence_id": "fflb0108:gt:2",
+          "document_id": "fflb0108",
+          "field_name": "purchase_order",
+          "original_label": "Purchase_order",
+          "raw_text": "(12-8-88)",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 463,
+            "ymin": 589,
+            "xmax": 648,
+            "ymax": 634
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "fhhh0144__total_amount",
+      "document_id": "fhhh0144",
+      "field_name": "total_amount",
+      "document_status": "success",
+      "category": "missing_prediction",
+      "prediction_count": 0,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [],
+      "ground_truth": [
+        {
+          "occurrence_id": "fhhh0144:gt:2",
+          "document_id": "fhhh0144",
+          "field_name": "total_amount",
+          "original_label": "total_amount",
+          "raw_text": "$1,250.00",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1272,
+            "ymin": 809,
+            "xmax": 1420,
+            "ymax": 855
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "prediction_support": 0,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "fhhh0144__amount_due",
+      "document_id": "fhhh0144",
+      "field_name": "amount_due",
+      "document_status": "success",
+      "category": "unexpected_prediction",
+      "prediction_count": 1,
+      "ground_truth_count": 0,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "amount_due",
+          "raw_text": "$1,250.00",
+          "normalized_text": "1250.00",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1311,
+            "ymin": 1729,
+            "xmax": 1441,
+            "ymax": 1752
+          },
+          "confidence": 0.915647,
+          "document_id": "fhhh0144"
+        }
+      ],
+      "ground_truth": [],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "ffpm0094__invoice_date",
+      "document_id": "ffpm0094",
+      "field_name": "invoice_date",
+      "document_status": "success",
+      "category": "unexpected_prediction",
+      "prediction_count": 1,
+      "ground_truth_count": 0,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "10/17/1999",
+          "normalized_text": "1999-10-17",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 307,
+            "ymin": 387,
+            "xmax": 425,
+            "ymax": 407
+          },
+          "confidence": 0.293503,
+          "document_id": "ffpm0094"
+        }
+      ],
+      "ground_truth": [],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "mjpy0094__invoice_number",
+      "document_id": "mjpy0094",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "unexpected_prediction",
+      "prediction_count": 1,
+      "ground_truth_count": 0,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "60675",
+          "normalized_text": "60675",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1361,
+            "ymin": 1000,
+            "xmax": 1426,
+            "ymax": 1022
+          },
+          "confidence": 0.965584,
+          "document_id": "mjpy0094"
+        }
+      ],
+      "ground_truth": [],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "fpym0047__purchase_order",
+      "document_id": "fpym0047",
+      "field_name": "purchase_order",
+      "document_status": "success",
+      "category": "unexpected_prediction",
+      "prediction_count": 1,
+      "ground_truth_count": 0,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "purchase_order",
+          "raw_text": "7247-0449",
+          "normalized_text": "7247-0449",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 307,
+            "ymin": 344,
+            "xmax": 493,
+            "ymax": 371
+          },
+          "confidence": 0.936063,
+          "document_id": "fpym0047"
+        }
+      ],
+      "ground_truth": [],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "fybn0018__total_amount",
+      "document_id": "fybn0018",
+      "field_name": "total_amount",
+      "document_status": "success",
+      "category": "unexpected_prediction",
+      "prediction_count": 1,
+      "ground_truth_count": 0,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "total_amount",
+          "raw_text": "2",
+          "normalized_text": "2.00",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 732,
+            "ymin": 1082,
+            "xmax": 744,
+            "ymax": 1100
+          },
+          "confidence": 0.969923,
+          "document_id": "fybn0018"
+        }
+      ],
+      "ground_truth": [],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": []
+        }
+      },
+      "pair_diagnostics": []
+    },
+    {
+      "case_id": "ffcy0002__amount_due",
+      "document_id": "ffcy0002",
+      "field_name": "amount_due",
+      "document_status": "success",
+      "category": "correct_text_wrong_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "amount_due",
+          "raw_text": "$15,726.56",
+          "normalized_text": "15726.56",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1337,
+            "ymin": 1303,
+            "xmax": 1481,
+            "ymax": 1327
+          },
+          "confidence": 0.570356,
+          "document_id": "ffcy0002"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "ffcy0002:gt:3",
+          "document_id": "ffcy0002",
+          "field_name": "amount_due",
+          "original_label": "amount_due",
+          "raw_text": "$15,726.56",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1321,
+            "ymin": 1287,
+            "xmax": 1495,
+            "ymax": 1344
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": true,
+              "iou": 0.3484573502722323
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": true,
+          "same_page": true,
+          "iou": 0.3484573502722323
+        }
+      ]
+    },
+    {
+      "case_id": "fflb0108__invoice_date",
+      "document_id": "fflb0108",
+      "field_name": "invoice_date",
+      "document_status": "success",
+      "category": "correct_text_wrong_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "invoice_date",
+          "raw_text": "03/31/89",
+          "normalized_text": "1989-03-31",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1320,
+            "ymin": 288,
+            "xmax": 1465,
+            "ymax": 309
+          },
+          "confidence": 0.943873,
+          "document_id": "fflb0108"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "fflb0108:gt:1",
+          "document_id": "fflb0108",
+          "field_name": "invoice_date",
+          "original_label": "Invoice_date",
+          "raw_text": "03/31/89",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1311,
+            "ymin": 272,
+            "xmax": 1478,
+            "ymax": 324
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": true,
+              "iou": 0.350644864117918
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": true,
+          "same_page": true,
+          "iou": 0.350644864117918
+        }
+      ]
+    },
+    {
+      "case_id": "ffcy0002__invoice_number",
+      "document_id": "ffcy0002",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "correct_text_wrong_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "17795",
+          "normalized_text": "17795",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1243,
+            "ymin": 276,
+            "xmax": 1313,
+            "ymax": 296
+          },
+          "confidence": 0.959167,
+          "document_id": "ffcy0002"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "ffcy0002:gt:0",
+          "document_id": "ffcy0002",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "17795",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1231,
+            "ymin": 263,
+            "xmax": 1323,
+            "ymax": 306
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": true,
+              "iou": 0.3538928210313448
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": true,
+          "same_page": true,
+          "iou": 0.3538928210313448
+        }
+      ]
+    },
+    {
+      "case_id": "glyg0129__purchase_order",
+      "document_id": "glyg0129",
+      "field_name": "purchase_order",
+      "document_status": "success",
+      "category": "correct_text_wrong_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "purchase_order",
+          "raw_text": "354C",
+          "normalized_text": "354C",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 783,
+            "ymin": 820,
+            "xmax": 847,
+            "ymax": 850
+          },
+          "confidence": 0.827433,
+          "document_id": "glyg0129"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "glyg0129:gt:0",
+          "document_id": "glyg0129",
+          "field_name": "purchase_order",
+          "original_label": "Purchase_order",
+          "raw_text": "354C",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 768,
+            "ymin": 803,
+            "xmax": 891,
+            "ymax": 855
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": true,
+              "iou": 0.300187617260788
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": true,
+          "same_page": true,
+          "iou": 0.300187617260788
+        }
+      ]
+    },
+    {
+      "case_id": "ffpm0094__total_amount",
+      "document_id": "ffpm0094",
+      "field_name": "total_amount",
+      "document_status": "success",
+      "category": "correct_text_wrong_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "total_amount",
+          "raw_text": "$1,533.54",
+          "normalized_text": "1533.54",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1400,
+            "ymin": 1745,
+            "xmax": 1525,
+            "ymax": 1771
+          },
+          "confidence": 0.895467,
+          "document_id": "ffpm0094"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "ffpm0094:gt:0",
+          "document_id": "ffpm0094",
+          "field_name": "total_amount",
+          "original_label": "total_amount",
+          "raw_text": "$1,533.54",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1396,
+            "ymin": 1735,
+            "xmax": 1534,
+            "ymax": 1785
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": true,
+              "iou": 0.47101449275362317
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": true,
+          "same_page": true,
+          "iou": 0.47101449275362317
+        }
+      ]
+    },
+    {
+      "case_id": "ntjl0033__amount_due",
+      "document_id": "ntjl0033",
+      "field_name": "amount_due",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "amount_due",
+          "raw_text": "$4,200.00",
+          "normalized_text": "4200.00",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1239,
+            "ymin": 1228,
+            "xmax": 1406,
+            "ymax": 1256
+          },
+          "confidence": 0.829998,
+          "document_id": "ntjl0033"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "ntjl0033:gt:2",
+          "document_id": "ntjl0033",
+          "field_name": "amount_due",
+          "original_label": "amount_due",
+          "raw_text": "$4, 200.00",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 1230,
+            "ymin": 1222,
+            "xmax": 1411,
+            "ymax": 1260
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.6798487932538528
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.6798487932538528
+        }
+      ]
+    },
+    {
+      "case_id": "fklk0189__invoice_number",
+      "document_id": "fklk0189",
+      "field_name": "invoice_number",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "invoice_number",
+          "raw_text": "MNPC/034",
+          "normalized_text": "MNPC/034",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 879,
+            "ymin": 186,
+            "xmax": 961,
+            "ymax": 203
+          },
+          "confidence": 0.439831,
+          "document_id": "fklk0189"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "fklk0189:gt:0",
+          "document_id": "fklk0189",
+          "field_name": "invoice_number",
+          "original_label": "Invoice_number",
+          "raw_text": "MFC/034",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 877,
+            "ymin": 175,
+            "xmax": 965,
+            "ymax": 206
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.5109970674486803
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.5109970674486803
+        }
+      ]
+    },
+    {
+      "case_id": "qzmg0129__purchase_order",
+      "document_id": "qzmg0129",
+      "field_name": "purchase_order",
+      "document_status": "success",
+      "category": "wrong_text_correct_location",
+      "prediction_count": 1,
+      "ground_truth_count": 1,
+      "localization_excluded": false,
+      "exclusion_reasons": [],
+      "normalization_differences": [],
+      "predictions": [
+        {
+          "field_name": "purchase_order",
+          "raw_text": "276A",
+          "normalized_text": "276A",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 769,
+            "ymin": 826,
+            "xmax": 834,
+            "ymax": 851
+          },
+          "confidence": 0.793331,
+          "document_id": "qzmg0129"
+        }
+      ],
+      "ground_truth": [
+        {
+          "occurrence_id": "qzmg0129:gt:2",
+          "document_id": "qzmg0129",
+          "field_name": "purchase_order",
+          "original_label": "Purchase_order",
+          "raw_text": "216A",
+          "page_number": 1,
+          "bbox": {
+            "xmin": 766,
+            "ymin": 821,
+            "xmax": 838,
+            "ymax": 856
+          },
+          "bbox_valid": true,
+          "bbox_error": null,
+          "dimensions_match": true
+        }
+      ],
+      "results": {
+        "text": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        },
+        "localization": {
+          "excluded": false,
+          "metrics": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "matches": [
+            {
+              "prediction_index": 0,
+              "ground_truth_index": 0,
+              "text_match": false,
+              "iou": 0.6448412698412699
+            }
+          ],
+          "unmatched_prediction_indices": [],
+          "unmatched_ground_truth_indices": []
+        },
+        "joint": {
+          "excluded": false,
+          "metrics": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "prediction_support": 1,
+            "ground_truth_support": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matches": [],
+          "unmatched_prediction_indices": [
+            0
+          ],
+          "unmatched_ground_truth_indices": [
+            0
+          ]
+        }
+      },
+      "pair_diagnostics": [
+        {
+          "prediction_index": 0,
+          "ground_truth_index": 0,
+          "text_match": false,
+          "same_page": true,
+          "iou": 0.6448412698412699
+        }
+      ]
+    }
+  ]
+}

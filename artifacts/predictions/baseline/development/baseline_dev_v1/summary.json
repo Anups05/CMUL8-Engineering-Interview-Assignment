@@ -1,0 +1,3794 @@
+{
+  "run_id": "baseline_dev_v1",
+  "started_at_utc": "2026-12-28T15:09:52.135786+00:00",
+  "dataset_split": "development",
+  "method": "baseline",
+  "page_scope": [
+    1
+  ],
+  "selected_fields": [
+    "invoice_date",
+    "invoice_number",
+    "total_amount",
+    "amount_due",
+    "purchase_order"
+  ],
+  "documents_requested": 200,
+  "documents_processed": 200,
+  "documents_validated": 200,
+  "complete_document_coverage": true,
+  "batch_validation_errors": 0,
+  "batch_validation_passed": true,
+  "split_sha256": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+  "field_config_sha256": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+  "image_metadata_sha256": "658b30a92b6ddc3cf2da84442a49f412bfd383ab2173f4f6272b2a14e13f32e9",
+  "schema_sha256": "2f5ed4ac0624a0effa9920eb6f2e00694299e1e46fb17715836756d6d7b71116",
+  "evaluation_config_sha256": "b6d70ad0e3989f8a6725e89669523df0a7ddbf2e14433b14a041f9b70dde4c8b",
+  "integration_summary_sha256": "134b3c42c0618de31589a581e2fe744efe0120e3647680b16c6edc7c429e0e2a",
+  "integration_prediction_sha256": "5ffc7506699c994fe6884d9dc839ba944fd4f2486eaf221ba02f5b9cac7a035c",
+  "integration_provenance_verified": true,
+  "integration_comparison_documents": 5,
+  "integration_comparison_matches": 5,
+  "integration_comparison": [
+    {
+      "document_id": "ffcy0002",
+      "prediction_matches": true
+    },
+    {
+      "document_id": "ffpm0094",
+      "prediction_matches": true
+    },
+    {
+      "document_id": "fgwd0023",
+      "prediction_matches": true
+    },
+    {
+      "document_id": "fflb0108",
+      "prediction_matches": true
+    },
+    {
+      "document_id": "fhkc0141",
+      "prediction_matches": true
+    }
+  ],
+  "source_fingerprints": {
+    "artifacts/dataset_split.json": "3cfb4042ec3fd46377c82493ef660a91b143ef08fd5f610a8b0fa296021c8879",
+    "artifacts/image_metadata.json": "658b30a92b6ddc3cf2da84442a49f412bfd383ab2173f4f6272b2a14e13f32e9",
+    "schemas/field_config.json": "3df82ae63c0a85697bd962898953b0475b33a5e38f2df24489e82afded972a37",
+    "schemas/prediction.schema.json": "2f5ed4ac0624a0effa9920eb6f2e00694299e1e46fb17715836756d6d7b71116",
+    "schemas/evaluation_config.json": "b6d70ad0e3989f8a6725e89669523df0a7ddbf2e14433b14a041f9b70dde4c8b",
+    "artifacts/predictions/integration/baseline_integration_v1/summary.json": "134b3c42c0618de31589a581e2fe744efe0120e3647680b16c6edc7c429e0e2a",
+    "artifacts/predictions/integration/baseline_integration_v1/predictions.json": "5ffc7506699c994fe6884d9dc839ba944fd4f2486eaf221ba02f5b9cac7a035c",
+    "src/ocr_engine.py": "35e2cecb2a48dc94f652f96ed1296ff51584ce6afaa66726a917a1dd24793c53",
+    "src/verify_ocr.py": "d6b2ccd858b5f4da708011f124dc40833049770ad95df39ba3a70872b08ff976",
+    "src/baseline_extractor.py": "df7d9573c6d1f5d3c5b57a0236d1aa12e3e706a3c198f8a212770e5c88541712",
+    "src/normalize_fields.py": "db1dbffc228daca472bc7438cf5fd9dd0670e6a698cf1aa6a44c463cd31be1e0",
+    "src/validate_predictions.py": "f3a90dbdf6eb6894b7ffd1503f8bb83b58881463a046d14772937802a013cb8d",
+    "src/verify_baseline_integration.py": "9871ab60d00138fbf86f8574d38d61b11907e3ea79aa1e8579934f27f3386886",
+    "src/run_baseline.py": "e17f1fd3f851a39d3d0e666f2fd752959855c616caf6a2f41c61ecffa6bab702"
+  },
+  "source_files_unchanged": true,
+  "annotation_files_accessed": false,
+  "test_documents_processed": false,
+  "recognition_accuracy_measured": false,
+  "extraction_accuracy_measured": false,
+  "statistics": {
+    "total_documents": 200,
+    "status_counts": {
+      "success": 200,
+      "partial": 0,
+      "failed": 0
+    },
+    "documents_with_fields": 186,
+    "documents_without_fields": 14,
+    "successful_documents_without_fields": 14,
+    "total_extracted_fields": 436,
+    "field_prediction_counts": {
+      "invoice_date": 110,
+      "invoice_number": 142,
+      "total_amount": 67,
+      "amount_due": 41,
+      "purchase_order": 76
+    },
+    "field_document_counts": {
+      "invoice_date": 110,
+      "invoice_number": 142,
+      "total_amount": 67,
+      "amount_due": 41,
+      "purchase_order": 76
+    },
+    "per_field_statistics": {
+      "invoice_date": {
+        "predicted_occurrences": 110,
+        "documents_with_prediction": 110,
+        "document_prediction_rate_percent": 55.0,
+        "mean_confidence": 0.850104,
+        "minimum_confidence": 0.0,
+        "maximum_confidence": 0.968634,
+        "low_confidence_predictions": 9
+      },
+      "invoice_number": {
+        "predicted_occurrences": 142,
+        "documents_with_prediction": 142,
+        "document_prediction_rate_percent": 71.0,
+        "mean_confidence": 0.761036,
+        "minimum_confidence": 0.0,
+        "maximum_confidence": 0.969254,
+        "low_confidence_predictions": 24
+      },
+      "total_amount": {
+        "predicted_occurrences": 67,
+        "documents_with_prediction": 67,
+        "document_prediction_rate_percent": 33.5,
+        "mean_confidence": 0.827881,
+        "minimum_confidence": 0.048916,
+        "maximum_confidence": 0.969923,
+        "low_confidence_predictions": 5
+      },
+      "amount_due": {
+        "predicted_occurrences": 41,
+        "documents_with_prediction": 41,
+        "document_prediction_rate_percent": 20.5,
+        "mean_confidence": 0.809236,
+        "minimum_confidence": 0.0,
+        "maximum_confidence": 0.967132,
+        "low_confidence_predictions": 2
+      },
+      "purchase_order": {
+        "predicted_occurrences": 76,
+        "documents_with_prediction": 76,
+        "document_prediction_rate_percent": 38.0,
+        "mean_confidence": 0.850082,
+        "minimum_confidence": 0.0,
+        "maximum_confidence": 0.969866,
+        "low_confidence_predictions": 5
+      }
+    },
+    "mean_fields_per_document": 2.18,
+    "mean_prediction_confidence": 0.813834,
+    "low_confidence_threshold": 0.5,
+    "low_confidence_predictions": 45,
+    "cache_status_counts": {
+      "hit": 200
+    },
+    "ocr_status_counts": {
+      "completed": 200
+    },
+    "total_recognized_words": 27933,
+    "error_counts": {},
+    "total_ocr_retrieval_seconds": 16.325436,
+    "total_extraction_wall_seconds": 0.616422,
+    "total_pipeline_wall_seconds": 17.301576,
+    "mean_pipeline_seconds_per_document": 0.086508
+  },
+  "documents": [
+    {
+      "document_id": "ffcy0002",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 109,
+      "ocr_retrieval_seconds": 0.122019,
+      "extraction_wall_seconds": 0.006206,
+      "prediction_processing_seconds": 0.006203,
+      "pipeline_wall_seconds": 0.130722,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fflb0108",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 129,
+      "ocr_retrieval_seconds": 0.079122,
+      "extraction_wall_seconds": 0.002776,
+      "prediction_processing_seconds": 0.002773,
+      "pipeline_wall_seconds": 0.08366,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ffpm0094",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 158,
+      "ocr_retrieval_seconds": 0.068684,
+      "extraction_wall_seconds": 0.002831,
+      "prediction_processing_seconds": 0.002829,
+      "pipeline_wall_seconds": 0.07306,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fgwd0023",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 85,
+      "ocr_retrieval_seconds": 0.074447,
+      "extraction_wall_seconds": 0.001907,
+      "prediction_processing_seconds": 0.001904,
+      "pipeline_wall_seconds": 0.07828,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fhhh0144",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 90,
+      "ocr_retrieval_seconds": 0.060236,
+      "extraction_wall_seconds": 0.0014,
+      "prediction_processing_seconds": 0.001398,
+      "pipeline_wall_seconds": 0.063053,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fhkc0141",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 286,
+      "ocr_retrieval_seconds": 0.070629,
+      "extraction_wall_seconds": 0.006561,
+      "prediction_processing_seconds": 0.006559,
+      "pipeline_wall_seconds": 0.078808,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fklk0189",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 286,
+      "ocr_retrieval_seconds": 0.08623,
+      "extraction_wall_seconds": 0.006306,
+      "prediction_processing_seconds": 0.006303,
+      "pipeline_wall_seconds": 0.094087,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fkwb0046",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 176,
+      "ocr_retrieval_seconds": 0.068824,
+      "extraction_wall_seconds": 0.003829,
+      "prediction_processing_seconds": 0.003825,
+      "pipeline_wall_seconds": 0.074187,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fmnp0115",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 114,
+      "ocr_retrieval_seconds": 0.074825,
+      "extraction_wall_seconds": 0.001738,
+      "prediction_processing_seconds": 0.001736,
+      "pipeline_wall_seconds": 0.078405,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fpym0047",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 207,
+      "ocr_retrieval_seconds": 0.122658,
+      "extraction_wall_seconds": 0.005098,
+      "prediction_processing_seconds": 0.005095,
+      "pipeline_wall_seconds": 0.129478,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fqcm0034",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 113,
+      "ocr_retrieval_seconds": 0.111997,
+      "extraction_wall_seconds": 0.002264,
+      "prediction_processing_seconds": 0.002262,
+      "pipeline_wall_seconds": 0.116012,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fqwm0045",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 89,
+      "ocr_retrieval_seconds": 0.112085,
+      "extraction_wall_seconds": 0.001433,
+      "prediction_processing_seconds": 0.001431,
+      "pipeline_wall_seconds": 0.115476,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "frvp0060",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 150,
+      "ocr_retrieval_seconds": 0.078343,
+      "extraction_wall_seconds": 0.002487,
+      "prediction_processing_seconds": 0.002484,
+      "pipeline_wall_seconds": 0.082303,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fspb0030",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 103,
+      "ocr_retrieval_seconds": 0.111412,
+      "extraction_wall_seconds": 0.002598,
+      "prediction_processing_seconds": 0.002595,
+      "pipeline_wall_seconds": 0.115735,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fsyl0189",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 255,
+      "ocr_retrieval_seconds": 0.084079,
+      "extraction_wall_seconds": 0.006467,
+      "prediction_processing_seconds": 0.006464,
+      "pipeline_wall_seconds": 0.092516,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ftkk0067",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 106,
+      "ocr_retrieval_seconds": 0.059931,
+      "extraction_wall_seconds": 0.001613,
+      "prediction_processing_seconds": 0.00161,
+      "pipeline_wall_seconds": 0.063177,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fxnb0017",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 84,
+      "ocr_retrieval_seconds": 0.058582,
+      "extraction_wall_seconds": 0.001426,
+      "prediction_processing_seconds": 0.001424,
+      "pipeline_wall_seconds": 0.061765,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fxpy0060",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 106,
+      "ocr_retrieval_seconds": 0.070865,
+      "extraction_wall_seconds": 0.002864,
+      "prediction_processing_seconds": 0.002862,
+      "pipeline_wall_seconds": 0.075283,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fybn0018",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 245,
+      "ocr_retrieval_seconds": 0.066271,
+      "extraction_wall_seconds": 0.003556,
+      "prediction_processing_seconds": 0.003552,
+      "pipeline_wall_seconds": 0.071704,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fydc0210",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 184,
+      "ocr_retrieval_seconds": 0.081839,
+      "extraction_wall_seconds": 0.002884,
+      "prediction_processing_seconds": 0.002882,
+      "pipeline_wall_seconds": 0.086927,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fzdw0051",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 153,
+      "ocr_retrieval_seconds": 0.140482,
+      "extraction_wall_seconds": 0.004069,
+      "prediction_processing_seconds": 0.004067,
+      "pipeline_wall_seconds": 0.146317,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "fzkj0025",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 124,
+      "ocr_retrieval_seconds": 0.064937,
+      "extraction_wall_seconds": 0.002528,
+      "prediction_processing_seconds": 0.002526,
+      "pipeline_wall_seconds": 0.069513,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gfnk0010",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 108,
+      "ocr_retrieval_seconds": 0.072039,
+      "extraction_wall_seconds": 0.001496,
+      "prediction_processing_seconds": 0.001494,
+      "pipeline_wall_seconds": 0.075041,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ggbh0038",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 72,
+      "ocr_retrieval_seconds": 0.066811,
+      "extraction_wall_seconds": 0.001854,
+      "prediction_processing_seconds": 0.001852,
+      "pipeline_wall_seconds": 0.070288,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ggyv0040",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 223,
+      "ocr_retrieval_seconds": 0.133052,
+      "extraction_wall_seconds": 0.004838,
+      "prediction_processing_seconds": 0.004835,
+      "pipeline_wall_seconds": 0.139512,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ghfk0010",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 79,
+      "ocr_retrieval_seconds": 0.069537,
+      "extraction_wall_seconds": 0.002749,
+      "prediction_processing_seconds": 0.002745,
+      "pipeline_wall_seconds": 0.074884,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ghyx0215",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 154,
+      "ocr_retrieval_seconds": 0.069939,
+      "extraction_wall_seconds": 0.004517,
+      "prediction_processing_seconds": 0.004513,
+      "pipeline_wall_seconds": 0.076839,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gjfj0071",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 232,
+      "ocr_retrieval_seconds": 0.086758,
+      "extraction_wall_seconds": 0.005605,
+      "prediction_processing_seconds": 0.005603,
+      "pipeline_wall_seconds": 0.094622,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "glyg0129",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 88,
+      "ocr_retrieval_seconds": 0.069614,
+      "extraction_wall_seconds": 0.001314,
+      "prediction_processing_seconds": 0.001312,
+      "pipeline_wall_seconds": 0.072661,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gmdy0036",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 72,
+      "ocr_retrieval_seconds": 0.046355,
+      "extraction_wall_seconds": 0.001884,
+      "prediction_processing_seconds": 0.001883,
+      "pipeline_wall_seconds": 0.050147,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gmfh0118",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 214,
+      "ocr_retrieval_seconds": 0.077366,
+      "extraction_wall_seconds": 0.004805,
+      "prediction_processing_seconds": 0.004799,
+      "pipeline_wall_seconds": 0.083519,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gnfk0009",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 47,
+      "ocr_retrieval_seconds": 0.066818,
+      "extraction_wall_seconds": 0.000658,
+      "prediction_processing_seconds": 0.000655,
+      "pipeline_wall_seconds": 0.069245,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gnjh0042",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 201,
+      "ocr_retrieval_seconds": 0.124141,
+      "extraction_wall_seconds": 0.004495,
+      "prediction_processing_seconds": 0.004493,
+      "pipeline_wall_seconds": 0.13084,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gqpk0010",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 94,
+      "ocr_retrieval_seconds": 0.06499,
+      "extraction_wall_seconds": 0.002126,
+      "prediction_processing_seconds": 0.002123,
+      "pipeline_wall_seconds": 0.069104,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "grxp0028",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 115,
+      "ocr_retrieval_seconds": 0.070296,
+      "extraction_wall_seconds": 0.001672,
+      "prediction_processing_seconds": 0.001669,
+      "pipeline_wall_seconds": 0.073456,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gxbd0006",
+      "status": "success",
+      "field_count": 5,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 122,
+      "ocr_retrieval_seconds": 0.053138,
+      "extraction_wall_seconds": 0.002065,
+      "prediction_processing_seconds": 0.002061,
+      "pipeline_wall_seconds": 0.057065,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "gywm0045",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 88,
+      "ocr_retrieval_seconds": 0.109686,
+      "extraction_wall_seconds": 0.001536,
+      "prediction_processing_seconds": 0.001534,
+      "pipeline_wall_seconds": 0.112822,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hgcf0145",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 129,
+      "ocr_retrieval_seconds": 0.079517,
+      "extraction_wall_seconds": 0.00231,
+      "prediction_processing_seconds": 0.002308,
+      "pipeline_wall_seconds": 0.083792,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hgkk0189",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 284,
+      "ocr_retrieval_seconds": 0.084678,
+      "extraction_wall_seconds": 0.00786,
+      "prediction_processing_seconds": 0.007856,
+      "pipeline_wall_seconds": 0.094181,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hhcl0146",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 158,
+      "ocr_retrieval_seconds": 0.070027,
+      "extraction_wall_seconds": 0.003848,
+      "prediction_processing_seconds": 0.003844,
+      "pipeline_wall_seconds": 0.076757,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hjbl0010",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 93,
+      "ocr_retrieval_seconds": 0.076052,
+      "extraction_wall_seconds": 0.00267,
+      "prediction_processing_seconds": 0.002667,
+      "pipeline_wall_seconds": 0.080839,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hkcx0047",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 249,
+      "ocr_retrieval_seconds": 0.070549,
+      "extraction_wall_seconds": 0.005936,
+      "prediction_processing_seconds": 0.005933,
+      "pipeline_wall_seconds": 0.078472,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hlff0097",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 147,
+      "ocr_retrieval_seconds": 0.059165,
+      "extraction_wall_seconds": 0.002686,
+      "prediction_processing_seconds": 0.002683,
+      "pipeline_wall_seconds": 0.063696,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hmfk0009",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 40,
+      "ocr_retrieval_seconds": 0.055706,
+      "extraction_wall_seconds": 0.000626,
+      "prediction_processing_seconds": 0.000624,
+      "pipeline_wall_seconds": 0.057959,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hmxd0060",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 76,
+      "ocr_retrieval_seconds": 0.053506,
+      "extraction_wall_seconds": 0.001597,
+      "prediction_processing_seconds": 0.001595,
+      "pipeline_wall_seconds": 0.056685,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hnjb0108",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 109,
+      "ocr_retrieval_seconds": 0.075351,
+      "extraction_wall_seconds": 0.003128,
+      "prediction_processing_seconds": 0.003126,
+      "pipeline_wall_seconds": 0.080791,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hpfh0022",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 127,
+      "ocr_retrieval_seconds": 0.077657,
+      "extraction_wall_seconds": 0.002942,
+      "prediction_processing_seconds": 0.00294,
+      "pipeline_wall_seconds": 0.082235,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hppv0002",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 96,
+      "ocr_retrieval_seconds": 0.060947,
+      "extraction_wall_seconds": 0.001992,
+      "prediction_processing_seconds": 0.00199,
+      "pipeline_wall_seconds": 0.064986,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hqpg0039",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 118,
+      "ocr_retrieval_seconds": 0.078043,
+      "extraction_wall_seconds": 0.003376,
+      "prediction_processing_seconds": 0.003366,
+      "pipeline_wall_seconds": 0.083128,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hqvf0145",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 108,
+      "ocr_retrieval_seconds": 0.072301,
+      "extraction_wall_seconds": 0.003398,
+      "prediction_processing_seconds": 0.003396,
+      "pipeline_wall_seconds": 0.077369,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "htvh0025",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 186,
+      "ocr_retrieval_seconds": 0.064198,
+      "extraction_wall_seconds": 0.004745,
+      "prediction_processing_seconds": 0.004742,
+      "pipeline_wall_seconds": 0.070568,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "htwk0010",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 89,
+      "ocr_retrieval_seconds": 0.064662,
+      "extraction_wall_seconds": 0.002101,
+      "prediction_processing_seconds": 0.002098,
+      "pipeline_wall_seconds": 0.068402,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hzgk0189",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 273,
+      "ocr_retrieval_seconds": 0.085036,
+      "extraction_wall_seconds": 0.009227,
+      "prediction_processing_seconds": 0.009225,
+      "pipeline_wall_seconds": 0.095843,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "hzpx0071",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 232,
+      "ocr_retrieval_seconds": 0.101331,
+      "extraction_wall_seconds": 0.005362,
+      "prediction_processing_seconds": 0.005359,
+      "pipeline_wall_seconds": 0.108285,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jfyb0108",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 99,
+      "ocr_retrieval_seconds": 0.075108,
+      "extraction_wall_seconds": 0.00214,
+      "prediction_processing_seconds": 0.002137,
+      "pipeline_wall_seconds": 0.079417,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jhpj0035",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 219,
+      "ocr_retrieval_seconds": 0.086591,
+      "extraction_wall_seconds": 0.005084,
+      "prediction_processing_seconds": 0.005078,
+      "pipeline_wall_seconds": 0.0934,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jjlh0144",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 162,
+      "ocr_retrieval_seconds": 0.070253,
+      "extraction_wall_seconds": 0.003819,
+      "prediction_processing_seconds": 0.003816,
+      "pipeline_wall_seconds": 0.076327,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jjly0035",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 78,
+      "ocr_retrieval_seconds": 0.125072,
+      "extraction_wall_seconds": 0.001618,
+      "prediction_processing_seconds": 0.001616,
+      "pipeline_wall_seconds": 0.128444,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jjxv0061",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 146,
+      "ocr_retrieval_seconds": 0.074282,
+      "extraction_wall_seconds": 0.003455,
+      "prediction_processing_seconds": 0.003453,
+      "pipeline_wall_seconds": 0.079562,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jkkv0031",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 91,
+      "ocr_retrieval_seconds": 0.059074,
+      "extraction_wall_seconds": 0.002402,
+      "prediction_processing_seconds": 0.0024,
+      "pipeline_wall_seconds": 0.063351,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jlbh0038",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 88,
+      "ocr_retrieval_seconds": 0.067767,
+      "extraction_wall_seconds": 0.001465,
+      "prediction_processing_seconds": 0.001463,
+      "pipeline_wall_seconds": 0.071365,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jygm0045",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 199,
+      "ocr_retrieval_seconds": 0.154039,
+      "extraction_wall_seconds": 0.00499,
+      "prediction_processing_seconds": 0.004986,
+      "pipeline_wall_seconds": 0.160824,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "jykj0071",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 81,
+      "ocr_retrieval_seconds": 0.067986,
+      "extraction_wall_seconds": 0.001548,
+      "prediction_processing_seconds": 0.001546,
+      "pipeline_wall_seconds": 0.071552,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "kfkh0042",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 273,
+      "ocr_retrieval_seconds": 0.138744,
+      "extraction_wall_seconds": 0.006216,
+      "prediction_processing_seconds": 0.006211,
+      "pipeline_wall_seconds": 0.146662,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "kghh0144",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 92,
+      "ocr_retrieval_seconds": 0.058416,
+      "extraction_wall_seconds": 0.001583,
+      "prediction_processing_seconds": 0.001581,
+      "pipeline_wall_seconds": 0.06151,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "kgpj0035",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 161,
+      "ocr_retrieval_seconds": 0.083411,
+      "extraction_wall_seconds": 0.00433,
+      "prediction_processing_seconds": 0.004326,
+      "pipeline_wall_seconds": 0.089499,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "klcm0044",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 158,
+      "ocr_retrieval_seconds": 0.084674,
+      "extraction_wall_seconds": 0.003897,
+      "prediction_processing_seconds": 0.003895,
+      "pipeline_wall_seconds": 0.090328,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "kllh0042",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 197,
+      "ocr_retrieval_seconds": 0.138811,
+      "extraction_wall_seconds": 0.003654,
+      "prediction_processing_seconds": 0.003651,
+      "pipeline_wall_seconds": 0.144613,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "krbj0062",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 180,
+      "ocr_retrieval_seconds": 0.072941,
+      "extraction_wall_seconds": 0.004707,
+      "prediction_processing_seconds": 0.004704,
+      "pipeline_wall_seconds": 0.079636,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ktdb0046",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 177,
+      "ocr_retrieval_seconds": 0.067872,
+      "extraction_wall_seconds": 0.003943,
+      "prediction_processing_seconds": 0.003941,
+      "pipeline_wall_seconds": 0.073884,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "kthk0189",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 273,
+      "ocr_retrieval_seconds": 0.091361,
+      "extraction_wall_seconds": 0.006881,
+      "prediction_processing_seconds": 0.006876,
+      "pipeline_wall_seconds": 0.100482,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "kykj0062",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 109,
+      "ocr_retrieval_seconds": 0.060146,
+      "extraction_wall_seconds": 0.001933,
+      "prediction_processing_seconds": 0.00193,
+      "pipeline_wall_seconds": 0.06397,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lfdl0024",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 68,
+      "ocr_retrieval_seconds": 0.060158,
+      "extraction_wall_seconds": 0.001885,
+      "prediction_processing_seconds": 0.001883,
+      "pipeline_wall_seconds": 0.063719,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lhxp0073",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 119,
+      "ocr_retrieval_seconds": 0.065299,
+      "extraction_wall_seconds": 0.002181,
+      "prediction_processing_seconds": 0.002178,
+      "pipeline_wall_seconds": 0.069033,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "llbh0038",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 102,
+      "ocr_retrieval_seconds": 0.068921,
+      "extraction_wall_seconds": 0.001875,
+      "prediction_processing_seconds": 0.001873,
+      "pipeline_wall_seconds": 0.072435,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lnmx0042",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 116,
+      "ocr_retrieval_seconds": 0.134753,
+      "extraction_wall_seconds": 0.002788,
+      "prediction_processing_seconds": 0.002786,
+      "pipeline_wall_seconds": 0.139154,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lqbv0206",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 111,
+      "ocr_retrieval_seconds": 0.066051,
+      "extraction_wall_seconds": 0.001864,
+      "prediction_processing_seconds": 0.001861,
+      "pipeline_wall_seconds": 0.069378,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lsnk0189",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 292,
+      "ocr_retrieval_seconds": 0.081583,
+      "extraction_wall_seconds": 0.007548,
+      "prediction_processing_seconds": 0.007543,
+      "pipeline_wall_seconds": 0.090906,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lswj0034",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 117,
+      "ocr_retrieval_seconds": 0.136218,
+      "extraction_wall_seconds": 0.00326,
+      "prediction_processing_seconds": 0.003257,
+      "pipeline_wall_seconds": 0.141282,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "lzch0064",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 254,
+      "ocr_retrieval_seconds": 0.082497,
+      "extraction_wall_seconds": 0.00514,
+      "prediction_processing_seconds": 0.005138,
+      "pipeline_wall_seconds": 0.089544,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mfmj0110",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 190,
+      "ocr_retrieval_seconds": 0.081599,
+      "extraction_wall_seconds": 0.004447,
+      "prediction_processing_seconds": 0.004444,
+      "pipeline_wall_seconds": 0.087772,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mjbf0145",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 94,
+      "ocr_retrieval_seconds": 0.072606,
+      "extraction_wall_seconds": 0.00177,
+      "prediction_processing_seconds": 0.001768,
+      "pipeline_wall_seconds": 0.076153,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mjbw0129",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 192,
+      "ocr_retrieval_seconds": 0.089312,
+      "extraction_wall_seconds": 0.003267,
+      "prediction_processing_seconds": 0.003264,
+      "pipeline_wall_seconds": 0.094075,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mjfm0044",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 170,
+      "ocr_retrieval_seconds": 0.064411,
+      "extraction_wall_seconds": 0.003941,
+      "prediction_processing_seconds": 0.003939,
+      "pipeline_wall_seconds": 0.070049,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mjgy0047",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 98,
+      "ocr_retrieval_seconds": 0.13906,
+      "extraction_wall_seconds": 0.003339,
+      "prediction_processing_seconds": 0.003334,
+      "pipeline_wall_seconds": 0.144213,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mjpy0094",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 102,
+      "ocr_retrieval_seconds": 0.087978,
+      "extraction_wall_seconds": 0.001953,
+      "prediction_processing_seconds": 0.00195,
+      "pipeline_wall_seconds": 0.093323,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mkhn0043",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 147,
+      "ocr_retrieval_seconds": 0.061724,
+      "extraction_wall_seconds": 0.00466,
+      "prediction_processing_seconds": 0.004654,
+      "pipeline_wall_seconds": 0.068816,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mkjb0045",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 164,
+      "ocr_retrieval_seconds": 0.138338,
+      "extraction_wall_seconds": 0.004988,
+      "prediction_processing_seconds": 0.004986,
+      "pipeline_wall_seconds": 0.146133,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mlfm0033",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 114,
+      "ocr_retrieval_seconds": 0.071972,
+      "extraction_wall_seconds": 0.002341,
+      "prediction_processing_seconds": 0.002338,
+      "pipeline_wall_seconds": 0.07617,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mmxh0029",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 191,
+      "ocr_retrieval_seconds": 0.144608,
+      "extraction_wall_seconds": 0.003411,
+      "prediction_processing_seconds": 0.003409,
+      "pipeline_wall_seconds": 0.150331,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mnvc0030",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 142,
+      "ocr_retrieval_seconds": 0.119737,
+      "extraction_wall_seconds": 0.00339,
+      "prediction_processing_seconds": 0.003388,
+      "pipeline_wall_seconds": 0.124871,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mpfm0044",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 103,
+      "ocr_retrieval_seconds": 0.075899,
+      "extraction_wall_seconds": 0.001663,
+      "prediction_processing_seconds": 0.001661,
+      "pipeline_wall_seconds": 0.079284,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mpmb0100",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 290,
+      "ocr_retrieval_seconds": 0.082232,
+      "extraction_wall_seconds": 0.008296,
+      "prediction_processing_seconds": 0.008293,
+      "pipeline_wall_seconds": 0.092232,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mqnk0010",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 156,
+      "ocr_retrieval_seconds": 0.043658,
+      "extraction_wall_seconds": 0.003549,
+      "prediction_processing_seconds": 0.003547,
+      "pipeline_wall_seconds": 0.049195,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mqxp0045",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 174,
+      "ocr_retrieval_seconds": 0.086416,
+      "extraction_wall_seconds": 0.004591,
+      "prediction_processing_seconds": 0.004587,
+      "pipeline_wall_seconds": 0.09275,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mshn0038",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 166,
+      "ocr_retrieval_seconds": 0.072948,
+      "extraction_wall_seconds": 0.003829,
+      "prediction_processing_seconds": 0.003827,
+      "pipeline_wall_seconds": 0.078884,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "msnp0115",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 96,
+      "ocr_retrieval_seconds": 0.100807,
+      "extraction_wall_seconds": 0.001877,
+      "prediction_processing_seconds": 0.001875,
+      "pipeline_wall_seconds": 0.104359,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mtvb0105",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 106,
+      "ocr_retrieval_seconds": 0.072705,
+      "extraction_wall_seconds": 0.002261,
+      "prediction_processing_seconds": 0.002259,
+      "pipeline_wall_seconds": 0.076761,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "myjj0062",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 208,
+      "ocr_retrieval_seconds": 0.069759,
+      "extraction_wall_seconds": 0.003921,
+      "prediction_processing_seconds": 0.003918,
+      "pipeline_wall_seconds": 0.075037,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mykk0143",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 101,
+      "ocr_retrieval_seconds": 0.076389,
+      "extraction_wall_seconds": 0.003206,
+      "prediction_processing_seconds": 0.003203,
+      "pipeline_wall_seconds": 0.081836,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "mzpy0060",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 91,
+      "ocr_retrieval_seconds": 0.068291,
+      "extraction_wall_seconds": 0.001473,
+      "prediction_processing_seconds": 0.00147,
+      "pipeline_wall_seconds": 0.07153,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nfvl0010",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 132,
+      "ocr_retrieval_seconds": 0.083875,
+      "extraction_wall_seconds": 0.002524,
+      "prediction_processing_seconds": 0.002522,
+      "pipeline_wall_seconds": 0.088472,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nfyb0108",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 93,
+      "ocr_retrieval_seconds": 0.086938,
+      "extraction_wall_seconds": 0.001606,
+      "prediction_processing_seconds": 0.001603,
+      "pipeline_wall_seconds": 0.090657,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nhnd0145",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 146,
+      "ocr_retrieval_seconds": 0.090301,
+      "extraction_wall_seconds": 0.003268,
+      "prediction_processing_seconds": 0.003261,
+      "pipeline_wall_seconds": 0.095124,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nkfy0004",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 76,
+      "ocr_retrieval_seconds": 0.068459,
+      "extraction_wall_seconds": 0.00136,
+      "prediction_processing_seconds": 0.001354,
+      "pipeline_wall_seconds": 0.071523,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nlbw0181",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 128,
+      "ocr_retrieval_seconds": 0.07588,
+      "extraction_wall_seconds": 0.002903,
+      "prediction_processing_seconds": 0.002901,
+      "pipeline_wall_seconds": 0.081542,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nmhm0045",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 183,
+      "ocr_retrieval_seconds": 0.126534,
+      "extraction_wall_seconds": 0.003744,
+      "prediction_processing_seconds": 0.003742,
+      "pipeline_wall_seconds": 0.131666,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "npnk0035",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 154,
+      "ocr_retrieval_seconds": 0.081818,
+      "extraction_wall_seconds": 0.002519,
+      "prediction_processing_seconds": 0.002517,
+      "pipeline_wall_seconds": 0.086015,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "npvf0145",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 103,
+      "ocr_retrieval_seconds": 0.071063,
+      "extraction_wall_seconds": 0.001787,
+      "prediction_processing_seconds": 0.001785,
+      "pipeline_wall_seconds": 0.074412,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nrpv0117",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 179,
+      "ocr_retrieval_seconds": 0.08859,
+      "extraction_wall_seconds": 0.003664,
+      "prediction_processing_seconds": 0.003662,
+      "pipeline_wall_seconds": 0.093987,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nsjj0087",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 130,
+      "ocr_retrieval_seconds": 0.071709,
+      "extraction_wall_seconds": 0.002315,
+      "prediction_processing_seconds": 0.002312,
+      "pipeline_wall_seconds": 0.075551,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nspc0030",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 67,
+      "ocr_retrieval_seconds": 0.122837,
+      "extraction_wall_seconds": 0.001315,
+      "prediction_processing_seconds": 0.001313,
+      "pipeline_wall_seconds": 0.125913,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ntdm0045",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 109,
+      "ocr_retrieval_seconds": 0.114453,
+      "extraction_wall_seconds": 0.002055,
+      "prediction_processing_seconds": 0.002053,
+      "pipeline_wall_seconds": 0.118123,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ntdn0001",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 142,
+      "ocr_retrieval_seconds": 0.064854,
+      "extraction_wall_seconds": 0.002688,
+      "prediction_processing_seconds": 0.002686,
+      "pipeline_wall_seconds": 0.069513,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ntjl0033",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 107,
+      "ocr_retrieval_seconds": 0.063507,
+      "extraction_wall_seconds": 0.001831,
+      "prediction_processing_seconds": 0.001829,
+      "pipeline_wall_seconds": 0.067,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ntwm0045",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 83,
+      "ocr_retrieval_seconds": 0.115785,
+      "extraction_wall_seconds": 0.001624,
+      "prediction_processing_seconds": 0.001622,
+      "pipeline_wall_seconds": 0.119068,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ntxf0107",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 160,
+      "ocr_retrieval_seconds": 0.065157,
+      "extraction_wall_seconds": 0.002638,
+      "prediction_processing_seconds": 0.002636,
+      "pipeline_wall_seconds": 0.069326,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "nzjh0042",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 164,
+      "ocr_retrieval_seconds": 0.122731,
+      "extraction_wall_seconds": 0.004687,
+      "prediction_processing_seconds": 0.004684,
+      "pipeline_wall_seconds": 0.128901,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pfnm0085",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 391,
+      "ocr_retrieval_seconds": 0.105749,
+      "extraction_wall_seconds": 0.005193,
+      "prediction_processing_seconds": 0.005189,
+      "pipeline_wall_seconds": 0.112732,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pgwj0091",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 101,
+      "ocr_retrieval_seconds": 0.068776,
+      "extraction_wall_seconds": 0.002447,
+      "prediction_processing_seconds": 0.002442,
+      "pipeline_wall_seconds": 0.072981,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "phfm0045",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 197,
+      "ocr_retrieval_seconds": 0.139229,
+      "extraction_wall_seconds": 0.004878,
+      "prediction_processing_seconds": 0.004875,
+      "pipeline_wall_seconds": 0.145964,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pjbl0010",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 83,
+      "ocr_retrieval_seconds": 0.067664,
+      "extraction_wall_seconds": 0.001828,
+      "prediction_processing_seconds": 0.001826,
+      "pipeline_wall_seconds": 0.071147,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pjld0148",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 143,
+      "ocr_retrieval_seconds": 0.078108,
+      "extraction_wall_seconds": 0.002494,
+      "prediction_processing_seconds": 0.002492,
+      "pipeline_wall_seconds": 0.08249,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pjpk0014",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 104,
+      "ocr_retrieval_seconds": 0.062722,
+      "extraction_wall_seconds": 0.001985,
+      "prediction_processing_seconds": 0.001983,
+      "pipeline_wall_seconds": 0.066391,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pjvc0030",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 139,
+      "ocr_retrieval_seconds": 0.104271,
+      "extraction_wall_seconds": 0.002939,
+      "prediction_processing_seconds": 0.002935,
+      "pipeline_wall_seconds": 0.108833,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pjvh0129",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 80,
+      "ocr_retrieval_seconds": 0.055823,
+      "extraction_wall_seconds": 0.001187,
+      "prediction_processing_seconds": 0.001185,
+      "pipeline_wall_seconds": 0.058933,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pjxf0107",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 144,
+      "ocr_retrieval_seconds": 0.069192,
+      "extraction_wall_seconds": 0.002583,
+      "prediction_processing_seconds": 0.002581,
+      "pipeline_wall_seconds": 0.074723,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pkbf0145",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 195,
+      "ocr_retrieval_seconds": 0.083285,
+      "extraction_wall_seconds": 0.003665,
+      "prediction_processing_seconds": 0.003661,
+      "pipeline_wall_seconds": 0.088343,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pkhg0049",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 87,
+      "ocr_retrieval_seconds": 0.064239,
+      "extraction_wall_seconds": 0.002028,
+      "prediction_processing_seconds": 0.002027,
+      "pipeline_wall_seconds": 0.06787,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pkvh0048",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 154,
+      "ocr_retrieval_seconds": 0.108677,
+      "extraction_wall_seconds": 0.002995,
+      "prediction_processing_seconds": 0.002993,
+      "pipeline_wall_seconds": 0.113553,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pkwn0016",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 142,
+      "ocr_retrieval_seconds": 0.067454,
+      "extraction_wall_seconds": 0.00438,
+      "prediction_processing_seconds": 0.004378,
+      "pipeline_wall_seconds": 0.073281,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "plpm0019",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 130,
+      "ocr_retrieval_seconds": 0.073833,
+      "extraction_wall_seconds": 0.003015,
+      "prediction_processing_seconds": 0.003013,
+      "pipeline_wall_seconds": 0.078236,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pmvc0030",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 119,
+      "ocr_retrieval_seconds": 0.11405,
+      "extraction_wall_seconds": 0.002551,
+      "prediction_processing_seconds": 0.002549,
+      "pipeline_wall_seconds": 0.118196,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pplj0110",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 104,
+      "ocr_retrieval_seconds": 0.067527,
+      "extraction_wall_seconds": 0.002366,
+      "prediction_processing_seconds": 0.002364,
+      "pipeline_wall_seconds": 0.071977,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ppvx0047",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 165,
+      "ocr_retrieval_seconds": 0.07931,
+      "extraction_wall_seconds": 0.002575,
+      "prediction_processing_seconds": 0.002573,
+      "pipeline_wall_seconds": 0.083417,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ppwh0080",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 124,
+      "ocr_retrieval_seconds": 0.08604,
+      "extraction_wall_seconds": 0.002055,
+      "prediction_processing_seconds": 0.002053,
+      "pipeline_wall_seconds": 0.09155,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pqmf0145",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 151,
+      "ocr_retrieval_seconds": 0.078614,
+      "extraction_wall_seconds": 0.002548,
+      "prediction_processing_seconds": 0.002546,
+      "pipeline_wall_seconds": 0.083181,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ptkv0039",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 181,
+      "ocr_retrieval_seconds": 0.070385,
+      "extraction_wall_seconds": 0.004099,
+      "prediction_processing_seconds": 0.004097,
+      "pipeline_wall_seconds": 0.076518,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pyhg0105",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 133,
+      "ocr_retrieval_seconds": 0.080259,
+      "extraction_wall_seconds": 0.00313,
+      "prediction_processing_seconds": 0.003127,
+      "pipeline_wall_seconds": 0.085002,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pyhj0042",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 150,
+      "ocr_retrieval_seconds": 0.111489,
+      "extraction_wall_seconds": 0.002279,
+      "prediction_processing_seconds": 0.002278,
+      "pipeline_wall_seconds": 0.115509,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "pymp0031",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 95,
+      "ocr_retrieval_seconds": 0.123249,
+      "extraction_wall_seconds": 0.002687,
+      "prediction_processing_seconds": 0.002683,
+      "pipeline_wall_seconds": 0.127338,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qggm0045",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 93,
+      "ocr_retrieval_seconds": 0.109574,
+      "extraction_wall_seconds": 0.00188,
+      "prediction_processing_seconds": 0.001878,
+      "pipeline_wall_seconds": 0.11323,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qgmh0008",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 159,
+      "ocr_retrieval_seconds": 0.085598,
+      "extraction_wall_seconds": 0.004634,
+      "prediction_processing_seconds": 0.004632,
+      "pipeline_wall_seconds": 0.092224,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qhpy0036",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 118,
+      "ocr_retrieval_seconds": 0.076503,
+      "extraction_wall_seconds": 0.002659,
+      "prediction_processing_seconds": 0.002657,
+      "pipeline_wall_seconds": 0.081146,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qlhn0009",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 81,
+      "ocr_retrieval_seconds": 0.060081,
+      "extraction_wall_seconds": 0.002218,
+      "prediction_processing_seconds": 0.002216,
+      "pipeline_wall_seconds": 0.064227,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qmjp0115",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 89,
+      "ocr_retrieval_seconds": 0.069386,
+      "extraction_wall_seconds": 0.001491,
+      "prediction_processing_seconds": 0.001488,
+      "pipeline_wall_seconds": 0.072734,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qnvf0025",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 90,
+      "ocr_retrieval_seconds": 0.054213,
+      "extraction_wall_seconds": 0.001878,
+      "prediction_processing_seconds": 0.001876,
+      "pipeline_wall_seconds": 0.057649,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qqbl0010",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 120,
+      "ocr_retrieval_seconds": 0.072001,
+      "extraction_wall_seconds": 0.001628,
+      "prediction_processing_seconds": 0.001626,
+      "pipeline_wall_seconds": 0.075107,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qrnc0051",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 175,
+      "ocr_retrieval_seconds": 0.125715,
+      "extraction_wall_seconds": 0.004341,
+      "prediction_processing_seconds": 0.004337,
+      "pipeline_wall_seconds": 0.131349,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qzmg0129",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "total_amount",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 108,
+      "ocr_retrieval_seconds": 0.073468,
+      "extraction_wall_seconds": 0.001903,
+      "prediction_processing_seconds": 0.001901,
+      "pipeline_wall_seconds": 0.077308,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "qzwy0047",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 240,
+      "ocr_retrieval_seconds": 0.117322,
+      "extraction_wall_seconds": 0.005708,
+      "prediction_processing_seconds": 0.005706,
+      "pipeline_wall_seconds": 0.124752,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rgyg0129",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 108,
+      "ocr_retrieval_seconds": 0.06868,
+      "extraction_wall_seconds": 0.001636,
+      "prediction_processing_seconds": 0.001634,
+      "pipeline_wall_seconds": 0.072206,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rjjp0115",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 144,
+      "ocr_retrieval_seconds": 0.072979,
+      "extraction_wall_seconds": 0.003217,
+      "prediction_processing_seconds": 0.003215,
+      "pipeline_wall_seconds": 0.077701,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rkfg0101",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 94,
+      "ocr_retrieval_seconds": 0.06275,
+      "extraction_wall_seconds": 0.002615,
+      "prediction_processing_seconds": 0.002613,
+      "pipeline_wall_seconds": 0.066783,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rndb0044",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 98,
+      "ocr_retrieval_seconds": 0.050233,
+      "extraction_wall_seconds": 0.001915,
+      "prediction_processing_seconds": 0.001911,
+      "pipeline_wall_seconds": 0.053695,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rnfb0105",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 130,
+      "ocr_retrieval_seconds": 0.073952,
+      "extraction_wall_seconds": 0.003362,
+      "prediction_processing_seconds": 0.003359,
+      "pipeline_wall_seconds": 0.078808,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rpbd0105",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 107,
+      "ocr_retrieval_seconds": 0.069533,
+      "extraction_wall_seconds": 0.002694,
+      "prediction_processing_seconds": 0.002691,
+      "pipeline_wall_seconds": 0.07385,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rpxv0061",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 207,
+      "ocr_retrieval_seconds": 0.07311,
+      "extraction_wall_seconds": 0.004137,
+      "prediction_processing_seconds": 0.004135,
+      "pipeline_wall_seconds": 0.078924,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rqkh0042",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 243,
+      "ocr_retrieval_seconds": 0.119998,
+      "extraction_wall_seconds": 0.00471,
+      "prediction_processing_seconds": 0.004707,
+      "pipeline_wall_seconds": 0.126283,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rtnb0108",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 164,
+      "ocr_retrieval_seconds": 0.077635,
+      "extraction_wall_seconds": 0.003984,
+      "prediction_processing_seconds": 0.003982,
+      "pipeline_wall_seconds": 0.084158,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rxhv0031",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 100,
+      "ocr_retrieval_seconds": 0.062507,
+      "extraction_wall_seconds": 0.001998,
+      "prediction_processing_seconds": 0.001996,
+      "pipeline_wall_seconds": 0.066359,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "rzwf0071",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 162,
+      "ocr_retrieval_seconds": 0.070499,
+      "extraction_wall_seconds": 0.004231,
+      "prediction_processing_seconds": 0.004227,
+      "pipeline_wall_seconds": 0.076172,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "sfbx0063",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 156,
+      "ocr_retrieval_seconds": 0.067719,
+      "extraction_wall_seconds": 0.003898,
+      "prediction_processing_seconds": 0.003896,
+      "pipeline_wall_seconds": 0.073121,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "sfjb0138",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 161,
+      "ocr_retrieval_seconds": 0.068092,
+      "extraction_wall_seconds": 0.003592,
+      "prediction_processing_seconds": 0.003589,
+      "pipeline_wall_seconds": 0.074027,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "sfwb0046",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 202,
+      "ocr_retrieval_seconds": 0.077326,
+      "extraction_wall_seconds": 0.003456,
+      "prediction_processing_seconds": 0.003454,
+      "pipeline_wall_seconds": 0.082462,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "skxd0060",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 81,
+      "ocr_retrieval_seconds": 0.052531,
+      "extraction_wall_seconds": 0.002059,
+      "prediction_processing_seconds": 0.002057,
+      "pipeline_wall_seconds": 0.0562,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "slmb0108",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 115,
+      "ocr_retrieval_seconds": 0.072509,
+      "extraction_wall_seconds": 0.00206,
+      "prediction_processing_seconds": 0.002058,
+      "pipeline_wall_seconds": 0.076213,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "smmk0117",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 87,
+      "ocr_retrieval_seconds": 0.080098,
+      "extraction_wall_seconds": 0.001791,
+      "prediction_processing_seconds": 0.001789,
+      "pipeline_wall_seconds": 0.083848,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "snmp0115",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 157,
+      "ocr_retrieval_seconds": 0.080108,
+      "extraction_wall_seconds": 0.002582,
+      "prediction_processing_seconds": 0.00258,
+      "pipeline_wall_seconds": 0.084127,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "symf0145",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_date"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 161,
+      "ocr_retrieval_seconds": 0.07833,
+      "extraction_wall_seconds": 0.003207,
+      "prediction_processing_seconds": 0.003203,
+      "pipeline_wall_seconds": 0.083109,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "sypy0060",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 160,
+      "ocr_retrieval_seconds": 0.076503,
+      "extraction_wall_seconds": 0.003359,
+      "prediction_processing_seconds": 0.003356,
+      "pipeline_wall_seconds": 0.081454,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tfyx0118",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 72,
+      "ocr_retrieval_seconds": 0.06019,
+      "extraction_wall_seconds": 0.001316,
+      "prediction_processing_seconds": 0.001314,
+      "pipeline_wall_seconds": 0.063368,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "thgp0041",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 198,
+      "ocr_retrieval_seconds": 0.079002,
+      "extraction_wall_seconds": 0.005637,
+      "prediction_processing_seconds": 0.005635,
+      "pipeline_wall_seconds": 0.086258,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "thvd0030",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 110,
+      "ocr_retrieval_seconds": 0.116842,
+      "extraction_wall_seconds": 0.002215,
+      "prediction_processing_seconds": 0.002211,
+      "pipeline_wall_seconds": 0.120583,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tjxp0031",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 138,
+      "ocr_retrieval_seconds": 0.122028,
+      "extraction_wall_seconds": 0.003591,
+      "prediction_processing_seconds": 0.003587,
+      "pipeline_wall_seconds": 0.127452,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tkff0071",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 205,
+      "ocr_retrieval_seconds": 0.069562,
+      "extraction_wall_seconds": 0.004175,
+      "prediction_processing_seconds": 0.004171,
+      "pipeline_wall_seconds": 0.075089,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tkkk0010",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 211,
+      "ocr_retrieval_seconds": 0.083708,
+      "extraction_wall_seconds": 0.004147,
+      "prediction_processing_seconds": 0.004145,
+      "pipeline_wall_seconds": 0.089351,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tnfm0044",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 85,
+      "ocr_retrieval_seconds": 0.063823,
+      "extraction_wall_seconds": 0.001808,
+      "prediction_processing_seconds": 0.001807,
+      "pipeline_wall_seconds": 0.067187,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tngn0205",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 146,
+      "ocr_retrieval_seconds": 0.06128,
+      "extraction_wall_seconds": 0.003223,
+      "prediction_processing_seconds": 0.00322,
+      "pipeline_wall_seconds": 0.066197,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tphh0144",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 97,
+      "ocr_retrieval_seconds": 0.059035,
+      "extraction_wall_seconds": 0.001669,
+      "prediction_processing_seconds": 0.001668,
+      "pipeline_wall_seconds": 0.062156,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "trvf0145",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 98,
+      "ocr_retrieval_seconds": 0.074537,
+      "extraction_wall_seconds": 0.001596,
+      "prediction_processing_seconds": 0.001595,
+      "pipeline_wall_seconds": 0.077712,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tyvk0067",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 135,
+      "ocr_retrieval_seconds": 0.069351,
+      "extraction_wall_seconds": 0.002243,
+      "prediction_processing_seconds": 0.00224,
+      "pipeline_wall_seconds": 0.073337,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "tzgv0061",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 176,
+      "ocr_retrieval_seconds": 0.071659,
+      "extraction_wall_seconds": 0.00489,
+      "prediction_processing_seconds": 0.004888,
+      "pipeline_wall_seconds": 0.078122,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xfcv0206",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 122,
+      "ocr_retrieval_seconds": 0.063354,
+      "extraction_wall_seconds": 0.002031,
+      "prediction_processing_seconds": 0.002029,
+      "pipeline_wall_seconds": 0.067532,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xkbf0026",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 118,
+      "ocr_retrieval_seconds": 0.058576,
+      "extraction_wall_seconds": 0.001942,
+      "prediction_processing_seconds": 0.00194,
+      "pipeline_wall_seconds": 0.062044,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xkfp0094",
+      "status": "success",
+      "field_count": 5,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 112,
+      "ocr_retrieval_seconds": 0.062171,
+      "extraction_wall_seconds": 0.003277,
+      "prediction_processing_seconds": 0.003275,
+      "pipeline_wall_seconds": 0.06744,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xlhd0051",
+      "status": "success",
+      "field_count": 0,
+      "field_names": [],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 88,
+      "ocr_retrieval_seconds": 0.124784,
+      "extraction_wall_seconds": 0.002895,
+      "prediction_processing_seconds": 0.002889,
+      "pipeline_wall_seconds": 0.129113,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xmjb0108",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 113,
+      "ocr_retrieval_seconds": 0.074257,
+      "extraction_wall_seconds": 0.002448,
+      "prediction_processing_seconds": 0.002446,
+      "pipeline_wall_seconds": 0.078293,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xnnj0030",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 68,
+      "ocr_retrieval_seconds": 0.067587,
+      "extraction_wall_seconds": 0.001539,
+      "prediction_processing_seconds": 0.001536,
+      "pipeline_wall_seconds": 0.070704,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "xtmh0034",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 80,
+      "ocr_retrieval_seconds": 0.122359,
+      "extraction_wall_seconds": 0.001804,
+      "prediction_processing_seconds": 0.001802,
+      "pipeline_wall_seconds": 0.125783,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ylfh0144",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 89,
+      "ocr_retrieval_seconds": 0.059556,
+      "extraction_wall_seconds": 0.001589,
+      "prediction_processing_seconds": 0.001587,
+      "pipeline_wall_seconds": 0.062692,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "ysvb0105",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 132,
+      "ocr_retrieval_seconds": 0.078766,
+      "extraction_wall_seconds": 0.002888,
+      "prediction_processing_seconds": 0.002887,
+      "pipeline_wall_seconds": 0.083317,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "yxhv0031",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 113,
+      "ocr_retrieval_seconds": 0.065947,
+      "extraction_wall_seconds": 0.004568,
+      "prediction_processing_seconds": 0.004566,
+      "pipeline_wall_seconds": 0.072546,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "yxwd0056",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "total_amount"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 73,
+      "ocr_retrieval_seconds": 0.058251,
+      "extraction_wall_seconds": 0.001498,
+      "prediction_processing_seconds": 0.001496,
+      "pipeline_wall_seconds": 0.061384,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "zfkj0110",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_number",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 97,
+      "ocr_retrieval_seconds": 0.071625,
+      "extraction_wall_seconds": 0.001545,
+      "prediction_processing_seconds": 0.001543,
+      "pipeline_wall_seconds": 0.074624,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "zfvn0094",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "amount_due"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 209,
+      "ocr_retrieval_seconds": 0.079355,
+      "extraction_wall_seconds": 0.004277,
+      "prediction_processing_seconds": 0.004275,
+      "pipeline_wall_seconds": 0.085567,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "zfvx0047",
+      "status": "success",
+      "field_count": 2,
+      "field_names": [
+        "invoice_date",
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 86,
+      "ocr_retrieval_seconds": 0.069679,
+      "extraction_wall_seconds": 0.001643,
+      "prediction_processing_seconds": 0.001641,
+      "pipeline_wall_seconds": 0.072872,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "zhvg0007",
+      "status": "success",
+      "field_count": 3,
+      "field_names": [
+        "invoice_date",
+        "amount_due",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 99,
+      "ocr_retrieval_seconds": 0.063077,
+      "extraction_wall_seconds": 0.002229,
+      "prediction_processing_seconds": 0.002226,
+      "pipeline_wall_seconds": 0.067242,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "zmxf0112",
+      "status": "success",
+      "field_count": 1,
+      "field_names": [
+        "invoice_number"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 117,
+      "ocr_retrieval_seconds": 0.063944,
+      "extraction_wall_seconds": 0.002087,
+      "prediction_processing_seconds": 0.002082,
+      "pipeline_wall_seconds": 0.067884,
+      "error_stage": null,
+      "error_type": null
+    },
+    {
+      "document_id": "zpgl0036",
+      "status": "success",
+      "field_count": 4,
+      "field_names": [
+        "invoice_date",
+        "invoice_number",
+        "total_amount",
+        "purchase_order"
+      ],
+      "cache_status": "hit",
+      "ocr_status": "completed",
+      "recognized_words": 136,
+      "ocr_retrieval_seconds": 0.067502,
+      "extraction_wall_seconds": 0.003736,
+      "prediction_processing_seconds": 0.003734,
+      "pipeline_wall_seconds": 0.072991,
+      "error_stage": null,
+      "error_type": null
+    }
+  ],
+  "batch_wall_seconds": 18.123989,
+  "batch_completed": true,
+  "all_documents_nonfailed": true,
+  "prediction_file": "artifacts/predictions/baseline/development/baseline_dev_v1/predictions.json",
+  "prediction_sha256": "c54148262f85192449266a44a61a1cd3c6532f0d9a8e96ae9423a1d55cff5c96",
+  "finished_at_utc": "2026-12-28T15:10:10.286899+00:00"
+}

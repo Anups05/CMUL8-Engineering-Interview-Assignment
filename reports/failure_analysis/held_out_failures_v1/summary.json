@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "run_id": "held_out_failures_v1",
+  "created_at_utc": "2026-12-29T16:17:54.391193+00:00",
+  "evaluation_run_id": "held_out_evaluation_v1",
+  "dataset_split": "test",
+  "document_count": 150,
+  "document_field_group_count": 750,
+  "ground_truth_count": 494,
+  "iou_threshold": 0.5,
+  "baseline_joint_error_count": 530,
+  "improved_joint_error_count": 514,
+  "improved_false_positives": 245,
+  "improved_false_negatives": 269,
+  "document_directions": {
+    "improved": 57,
+    "unchanged": 65,
+    "regressed": 28
+  },
+  "failure_category_counts": [
+    {
+      "error_type": "false_negative",
+      "observed_category": "location_match_without_joint_match",
+      "count": 24
+    },
+    {
+      "error_type": "false_negative",
+      "observed_category": "missing_field_prediction",
+      "count": 176
+    },
+    {
+      "error_type": "false_negative",
+      "observed_category": "neither_text_nor_location_matched",
+      "count": 42
+    },
+    {
+      "error_type": "false_negative",
+      "observed_category": "text_match_without_joint_match",
+      "count": 27
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "location_match_without_joint_match",
+      "count": 24
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "prediction_without_reference_field",
+      "count": 72
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "text_match_without_joint_match",
+      "count": 32
+    },
+    {
+      "error_type": "false_positive",
+      "observed_category": "unmatched_prediction",
+      "count": 117
+    }
+  ],
+  "selected_case_count": 12,
+  "selected_document_count": 12,
+  "qualitative_review_completed": false,
+  "root_causes_verified": false,
+  "selection_is_representative": false,
+  "new_annotation_access": false,
+  "ocr_rerun": false,
+  "prediction_tuning_performed": false,
+  "input_sha256": {
+    "reports/evaluation/test/held_out_evaluation_v1/evaluation_manifest.json": "50308115cf7968a46b08071ee2edb201ac5d00532a6c6eade1196ecf3dddcdca",
+    "reports/evaluation/test/held_out_evaluation_v1/baseline_summary.json": "ee474e634ef5d0446ec7bb2b09e7de58e02c16a9214bef3516b90b2de6feeb5d",
+    "reports/evaluation/test/held_out_evaluation_v1/baseline_matching_details.json": "b2e32406f4dd98398a2d8ddcb9b38068ee73b977a1ec57f2e83f185b56f16dd0",
+    "reports/evaluation/test/held_out_evaluation_v1/improved_summary.json": "f82c89e375f605e2ec665ee5591ef17005c42628ca03689d727400dcf4035d0a",
+    "reports/evaluation/test/held_out_evaluation_v1/improved_matching_details.json": "62360b12fa3b9e1aee846bb07e19241fe670e7a6602e84d8d30bc40fdb0d03b2",
+    "reports/evaluation/development/baseline/baseline_eval_v1/summary.json": "8d19c21e24f27212b8de8207e4d961e675999c1d3293be25d7da196eae236cb1",
+    "reports/evaluation/development/improved/field_policy_integrated_eval_v1/summary.json": "65c73d0cce4d1a7bf4bfc89d163594dbf220845c75c76f561b95b18f39ecf903"
+  },
+  "inputs_unchanged": true,
+  "analysis_completed": true,
+  "output_sha256": {
+    "document_comparison.csv": "e2c02540a149e5bb0b2b8ecc033d029719c13e541096dd3a195f080acfacce45",
+    "failure_analysis.md": "69653b8f64e9ed816b7878eb9cae9197a784f15a1236b4789570cd9861fd0c87",
+    "failure_category_counts.csv": "33a74dd35b4a544dcb5e6d9c75594d537fa12c2c3a6eacd854d73b87efcf9777",
+    "failure_occurrences.json": "602fe816ebcb04107e287526c361e32f83be696f7fb01458beb562456bea4b1c",
+    "field_failure_summary.csv": "a186ae1c520e81db642ec54896e337b9dc4613e2a6936d1a3a1fcbb79dc6fdb5",
+    "manual_review.csv": "ce49bc8de6566a951e0932bc88994ca25e43e78f916c58998edfb258da2cf55b",
+    "selected_failure_cases.csv": "871d98ab94b774f68a53816049e889b59f00a47370d47a99d55ab1eb368eb41a",
+    "selected_failure_cases.json": "09c9a27517a225dc940ad7c65a0da49429060f7ea949a16adb3d19ad77ccea91"
+  }
+}

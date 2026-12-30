@@ -1,0 +1,246 @@
+{
+  "report_id": "ocr_equivalence_v1",
+  "dataset_split": "development",
+  "document_count": 4,
+  "ocr_source_count": 2,
+  "ocr_equivalence_checks": 8,
+  "cache_checks_passed": 40,
+  "ocr_adapter_equivalence_passed": true,
+  "cache_round_trip_passed": true,
+  "development_cache_unchanged": true,
+  "original_extraction_unchanged": true,
+  "temporary_cache_removed": true,
+  "ground_truth_used": false,
+  "held_out_test_accessed": false,
+  "test_annotations_accessed": false,
+  "implementation_sha256": {
+    "src/held_out_ocr.py": "777e64d23304e27047144d0aa4e86dcf5ab74ac71b676cca063eda5eecc5795d",
+    "src/held_out_enhanced_ocr.py": "b290f4c907a33c1f923f524a3de25a8374f15409f3f004689f659960402483ca",
+    "src/held_out_guard.py": "7dfd3314285c34b3c8bb70e050c7c70eab859d7a72a7b6fd7f145179e8aa020d",
+    "src/verify_held_out_ocr.py": "2b5d6904a190cbdf38bcc5192d3bc59f3d17e7e9359b326736cd863528f5097f"
+  },
+  "documents": [
+    {
+      "document_id": "fflb0108",
+      "dataset_split": "development",
+      "sources": {
+        "control": {
+          "ocr_equivalent": true,
+          "word_count": 129,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 3,
+            "dpi": 200,
+            "preprocessing": "RGB conversion only",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "308e0b38d5f319fda21d266ada7d553958cf8d56b0ebb8f1065e344262d9f760",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        },
+        "sparse_text": {
+          "ocr_equivalent": true,
+          "word_count": 126,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 11,
+            "dpi": 200,
+            "preprocessing": "original",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "308e0b38d5f319fda21d266ada7d553958cf8d56b0ebb8f1065e344262d9f760",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        }
+      }
+    },
+    {
+      "document_id": "ffcy0002",
+      "dataset_split": "development",
+      "sources": {
+        "control": {
+          "ocr_equivalent": true,
+          "word_count": 109,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 3,
+            "dpi": 200,
+            "preprocessing": "RGB conversion only",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "4ec8e31ca4ce0d1877ebec215df6413484d1056f1745f0777baf4da4e9a853e5",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        },
+        "sparse_text": {
+          "ocr_equivalent": true,
+          "word_count": 134,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 11,
+            "dpi": 200,
+            "preprocessing": "original",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "4ec8e31ca4ce0d1877ebec215df6413484d1056f1745f0777baf4da4e9a853e5",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        }
+      }
+    },
+    {
+      "document_id": "fklk0189",
+      "dataset_split": "development",
+      "sources": {
+        "control": {
+          "ocr_equivalent": true,
+          "word_count": 286,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 3,
+            "dpi": 200,
+            "preprocessing": "RGB conversion only",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "8941726f25b3d47a3d77ffa08071ca70bd09cda343131c7edc3a6a39aebfb947",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        },
+        "sparse_text": {
+          "ocr_equivalent": true,
+          "word_count": 293,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 11,
+            "dpi": 200,
+            "preprocessing": "original",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "8941726f25b3d47a3d77ffa08071ca70bd09cda343131c7edc3a6a39aebfb947",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        }
+      }
+    },
+    {
+      "document_id": "qzmg0129",
+      "dataset_split": "development",
+      "sources": {
+        "control": {
+          "ocr_equivalent": true,
+          "word_count": 108,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 3,
+            "dpi": 200,
+            "preprocessing": "RGB conversion only",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "d15b00c8ab02477d633520096b3e27b308a11fa0f0362cf716cbbf3ed69ed46e",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        },
+        "sparse_text": {
+          "ocr_equivalent": true,
+          "word_count": 115,
+          "configuration": {
+            "language": "eng",
+            "oem": 3,
+            "psm": 11,
+            "dpi": 200,
+            "preprocessing": "original",
+            "timeout_seconds": 120,
+            "confidence_filtering": "No minimum confidence threshold",
+            "high_confidence_threshold": 80,
+            "low_confidence_threshold": 50
+          },
+          "input_sha256": "d15b00c8ab02477d633520096b3e27b308a11fa0f0362cf716cbbf3ed69ed46e",
+          "cache_verification": {
+            "cache_miss_passed": true,
+            "cache_round_trip_passed": true,
+            "wrong_identity_rejected": true,
+            "checksum_corruption_rejected": true,
+            "malformed_json_rejected": true,
+            "checks_passed": 5
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Four development documents were used.",
+    "Cache records use synthetic test-format identities.",
+    "No real held-out OCR was executed.",
+    "Full adapter authorization and batch orchestration require separate integration tests."
+  ]
+}

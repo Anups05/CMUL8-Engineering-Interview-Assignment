@@ -1,0 +1,845 @@
+{
+  "version": "1.0",
+  "document_id": "hmxd0060",
+  "dataset_split": "development",
+  "method": "improved",
+  "status": "success",
+  "configuration": {
+    "version": "1.0",
+    "pipeline": {
+      "alternative_sources": [
+        "contrast",
+        "sparse_text"
+      ],
+      "enable_bbox_refinement": true,
+      "require_baseline_cache": true
+    },
+    "spatial": {
+      "minimum_vertical_overlap": 0.5,
+      "maximum_center_offset": 0.45,
+      "maximum_gap_in_word_heights": 8.0,
+      "maximum_gap_page_fraction": 0.12,
+      "minimum_height_ratio": 0.4
+    },
+    "scoring": {
+      "baseline_weight": 0.4,
+      "confidence_weight": 0.2,
+      "label_weight": 0.15,
+      "relation_weight": 0.15,
+      "agreement_weight": 0.05,
+      "layout_weight": 0.05,
+      "baseline_score_scale": 8.0,
+      "minimum_confidence": 0.2,
+      "minimum_score": 0.5,
+      "overlap_threshold": 0.5,
+      "alternative_margin": 0.08
+    },
+    "refinement": {
+      "horizontal_padding_ratio": 0.08,
+      "vertical_padding_ratio": 0.12,
+      "maximum_padding_pixels": 6,
+      "currency_maximum_gap_ratio": 0.5,
+      "currency_minimum_vertical_overlap": 0.7,
+      "include_currency_symbols": true,
+      "protect_neighboring_words": true
+    }
+  },
+  "ocr_sources": {
+    "control": {
+      "word_count": 76,
+      "cache_hit": true,
+      "elapsed_seconds": 0.055151,
+      "status": "completed"
+    },
+    "contrast": {
+      "word_count": 76,
+      "cache_hit": false,
+      "elapsed_seconds": 0.322487,
+      "status": "completed"
+    },
+    "sparse_text": {
+      "word_count": 75,
+      "cache_hit": false,
+      "elapsed_seconds": 0.376365,
+      "status": "completed"
+    }
+  },
+  "extraction": {
+    "fields": [
+      {
+        "field_name": "amount_due",
+        "raw_text": "99,825.50",
+        "normalized_text": "99825.50",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 1291,
+          "ymin": 1556,
+          "xmax": 1444,
+          "ymax": 1594
+        },
+        "confidence": 0.959879
+      },
+      {
+        "field_name": "invoice_date",
+        "raw_text": "11/18/99",
+        "normalized_text": "1999-11-18",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 1313,
+          "ymin": 945,
+          "xmax": 1444,
+          "ymax": 978
+        },
+        "confidence": 0.968179
+      },
+      {
+        "field_name": "invoice_number",
+        "raw_text": "4681",
+        "normalized_text": "4681",
+        "page_number": 1,
+        "bbox": {
+          "xmin": 1368,
+          "ymin": 864,
+          "xmax": 1441,
+          "ymax": 896
+        },
+        "confidence": 0.968347
+      }
+    ],
+    "candidate_count": 12,
+    "selected_count": 3,
+    "rejected_count": 9,
+    "refined_count": 3,
+    "duplicate_fields_removed": 0,
+    "ambiguous_count": 0,
+    "selected_candidates": [
+      {
+        "field_name": "amount_due",
+        "raw_text": "99,825.50",
+        "normalized_text": "99825.50",
+        "bbox": {
+          "xmin": 1291,
+          "ymin": 1556,
+          "xmax": 1444,
+          "ymax": 1594
+        },
+        "confidence": 0.959879,
+        "baseline_score": 7.15491492,
+        "token_ids": [
+          58
+        ],
+        "label": "total due",
+        "relation": "same_line",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.93472155,
+        "score_features": {
+          "baseline": 0.894364365,
+          "confidence": 0.959879,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected",
+        "original_bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "original_raw_text": "99,825.50",
+        "original_token_ids": [
+          58
+        ],
+        "bbox_refinement": {
+          "version": "1.0",
+          "actions": [
+            "applied_adaptive_padding"
+          ],
+          "bbox_changed": true,
+          "raw_text_changed": false,
+          "normalized_value_preserved": true,
+          "original_area": 4470,
+          "refined_area": 5814,
+          "original_refined_iou": 0.76883385,
+          "horizontal_padding_requested": 2,
+          "vertical_padding_requested": 4,
+          "ground_truth_used": false
+        }
+      },
+      {
+        "field_name": "invoice_date",
+        "raw_text": "11/18/99",
+        "normalized_text": "1999-11-18",
+        "bbox": {
+          "xmin": 1313,
+          "ymin": 945,
+          "xmax": 1444,
+          "ymax": 978
+        },
+        "confidence": 0.968179,
+        "baseline_score": 4.88271848,
+        "token_ids": [
+          23
+        ],
+        "label": "date",
+        "relation": "same_line",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.75527172,
+        "score_features": {
+          "baseline": 0.61033981,
+          "confidence": 0.968179,
+          "label": 0.45,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected",
+        "original_bbox": {
+          "xmin": 1315,
+          "ymin": 948,
+          "xmax": 1442,
+          "ymax": 975
+        },
+        "original_raw_text": "11/18/99",
+        "original_token_ids": [
+          23
+        ],
+        "bbox_refinement": {
+          "version": "1.0",
+          "actions": [
+            "applied_adaptive_padding"
+          ],
+          "bbox_changed": true,
+          "raw_text_changed": false,
+          "normalized_value_preserved": true,
+          "original_area": 3429,
+          "refined_area": 4323,
+          "original_refined_iou": 0.79319917,
+          "horizontal_padding_requested": 2,
+          "vertical_padding_requested": 3,
+          "ground_truth_used": false
+        }
+      },
+      {
+        "field_name": "invoice_number",
+        "raw_text": "4681",
+        "normalized_text": "4681",
+        "bbox": {
+          "xmin": 1368,
+          "ymin": 864,
+          "xmax": 1441,
+          "ymax": 896
+        },
+        "confidence": 0.968347,
+        "baseline_score": 6.55061667,
+        "token_ids": [
+          10
+        ],
+        "label": "invoice number",
+        "relation": "same_line",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.90620023,
+        "score_features": {
+          "baseline": 0.81882708375,
+          "confidence": 0.968347,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "selected",
+        "original_bbox": {
+          "xmin": 1370,
+          "ymin": 867,
+          "xmax": 1439,
+          "ymax": 893
+        },
+        "original_raw_text": "4681",
+        "original_token_ids": [
+          10
+        ],
+        "bbox_refinement": {
+          "version": "1.0",
+          "actions": [
+            "applied_adaptive_padding"
+          ],
+          "bbox_changed": true,
+          "raw_text_changed": false,
+          "normalized_value_preserved": true,
+          "original_area": 1794,
+          "refined_area": 2336,
+          "original_refined_iou": 0.76797945,
+          "horizontal_padding_requested": 2,
+          "vertical_padding_requested": 3,
+          "ground_truth_used": false
+        }
+      }
+    ],
+    "rejected_candidates": [
+      {
+        "field_name": "amount_due",
+        "raw_text": "99,825.50",
+        "normalized_text": "99825.50",
+        "bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "confidence": 0.959879,
+        "baseline_score": 7.15491492,
+        "token_ids": [
+          58
+        ],
+        "label": "total due",
+        "relation": "same_line",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.93472155,
+        "score_features": {
+          "baseline": 0.894364365,
+          "confidence": 0.959879,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "amount_due",
+        "conflicting_selected_value": "99825.50",
+        "conflicting_selected_bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "score_margin": 0.0
+      },
+      {
+        "field_name": "invoice_number",
+        "raw_text": "4681",
+        "normalized_text": "4681",
+        "bbox": {
+          "xmin": 1370,
+          "ymin": 867,
+          "xmax": 1439,
+          "ymax": 893
+        },
+        "confidence": 0.966057,
+        "baseline_score": 6.54832602,
+        "token_ids": [
+          10
+        ],
+        "label": "invoice number",
+        "relation": "same_line",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.9056277,
+        "score_features": {
+          "baseline": 0.8185407525,
+          "confidence": 0.966057,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "invoice_number",
+        "conflicting_selected_value": "4681",
+        "conflicting_selected_bbox": {
+          "xmin": 1370,
+          "ymin": 867,
+          "xmax": 1439,
+          "ymax": 893
+        },
+        "score_margin": 0.00057253
+      },
+      {
+        "field_name": "invoice_number",
+        "raw_text": "4681",
+        "normalized_text": "4681",
+        "bbox": {
+          "xmin": 1370,
+          "ymin": 867,
+          "xmax": 1439,
+          "ymax": 893
+        },
+        "confidence": 0.966057,
+        "baseline_score": 6.54832602,
+        "token_ids": [
+          10
+        ],
+        "label": "invoice number",
+        "relation": "same_line",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.9056277,
+        "score_features": {
+          "baseline": 0.8185407525,
+          "confidence": 0.966057,
+          "label": 0.9,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "invoice_number",
+        "conflicting_selected_value": "4681",
+        "conflicting_selected_bbox": {
+          "xmin": 1370,
+          "ymin": 867,
+          "xmax": 1439,
+          "ymax": 893
+        },
+        "score_margin": 0.00057253
+      },
+      {
+        "field_name": "amount_due",
+        "raw_text": "$ 99,825.50",
+        "normalized_text": "99825.50",
+        "bbox": {
+          "xmin": 1245,
+          "ymin": 1559,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "confidence": 0.946825,
+        "baseline_score": 6.58193153,
+        "token_ids": [
+          56,
+          57
+        ],
+        "label": "total due",
+        "relation": "right",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.88846158,
+        "score_features": {
+          "baseline": 0.82274144125,
+          "confidence": 0.946825,
+          "label": 0.9,
+          "relation": 0.9,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "amount_due",
+        "conflicting_selected_value": "99825.50",
+        "conflicting_selected_bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "score_margin": 0.04625997
+      },
+      {
+        "field_name": "amount_due",
+        "raw_text": "99,825.50",
+        "normalized_text": "99825.50",
+        "bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "confidence": 0.961728,
+        "baseline_score": 5.98172791,
+        "token_ids": [
+          57
+        ],
+        "label": "total due",
+        "relation": "right",
+        "ocr_source": "sparse_text",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.861432,
+        "score_features": {
+          "baseline": 0.74771598875,
+          "confidence": 0.961728,
+          "label": 0.9,
+          "relation": 0.9,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "amount_due",
+        "conflicting_selected_value": "99825.50",
+        "conflicting_selected_bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "score_margin": 0.07328955
+      },
+      {
+        "field_name": "amount_due",
+        "raw_text": "$ 99,825.50",
+        "normalized_text": "99825.50",
+        "bbox": {
+          "xmin": 1245,
+          "ymin": 1559,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "confidence": 0.937094,
+        "baseline_score": 6.57220046,
+        "token_ids": [
+          57,
+          58
+        ],
+        "label": "total due",
+        "relation": "right",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "visual_rows"
+        ],
+        "improved_score": 0.86102882,
+        "score_features": {
+          "baseline": 0.8215250575,
+          "confidence": 0.937094,
+          "label": 0.9,
+          "relation": 0.9,
+          "agreement": 1.0,
+          "layout": 0.5
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "amount_due",
+        "conflicting_selected_value": "99825.50",
+        "conflicting_selected_bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "score_margin": 0.07369273
+      },
+      {
+        "field_name": "amount_due",
+        "raw_text": "$ 99,825.50",
+        "normalized_text": "99825.50",
+        "bbox": {
+          "xmin": 1245,
+          "ymin": 1559,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "confidence": 0.937094,
+        "baseline_score": 6.57220046,
+        "token_ids": [
+          57,
+          58
+        ],
+        "label": "total due",
+        "relation": "right",
+        "ocr_source": "control",
+        "layout_sources": [
+          "visual_rows"
+        ],
+        "improved_score": 0.86102882,
+        "score_features": {
+          "baseline": 0.8215250575,
+          "confidence": 0.937094,
+          "label": 0.9,
+          "relation": 0.9,
+          "agreement": 1.0,
+          "layout": 0.5
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "amount_due",
+        "conflicting_selected_value": "99825.50",
+        "conflicting_selected_bbox": {
+          "xmin": 1293,
+          "ymin": 1560,
+          "xmax": 1442,
+          "ymax": 1590
+        },
+        "score_margin": 0.07369273
+      },
+      {
+        "field_name": "invoice_date",
+        "raw_text": "11/18/99",
+        "normalized_text": "1999-11-18",
+        "bbox": {
+          "xmin": 1315,
+          "ymin": 948,
+          "xmax": 1442,
+          "ymax": 975
+        },
+        "confidence": 0.957931,
+        "baseline_score": 4.87247045,
+        "token_ids": [
+          24
+        ],
+        "label": "date",
+        "relation": "same_line",
+        "ocr_source": "contrast",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.75270972,
+        "score_features": {
+          "baseline": 0.60905880625,
+          "confidence": 0.957931,
+          "label": 0.45,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "invoice_date",
+        "conflicting_selected_value": "1999-11-18",
+        "conflicting_selected_bbox": {
+          "xmin": 1315,
+          "ymin": 948,
+          "xmax": 1442,
+          "ymax": 975
+        },
+        "score_margin": 0.002562
+      },
+      {
+        "field_name": "invoice_date",
+        "raw_text": "11/18/99",
+        "normalized_text": "1999-11-18",
+        "bbox": {
+          "xmin": 1315,
+          "ymin": 948,
+          "xmax": 1442,
+          "ymax": 975
+        },
+        "confidence": 0.957931,
+        "baseline_score": 4.87247045,
+        "token_ids": [
+          24
+        ],
+        "label": "date",
+        "relation": "same_line",
+        "ocr_source": "control",
+        "layout_sources": [
+          "original_lines",
+          "visual_rows"
+        ],
+        "improved_score": 0.75270972,
+        "score_features": {
+          "baseline": 0.60905880625,
+          "confidence": 0.957931,
+          "label": 0.45,
+          "relation": 1.0,
+          "agreement": 1.0,
+          "layout": 1.0
+        },
+        "penalty": 0.0,
+        "penalty_reasons": [],
+        "supporting_ocr_sources": [
+          "contrast",
+          "control",
+          "sparse_text"
+        ],
+        "supporting_recognition_families": [
+          "primary",
+          "sparse_text"
+        ],
+        "rejection_reasons": [],
+        "eligible": true,
+        "selection_status": "suppressed",
+        "conflict_type": "duplicate_occurrence",
+        "conflicting_selected_field": "invoice_date",
+        "conflicting_selected_value": "1999-11-18",
+        "conflicting_selected_bbox": {
+          "xmin": 1315,
+          "ymin": 948,
+          "xmax": 1442,
+          "ymax": 975
+        },
+        "score_margin": 0.002562
+      }
+    ],
+    "ambiguous_alternatives": [],
+    "changed_bbox_count": 3
+  },
+  "field_count": 3,
+  "processing_time_seconds": 0.773562,
+  "errors": [],
+  "ground_truth_used": false,
+  "held_out_test_accessed": false
+}
