@@ -1,14 +1,13 @@
-## Export Status
+# AI-assisted development
 
-The official ChatGPT account data export was requested on 30 December 2026.
+I used ChatGPT for implementation guidance, code generation, debugging, experiment analysis, visual annotation review and documentation. I executed the local commands and reviewed the outputs. The automated extraction pipeline uses Tesseract OCR and rules.
 
-OpenAI confirmed that the export was being prepared and indicated that processing may take a few days.
+The official ChatGPT conversation export has been requested and is pending. Exported JSONL sessions are not yet included.
 
-At the time of preparing the assignment submission, the downloadable conversation export had not yet been received.
+The engineering workflow and experiment decisions are documented in [PROCESS.md](../PROCESS.md).
 
-The original project conversations remain available in ChatGPT.
+## Export confirmation
 
-The export confirmation screenshot is retained under `evidence/agent_trace_export_requested.png`.
+![ChatGPT data export confirmation](export_confirmation.webp)
 
-The genuine JSONL conversation traces will be packaged when available. No synthetic conversation records, fabricated prompts, responses or timestamps have been created.
-
+The confirmation email shows that the official data export request was received. The conversation JSONL files are not yet available.
