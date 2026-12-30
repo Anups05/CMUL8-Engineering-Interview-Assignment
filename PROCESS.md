@@ -9,7 +9,7 @@ I developed the baseline and improved extraction methods on the development spli
 | 27 Dec 2026 | Set up uv, acquire 350 PDFs and annotations, render pages, review duplicate candidates, freeze the split. | Windows download workflow was needed; 541 pages rendered. Balance page count rather than unverified vendor/quality strata. Next: development analysis. |
 | 28 Dec 2026 | Analyze development annotations, select five fields, implement OCR baseline, validate and diagnose failures; start improved OCR and extraction. | Two small annotation dimension mismatches inspected. OCR, field association and localization errors motivated spatial ranking and box refinement. Next: ablations. |
 | 29 Dec 2026 | Compare improved variants, select field policy, review 20 development tasks in Label Studio, freeze original pipeline, finalize test predictions and evaluate. | Sparse OCR and box refinement helped; contrast added no aggregate gain. Review subset improved but was AI-assisted. Freeze before original test inference. Next: packaging and coverage audit. |
-| 30 Dec 2026 | Complete remaining-page extension, export JSONL and provenance, validate artifacts, prepare documentation, request agent export and publish repository. | Found original all-page chronology gap; keep original evaluation unchanged and label extension unscored. Agent export delayed; demo and screenshot publication pending. |
+| 30 Dec 2026 | Complete remaining-page extension, export JSONL and provenance, validate artifacts, prepare documentation, request agent export and simplify the submission repository. | Found original all-page chronology gap; keep original evaluation unchanged and label extension unscored. Agent export and demo pending; reduced submission not yet pushed. |
 
 Active working hours were not tracked separately. Recorded machine runtimes are listed below.
 
@@ -118,7 +118,9 @@ The increase in joint recall is accompanied by more false positives. Purchase or
 
 The original scored pipeline processed page 1. During packaging, the all-page requirement was revisited. A separate extension reused the frozen algorithms for 110 additional development pages and 81 additional test pages, with its own freeze before the latter. This was after original test evaluation; it cannot retroactively satisfy all-page processing before the original freeze. All 541 pages per method have successful processing records. Additional-page results and document aggregation remain unscored.
 
-I chose local OCR and simple extraction rules rather than a trained VLM or deployed service. The project grew to include extensive integrity checks; they are retained for reproducibility. The original source and artifacts are unchanged by documentation cleanup.
+I chose local OCR and simple extraction rules rather than a trained VLM or deployed service. During development, the project accumulated intermediate OCR outputs, extraction diagnostics, verification utilities and inspection reports. I retained the essential implementation and experimental results in the final repository while preserving the complete development project separately.
+
+The repository was reduced from 2,530 tracked files to 678 files, a reduction of 73.2%. The original frozen implementation, consolidated predictions, evaluation results and final submission outputs remain unchanged. Some historical experiments require the separately retained intermediate files for regeneration.
 
 ## Runtime and environment
 
@@ -135,6 +137,8 @@ Some development runs used cached OCR; scopes differ. CPU-only extraction; peak 
 
 ## Final checks and outstanding work
 
-Local regression run: 882 passed, 21 subtests passed. Original held-out guard and saved scoring were independently replayed on a copy of committed files with original reference annotations for scoring. Scores reproduced to floating-point precision. Submission validator and page-coverage validator have Windows-path and exact OCR-environment dependencies, respectively. Full fresh-environment inference is not independently verified.
+The reduced repository was tested from a separate clean checkout using the existing Windows Python environment. The held-out evaluation guard and independent submission validator both passed. Validation covered 350 documents, 541 unique pages, 2,367 grounded proposals and 235 input/output fingerprints. The regression suite passed 882 tests and 21 subtests.
+
+Saved held-out scoring was also independently replayed on a copy of committed files using the original reference annotations, reproducing the recorded scores to floating-point precision. The submission validator has Windows-path dependencies and the separate page-coverage verifier requires a compatible frozen OCR environment. Full fresh-environment inference and complete regeneration of historical experiments have not been independently verified.
 
 The OCR model parameter count is not established. The official ChatGPT export and demonstration recording are pending. The [Label Studio screenshots](evidence/label_studio/README.md#review-screenshots) cover the review interface and final annotations, but not all four actions individually. The [agent export confirmation](agent_traces/README.md#export-confirmation) documents the pending request.

@@ -55,7 +55,7 @@ Baseline: OCR tokens, field aliases, value patterns and nearby text. Improved: s
 
 ## Reviewer navigation
 
-The source directory includes the core extraction modules below, alongside supporting experiment, batch and validation utilities.
+The repository contains the core extraction pipeline, supporting evaluation utilities, consolidated predictions and essential experimental evidence. Intermediate held-out OCR caches, per-document diagnostics and historical development utilities are retained separately rather than included in the final submission.
 
 | Area | Start here |
 |---|---|
@@ -95,7 +95,7 @@ uv run python src/validate_submission_exports.py
 uv run python src/verify_complete_page_coverage.py
 ```
 
-Portability limitation: the independent submission validator currently reads Windows-style paths; page-coverage validation also compares the live OCR environment with the frozen environment. These two checks require the original compatible setup and local inputs. A separate Linux audit of committed files passed the held-out guard; replay with original annotations reproduced the saved scores (floating-point rounding only). It did not establish full cross-platform inference reproducibility.
+Portability limitation: the independent submission validator currently reads Windows-style paths; page-coverage validation also compares the live OCR environment with the frozen environment. The submission validator passed in the reduced Windows checkout without the excluded intermediate files. The separate page-coverage verifier requires a compatible OCR environment and its required inputs. A separate Linux audit of committed files passed the held-out guard; replay with original annotations reproduced the saved scores (floating-point rounding only). It did not establish full cross-platform inference reproducibility.
 
 ## Outputs and deliverables
 
@@ -117,7 +117,7 @@ Four extraction files contain 700 document-method records; 2,367 proposals and 1
 
 Purchase order joint F1 fell from 16.98% to 13.95%; postal-box labels and unrelated identifiers cause false positives. Handwriting, poor OCR and ambiguous fields still need manual review. Stronger candidate semantics and handwriting recognition are potential improvements.
 
-The exploration notebook is retrospective. The original evaluation is first-page-only; later all-page extraction and aggregation remain unscored. Human review was AI-assisted. The latest recorded full local suite passed 882 tests and 21 subtests; this is not proof of production accuracy.
+The exploration notebook is retrospective. The original evaluation is first-page-only; later all-page extraction and aggregation remain unscored. Human review was AI-assisted. The reduced submission was validated from a separate clean checkout using the existing Windows Python environment. The held-out evaluation guard and independent submission validator passed, along with 882 tests and 21 subtests. These checks establish integrity and consistency of the saved outputs, not production accuracy or full regeneration of historical experiments.
 
 The conversation export and demonstration recording are pending. Screenshot coverage is incomplete, active working hours were not recorded separately, and the OCR model parameter count is unverified. Invoice-derived text and imagery remain subject to applicable redistribution permissions.
 
