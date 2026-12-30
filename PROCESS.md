@@ -3685,3 +3685,35 @@ Human review was AI-assisted and restricted to 20 selected development documents
 Individual action timestamps were not available and were not fabricated.
 
 The original frozen extraction pipeline and held-out evaluation results remain unchanged.
+
+## Step 12.7 — Development Exploration Notebook
+
+**Date:** 30 December 2026
+
+Created `notebooks/01_development_exploration.py` using Jupytext percent-format Python cells.
+
+The notebook consolidates:
+
+- Frozen dataset integrity.
+- Development document and page characteristics.
+- Selected field annotation coverage.
+- Baseline and improved prediction statistics.
+- Development evaluation metrics.
+- Per-field joint extraction performance.
+- Ablation study results.
+- Baseline failure analysis.
+- Label Studio human review results.
+
+Execution command:
+
+```powershell
+uv run python .\notebooks\01_development_exploration.py
+```
+
+The notebook executed successfully using existing development artifacts and recorded historical experiment results.
+
+No new OCR, ground-truth evaluation, held-out annotation access, prediction tuning, or dependency changes were required.
+
+The notebook was created retrospectively during submission packaging. It does not represent a contemporaneous exploration notebook created before the original experiments. Historical experiment chronology remains documented in the earlier PROCESS.md sections.
+
+The original frozen extraction pipeline and evaluation results remain unchanged.
