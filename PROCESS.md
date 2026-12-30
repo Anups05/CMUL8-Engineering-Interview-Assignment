@@ -3120,7 +3120,8 @@ scored and unscored predictions.
 
 ## Step 12.4 — Mandatory Submission Extraction Artifacts
 
-**Date:** 30 December 2026  
+**Date:** 30 December 2026
+
 **Status:** Completed
 
 ### 12.4.1 — Submission Format Requirements
