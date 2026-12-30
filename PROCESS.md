@@ -3600,6 +3600,88 @@ The correction does not change the original first-page scoring scope or resolve 
 
 No new OCR, annotation access, extraction tuning, or evaluation was performed.
 
-### Next Step
+## Step 12.5 — Label Studio Review Change Records and Evidence
 
-Complete the Label Studio review change records and captioned evidence in Step 12.5.
+**Date:** 30 December 2026
+
+### Objective
+
+Produce structured reviewer change records linking original machine-generated proposals to final human-reviewed annotations.
+
+### Implementation
+
+Implemented `src/export_review_changes.py` using the existing Label Studio import tasks, exported annotations, review provenance, and grounded machine proposals.
+
+Original and reviewed regions were linked using Label Studio region identifiers. Original machine proposals were matched using field labels, transcription values, and bounding-box coordinates.
+
+A coordinate comparison tolerance of 0.001 pixels was used.
+
+### Execution
+
+```powershell
+uv run python .\src\export_review_changes.py --apply
+```
+
+### Results
+
+| Metric | Count |
+|---|---:|
+| Reviewed documents | 20 |
+| Original machine proposals | 47 |
+| Final reviewed fields | 67 |
+| Total change records | 91 |
+| Accepted regions | 18 |
+| Rejected regions | 24 |
+| Corrected regions | 5 |
+| Added regions | 44 |
+| Value corrections | 4 |
+| Bounding-box corrections | 4 |
+| Field label corrections | 1 |
+| Net additional fields | 20 |
+
+Correction categories may overlap because a single corrected region can contain multiple changes.
+
+### Generated Artifacts
+
+- `artifacts/label_studio/review_changes/review_changes.jsonl`
+- `artifacts/label_studio/review_changes/summary.json`
+
+Change record SHA256:
+
+`f5533406dddba67efdcc5f1f85baea45224329c0ed29aad19e255329303fbc38`
+
+### Validation
+
+- All 10 input fingerprints verified.
+- Complete original proposal coverage verified.
+- Complete reviewed region coverage verified.
+- Reviewer action accounting verified.
+- Original input artifacts unchanged.
+- Output serialization and round-trip validation passed.
+- No held-out test access.
+- No ground-truth access.
+- No additional OCR or prediction tuning.
+
+### Human Review Evaluation
+
+The existing development review subset evaluation produced the following joint F1 scores:
+
+| Method | Joint F1 |
+|---|---:|
+| Baseline | 30.43% |
+| Improved automated extraction | 34.86% |
+| Human-reviewed extraction | 79.07% |
+
+Human review improved joint F1 by 44.21 percentage points over the improved automated extraction on this selected subset.
+
+### Limitations
+
+The change records are retrospective comparisons of original and final regions, not historical Label Studio click events.
+
+Deleted and recreated regions are represented as reject and add actions. Therefore, additions do not necessarily represent previously missed fields.
+
+Human review was AI-assisted and restricted to 20 selected development documents. The subset was not representative of the complete dataset.
+
+Individual action timestamps were not available and were not fabricated.
+
+The original frozen extraction pipeline and held-out evaluation results remain unchanged.

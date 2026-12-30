@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-30T10:58:12.176796+00:00",
+  "dataset_split": "development",
+  "review_document_count": 20,
+  "original_proposal_count": 47,
+  "reviewed_field_count": 67,
+  "change_record_count": 91,
+  "net_field_change": 20,
+  "action_counts": {
+    "accept": 18,
+    "reject": 24,
+    "correct": 5,
+    "add": 44
+  },
+  "value_corrections": 4,
+  "bbox_corrections": 4,
+  "field_label_corrections": 1,
+  "box_comparison_tolerance_pixels": 0.001,
+  "proposal_coverage_verified": true,
+  "reviewed_region_coverage_verified": true,
+  "action_accounting_verified": true,
+  "protected_inputs_unchanged": true,
+  "ground_truth_accessed": false,
+  "held_out_test_accessed": false,
+  "ocr_performed": false,
+  "prediction_tuning_performed": false,
+  "validation_passed": true,
+  "record_type": "retrospective_region_diff",
+  "input_sha256": {
+    "artifacts/label_studio/imports/review_manifest_v1.json": "3804c1322f33a6af474dd286c412a698f053044022bf1108e150433a8c14464c",
+    "artifacts/label_studio/imports/label_studio_tasks_v1/tasks.json": "31912f464d92af944058248a295c6402d56fffbc37510461081d5f5a8a925d9c",
+    "artifacts/label_studio/imports/label_studio_tasks_v1/region_metadata.json": "6b8fe43ab8af5ade855df55b6d8b92859b5c51f4504322fc5a9499c2398c2f23",
+    "artifacts/label_studio/exports/human_review_export_v1.json": "3029c07b0f5bf03051e8ebbf212b64f247ed843c43ee66b37e39d4890718ab0e",
+    "artifacts/label_studio/reviewed/human_review_dev_v1/predictions.json": "cd2e0bfa7e5a1989340152b209ec8f785a588c79d746049ad70147e1b3c78619",
+    "artifacts/label_studio/reviewed/human_review_dev_v1/provenance.json": "4ffa51889e0e51923197dcc2f69f33432b13306f614e91ef03c664d296b213d5",
+    "artifacts/label_studio/reviewed/human_review_dev_v1/summary.json": "79088baa058045619ddb13da7d940c21efbb961881f44337579a8eeeb8b38e72",
+    "artifacts/submission/grounded_proposals/development_improved.jsonl": "a91a6e65d854ad19b31dd0e5d73df13fe9c6e08d158abd81ce57b65191b196af",
+    "artifacts/submission/export_manifest_v1.json": "439d1f4e20f402a7300e8d5d7e842322c235211817b1df8831acc89acae5b969",
+    "artifacts/predictions/improved/development/field_policy_integrated_dev_v1/predictions.json": "bb591b384a6b78dddea74f77f92442e2d76252a2f476acbcbfb560bedf42080f"
+  },
+  "documents": [
+    {
+      "document_id": "ffpm0094",
+      "task_id": 17,
+      "annotation_id": 17,
+      "original_fields": 2,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 2,
+        "reject": 0,
+        "correct": 0,
+        "add": 1
+      }
+    },
+    {
+      "document_id": "fhkc0141",
+      "task_id": 9,
+      "annotation_id": 9,
+      "original_fields": 6,
+      "reviewed_fields": 1,
+      "actions": {
+        "accept": 0,
+        "reject": 6,
+        "correct": 0,
+        "add": 1
+      }
+    },
+    {
+      "document_id": "fkwb0046",
+      "task_id": 11,
+      "annotation_id": 11,
+      "original_fields": 5,
+      "reviewed_fields": 5,
+      "actions": {
+        "accept": 0,
+        "reject": 5,
+        "correct": 0,
+        "add": 5
+      }
+    },
+    {
+      "document_id": "fmnp0115",
+      "task_id": 15,
+      "annotation_id": 15,
+      "original_fields": 2,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 1,
+        "reject": 1,
+        "correct": 0,
+        "add": 3
+      }
+    },
+    {
+      "document_id": "fqcm0034",
+      "task_id": 16,
+      "annotation_id": 16,
+      "original_fields": 2,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 2,
+        "reject": 0,
+        "correct": 0,
+        "add": 1
+      }
+    },
+    {
+      "document_id": "frvp0060",
+      "task_id": 2,
+      "annotation_id": 2,
+      "original_fields": 1,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 0,
+        "reject": 1,
+        "correct": 0,
+        "add": 3
+      }
+    },
+    {
+      "document_id": "fydc0210",
+      "task_id": 18,
+      "annotation_id": 18,
+      "original_fields": 2,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 2,
+        "reject": 0,
+        "correct": 0,
+        "add": 2
+      }
+    },
+    {
+      "document_id": "gmfh0118",
+      "task_id": 5,
+      "annotation_id": 5,
+      "original_fields": 0,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 0,
+        "reject": 0,
+        "correct": 0,
+        "add": 3
+      }
+    },
+    {
+      "document_id": "lnmx0042",
+      "task_id": 6,
+      "annotation_id": 6,
+      "original_fields": 0,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 0,
+        "reject": 0,
+        "correct": 0,
+        "add": 3
+      }
+    },
+    {
+      "document_id": "lqbv0206",
+      "task_id": 7,
+      "annotation_id": 7,
+      "original_fields": 0,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 0,
+        "reject": 0,
+        "correct": 0,
+        "add": 4
+      }
+    },
+    {
+      "document_id": "mfmj0110",
+      "task_id": 12,
+      "annotation_id": 12,
+      "original_fields": 4,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 2,
+        "reject": 2,
+        "correct": 0,
+        "add": 2
+      }
+    },
+    {
+      "document_id": "mpfm0044",
+      "task_id": 4,
+      "annotation_id": 4,
+      "original_fields": 2,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 0,
+        "reject": 1,
+        "correct": 1,
+        "add": 2
+      }
+    },
+    {
+      "document_id": "mqnk0010",
+      "task_id": 1,
+      "annotation_id": 1,
+      "original_fields": 2,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 0,
+        "reject": 1,
+        "correct": 1,
+        "add": 3
+      }
+    },
+    {
+      "document_id": "mtvb0105",
+      "task_id": 8,
+      "annotation_id": 8,
+      "original_fields": 0,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 0,
+        "reject": 0,
+        "correct": 0,
+        "add": 3
+      }
+    },
+    {
+      "document_id": "mykk0143",
+      "task_id": 13,
+      "annotation_id": 13,
+      "original_fields": 4,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 2,
+        "reject": 2,
+        "correct": 0,
+        "add": 2
+      }
+    },
+    {
+      "document_id": "ppvx0047",
+      "task_id": 19,
+      "annotation_id": 19,
+      "original_fields": 1,
+      "reviewed_fields": 2,
+      "actions": {
+        "accept": 1,
+        "reject": 0,
+        "correct": 0,
+        "add": 1
+      }
+    },
+    {
+      "document_id": "rqkh0042",
+      "task_id": 20,
+      "annotation_id": 20,
+      "original_fields": 2,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 2,
+        "reject": 0,
+        "correct": 0,
+        "add": 1
+      }
+    },
+    {
+      "document_id": "rtnb0108",
+      "task_id": 10,
+      "annotation_id": 10,
+      "original_fields": 5,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 2,
+        "reject": 3,
+        "correct": 0,
+        "add": 2
+      }
+    },
+    {
+      "document_id": "tngn0205",
+      "task_id": 3,
+      "annotation_id": 3,
+      "original_fields": 2,
+      "reviewed_fields": 4,
+      "actions": {
+        "accept": 0,
+        "reject": 0,
+        "correct": 2,
+        "add": 2
+      }
+    },
+    {
+      "document_id": "trvf0145",
+      "task_id": 14,
+      "annotation_id": 14,
+      "original_fields": 5,
+      "reviewed_fields": 3,
+      "actions": {
+        "accept": 2,
+        "reject": 2,
+        "correct": 1,
+        "add": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Records reconstruct original versus final regions.",
+    "They are not historical Label Studio click events.",
+    "Annotation timestamps are not individual action timestamps.",
+    "Deleted and recreated regions are counted as reject and add.",
+    "No speculative matching of different region IDs is performed.",
+    "Human review was AI-assisted and development-only.",
+    "Original import tasks and final export provide region identity.",
+    "Region metadata is retained and fingerprinted as supporting evidence."
+  ],
+  "output_sha256": {
+    "review_changes.jsonl": "f5533406dddba67efdcc5f1f85baea45224329c0ed29aad19e255329303fbc38"
+  }
+}
