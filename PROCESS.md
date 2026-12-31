@@ -1,4 +1,4 @@
-# Engineering process
+# Engineering process — CMUL8 invoice extraction
 
 I developed the baseline and improved extraction methods on the development split before evaluating the original frozen pipeline on the test split. The detailed experiment history is retained in commit `06450b9`.
 
@@ -13,7 +13,38 @@ I developed the baseline and improved extraction methods on the development spli
 
 Active working hours were not tracked separately. Recorded machine runtimes are listed below.
 
-## Dataset and split
+## Step 1 — Project setup
+
+I initialized a Python 3.11 project with `uv` and Git on Windows. I separated source code, local data, schemas, predictions, reports, tests and review evidence instead of putting the entire workflow into one notebook.
+
+The environment uses the committed `pyproject.toml` and `uv.lock`. Tesseract and Label Studio are installed separately. Raw invoices, rendered pages and the local virtual environment are not part of the submission.
+
+## Step 2 — Dataset acquisition
+
+I used the Salesforce INV-CDIP dataset and a Windows-compatible download workflow. The downloader retrieved the PDFs using their dataset identifiers, with retry and validation checks.
+
+| Acquisition result | Count |
+|---|---:|
+| Expected invoices | 350 |
+| Downloaded PDFs | 350 |
+| Annotation JSON files | 350 |
+| Failed downloads | 0 |
+
+I retained the original document IDs so that predictions, annotations and source URLs could be linked without renaming or guessing document identities.
+
+## Step 3 — Dataset preparation
+
+I rendered the PDFs at 200 DPI and recorded the page dimensions and document identities in `artifacts/image_metadata.json`. The rendered images provide the coordinate system for OCR boxes and Label Studio regions.
+
+| Partition | Documents | Pages |
+|---|---:|---:|
+| Development | 200 | 310 |
+| Test | 150 | 231 |
+| Total | 350 | 541 |
+
+The partition counts above describe the split finalized in the next step. Rendering every page did not mean the original extraction experiment processed every page; that distinction became important during the final coverage audit.
+
+## Step 4 — Duplicate analysis and frozen split
 
 - Source: Salesforce INV-CDIP; 350 PDFs and corresponding annotations.
 - All pages rendered locally at 200 DPI (541 pages).
@@ -22,6 +53,10 @@ Active working hours were not tracked separately. Recorded machine runtimes are 
 - Group-aware selection, seed 42, 100 candidate splits, balanced page-count distribution. Vendor and scan-quality coverage not independently verified.
 - Frozen 200/150 split committed at `b36b28a` before extraction experiments. Manifest hash and rationale: [split validation](reports/split_validation.json); [review decisions](artifacts/duplicate_review.json).
 - Development annotation analysis selected invoice number/date, total, amount due and purchase order. No held-out annotation values used for original tuning.
+
+The duplicate pass compared 61,075 document pairs. All 43 flagged pairs were reviewed; none were classified as duplicates. The code loads the committed split rather than resampling on each run. Membership, uniqueness, partition sizes and complete document coverage are checked.
+
+## Step 5 — Development annotation analysis and contracts
 
 ### Field selection and annotation quality
 
@@ -37,13 +72,39 @@ I selected the five fields using development-set coverage and practical invoice-
 
 Total amount and amount due are kept separate because they may represent different values on the same invoice. Repeated values are retained as separate grounded occurrences. I checked annotation dimensions before evaluating bounding boxes and excluded incompatible document-field groups according to the evaluation rules.
 
-## Experiments
+The historical development annotation audit recorded 709 original annotations, 20 invalid boxes, two dimension mismatches, eight heuristic quality flags and one confirmed semantic annotation error. Both dimension differences were one pixel in width. I inspected alignment visually and retained the original reference files rather than silently correcting the ground truth.
+
+### Shared contracts
+
+I defined canonical field names, prediction structure, normalization and evaluation configuration before comparing extraction methods. Dates are normalized where parseable, amounts use decimal strings, and identifiers preserve meaningful punctuation and leading zeros. Missing document-level extractions are represented as null.
+
+Internal predictions retain repeated occurrences and coordinates. The same contracts are used for baseline, improved and reviewed outputs. See [DATA_CONTRACTS.md](DATA_CONTRACTS.md) for schemas, examples, coordinate conversion and matching rules.
+
+## Step 6 — Baseline OCR, extraction and evaluation
 
 ### Baseline
 
 I used Tesseract to obtain words, their positions and recognition confidence. The baseline identifies known field labels and searches for plausible nearby values. It normalizes dates, amounts and identifiers before comparison.
 
-The first baseline results showed that recognizing a word correctly does not necessarily mean assigning it to the correct field. Some values were missed because of OCR errors, while others were assigned to unrelated labels or had incomplete bounding boxes.
+The baseline development micro F1 was 49.21% for text, 38.95% for localization and 33.30% for joint correctness. The first baseline results showed that recognizing a word correctly does not necessarily mean assigning it to the correct field. Some values were missed because of OCR errors, while others were assigned to unrelated labels or had incomplete bounding boxes.
+
+### Baseline failure investigation
+
+I inspected 24 selected development failure cases rather than treating every mismatch as an OCR error.
+
+| Primary root cause | Cases |
+|---|---:|
+| Bounding-box coverage error | 5 |
+| Normalization difference | 5 |
+| Wrong field association | 5 |
+| OCR character error | 3 |
+| Ambiguous document | 2 |
+| OCR missed value | 2 |
+| Unknown | 2 |
+
+These were selected, AI-assisted diagnostic judgments, not estimated failure frequencies across the whole dataset. The findings motivated better spatial association and box refinement rather than replacing the OCR engine immediately.
+
+## Step 7 — Improved extraction
 
 ### Improved method
 
@@ -74,9 +135,11 @@ I compared the configurations on the development split rather than selecting a c
 
 Using every OCR variant did not improve aggregate results beyond sparse-text OCR. The final policy combines control and sparse-text recognition for invoice dates and numbers, while retaining control recognition for the other three fields. This keeps the final configuration simpler and avoids unnecessary OCR work.
 
-## Label Studio
+## Step 8 — Human-in-the-loop annotation review
 
-Selected 20 development invoices including difficult and randomly selected cases. Imported offline predictions and reviewed labels, boxes and values. Original machine proposals: 47; final reviewed regions: 67. Reconstructed actions: 18 accept, 24 reject, 5 correct, 44 add (91 records). A deletion/recreation is reject plus add, not necessarily a newly missed field.
+I selected 20 development invoices using five categories: low-confidence predictions, sparse predictions, purchase-order predictions, ambiguous candidates and random development documents (four per category). The subset is deliberately difficulty-oriented and is not representative of all invoices.
+
+I installed Label Studio separately, prepared the labeling configuration, imported machine predictions and linked rectangles to their transcriptions. The original page images were used without resizing. The original proposals, reviewed annotations and change records were kept separate. I reviewed labels, boxes and values. Original machine proposals: 47; final reviewed regions: 67. Reconstructed actions: 18 accept, 24 reject, 5 correct, 44 add (91 records). A deletion/recreation is reject plus add, not necessarily a newly missed field.
 
 Joint F1 on that same subset: baseline 30.43%, improved 34.86%, reviewed 79.07%. The results apply to this selected subset. Review was AI-assisted, not independently blinded. No automated held-out predictions were replaced using review results.
 
@@ -86,7 +149,15 @@ The workflow starts with automatically generated bounding boxes and values. In L
 
 The [review screenshots](evidence/label_studio/README.md#review-screenshots) show the completed tasks, annotated invoice, field panel and export interface.
 
-## Freeze, inference and evaluation chronology
+## Step 9 — Final pipeline freeze and held-out preparation
+
+I selected the integrated policy using development results. Before authorizing held-out inference, I prepared separate test adapters and checked their behavior against the development implementation.
+
+The historical equivalence checks covered all 200 development documents for extraction, with separate actual OCR equivalence checks on four development documents and two OCR sources. Cache checks exercised valid round trips, invalid identities, corrupt checksums and malformed JSON.
+
+The original freeze records the selected fields, OCR environment, source/configuration fingerprints and evaluation settings. The held-out guard checks these protected inputs before the authorized test workflow.
+
+### Freeze, inference and evaluation chronology
 
 | Milestone | Commit |
 |---|---|
@@ -104,6 +175,21 @@ The [review screenshots](evidence/label_studio/README.md#review-screenshots) sho
 
 Original first test inference and evaluation occurred on 29 Dec, after the original code freeze. Some generated freeze and prediction files were committed during later packaging.
 
+## Step 10 — Held-out inference
+
+I ran the frozen baseline and improved methods on the 150 test invoices and saved their predictions before scoring. Both completed without recorded processing failures.
+
+| Inference result (original page-1 scope) | Baseline | Improved |
+|---|---:|---:|
+| Documents processed successfully | 150 | 150 |
+| Failed documents | 0 | 0 |
+| Predicted occurrences | 336 | 470 |
+| Documents without predictions | 7 | 3 |
+
+A successfully processed document is not necessarily a correctly extracted document. I preserved the saved predictions and their fingerprints rather than changing them after examining test results.
+
+## Step 11 — Held-out evaluation and findings
+
 Original evaluation: 150 attempted/completed/scored, 0 failed, 494 reference occurrences. Baseline 336 predictions; improved 470. Joint F1 36.14% -> 46.68%; joint TP 150 -> 225, FP 186 -> 245, FN 344 -> 269. Purchase order performance regressed. Twelve later diagnostic cases identified wrong association, OCR, candidate selection and geometry issues. No post-test tuning of the original pipeline was performed.
 
 [Held-out comparison](reports/comparison/test/held_out_comparison_v1/held_out_comparison.md) · [failure analysis](reports/failure_analysis/held_out_final_analysis_v1/final_failure_analysis.md)
@@ -114,13 +200,40 @@ Text evaluation compares normalized values. Localization evaluates bounding-box 
 
 The increase in joint recall is accompanied by more false positives. Purchase order extraction remains particularly difficult because postal box labels and unrelated identifiers can look like order references. These findings point to better field association as a future improvement, rather than further tuning on the test set.
 
-## Later extension and scope decisions
+## Step 12 — Complete-page coverage and submission exports
 
 The original scored pipeline processed page 1. During packaging, the all-page requirement was revisited. A separate extension reused the frozen algorithms for 110 additional development pages and 81 additional test pages, with its own freeze before the latter. This was after original test evaluation; it cannot retroactively satisfy all-page processing before the original freeze. All 541 pages per method have successful processing records. Additional-page results and document aggregation remain unscored.
+
+### Final export design
+
+I consolidated the original predictions and separate additional-page predictions into one extraction record per document per method. Grounded proposals retain every predicted occurrence; selection provenance links each selected document-level field back to its proposal. Page logs record the processing outcomes.
+
+| Final saved output | Count |
+|---|---:|
+| Document-method extraction records | 700 |
+| Grounded proposals | 2,367 |
+| Page-method processing logs | 1,082 |
+| Selection provenance records | 700 |
+| Input fingerprints | 219 |
+| Output fingerprints | 16 |
+
+The final exports are under `artifacts/submission/`. Their validation establishes correspondence with the underlying saved predictions and manifests, not correctness against ground truth.
+
+## Step 13 — Documentation and reviewer navigation
+
+I organized the README around results, setup, implementation entry points and deliverable links. DATA_CONTRACTS.md contains real extraction and review examples, geometry rules and evaluation commands. The development exploration is provided in Jupytext percent format, with its retrospective timing disclosed.
+
+I preserved the comparison reports, unsuccessful experiments, human-review evidence and frozen artifacts so reviewers can inspect the decisions as well as the final results.
+
+## Step 14 — Submission cleanup and independent checks
 
 I chose local OCR and simple extraction rules rather than a trained VLM or deployed service. During development, the project accumulated intermediate OCR outputs, extraction diagnostics, verification utilities and inspection reports. I retained the essential implementation and experimental results in the final repository while preserving the complete development project separately.
 
 The repository was reduced from 2,530 tracked files to 678 files, a reduction of 73.2%. The original frozen implementation, consolidated predictions, evaluation results and final submission outputs remain unchanged. Some historical experiments require the separately retained intermediate files for regeneration.
+
+I kept local copies of excluded files and backup Git branches. The reduced tracked tree was validated in a temporary clean checkout before committing the cleanup; the temporary checkout was then removed. All four Label Studio WebP screenshots and their README remain tracked. The original PNG versions remain local.
+
+The final documentation check covered 16 tracked Markdown files. The initial link checker incorrectly flagged 13 directory links because of trailing slashes; a corrected check found zero unresolved internal file or directory paths. External URLs and heading anchors were not verified.
 
 ## Runtime and environment
 
@@ -141,4 +254,21 @@ The reduced repository was tested from a separate clean checkout using the exist
 
 Saved held-out scoring was also independently replayed on a copy of committed files using the original reference annotations, reproducing the recorded scores to floating-point precision. The submission validator has Windows-path dependencies and the separate page-coverage verifier requires a compatible frozen OCR environment. Full fresh-environment inference and complete regeneration of historical experiments have not been independently verified.
 
+### Reproduction commands
+
+Run the saved-output checks and regression tests from the repository root:
+
+```powershell
+uv sync --locked
+uv run python src/held_out_evaluation_guard.py
+uv run python src/validate_submission_exports.py
+uv run pytest tests -q
+```
+
+Scoring saved predictions requires the original reference annotations. See README.md for the separate scoring command and the limitations of the page-coverage verifier.
+
+## Step 15 — Demonstration and final submission
+
 The OCR model parameter count is not established. The official ChatGPT export and demonstration recording are pending. The [Label Studio screenshots](evidence/label_studio/README.md#review-screenshots) cover the review interface and final annotations, but not all four actions individually. The [agent export confirmation](agent_traces/README.md#export-confirmation) documents the pending request.
+
+The reduced repository has not yet been confirmed pushed. The remaining submission tasks are publication privacy confirmation, the GitHub update, the 15-minute camera-and-screen Zoom demonstration, its accessible link and actual timestamps in `evidence/DEMO.md`, and the genuine agent sessions when the export becomes available. No unrecorded working hours or artificial conversation logs have been added.
