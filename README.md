@@ -109,7 +109,7 @@ Portability limitation: the independent submission validator currently reads Win
 | Development exploration and experiments | [Jupytext](notebooks/01_development_exploration.py) / [ablations](reports/ablation/development/ablation_dev_v1/) / [baseline failures](reports/failure_analysis/baseline_failures_v1/review_summary.md) |
 | Human review | [Configuration](configs/label_studio/invoice_review.xml) / [tasks](artifacts/label_studio/imports/label_studio_tasks_v1/tasks.json) / [export](artifacts/label_studio/exports/human_review_export_v1.json) / [changes](artifacts/label_studio/review_changes/review_changes.jsonl) / [review evidence](evidence/label_studio/README.md) / [comparison](reports/human_review/human_review_comparison_v1/human_review_comparison.md) |
 | Contracts and integrity | [DATA_CONTRACTS.md](DATA_CONTRACTS.md) / [schemas](schemas/) / [export manifest](artifacts/submission/export_manifest_v1.json) / [validation](artifacts/submission/validation_report_v1.json) / [all-page coverage](reports/page_coverage_extension/complete_page_coverage_v1.json) |
-| Process, AI use and demonstration | [PROCESS.md](PROCESS.md) / [agent traces status](agent_traces/README.md) / [demo status](evidence/DEMO.md) |
+| Process, AI use and demonstration | [PROCESS.md](PROCESS.md) / [agent traces status](agent_traces/README.md) / [Project demonstration](evidence/DEMO.md) |
 
 Four extraction files contain 700 document-method records; 2,367 proposals and 1,082 page-method logs are preserved. Original references remain external. Evaluation matches normalized values one-to-one, with joint correctness requiring the correct page and IoU >= 0.50.
 
@@ -119,6 +119,6 @@ Purchase order joint F1 fell from 16.98% to 13.95%; postal-box labels and unrela
 
 The exploration notebook is retrospective. The original evaluation is first-page-only; later all-page extraction and aggregation remain unscored. Human review was AI-assisted. The reduced submission was validated from a separate clean checkout using the existing Windows Python environment. The held-out evaluation guard and independent submission validator passed, along with 882 tests and 21 subtests. These checks establish integrity and consistency of the saved outputs, not production accuracy or full regeneration of historical experiments.
 
-The conversation export and demonstration recording are pending. Screenshot coverage is incomplete, active working hours were not recorded separately, and the OCR model parameter count is unverified. Invoice-derived text and imagery remain subject to applicable redistribution permissions.
+The project demonstration has been recorded. The recording link and timestamped outline are provided in evidence/DEMO.md. The official ChatGPT conversation export has been requested and is still pending. Screenshot coverage is incomplete, active working hours were not recorded separately, and the OCR model parameter count is unverified. Invoice-derived text and imagery remain subject to applicable redistribution permissions.
 
 Dataset attribution: Salesforce INV-CDIP. The upstream repository describes its dataset license as CC BY-NC 4.0; verify underlying document permissions separately.

@@ -269,6 +269,31 @@ Scoring saved predictions requires the original reference annotations. See READM
 
 ## Step 15 — Demonstration and final submission
 
-The OCR model parameter count is not established. The official ChatGPT export and demonstration recording are pending. The [Label Studio screenshots](evidence/label_studio/README.md#review-screenshots) cover the review interface and final annotations, but not all four actions individually. The [agent export confirmation](agent_traces/README.md#export-confirmation) documents the pending request.
+I prepared and recorded the project demonstration to explain the complete engineering workflow, including dataset preparation, frozen split, OCR baseline, improved extraction, development experiments, Label Studio review, held-out evaluation and final structured outputs.
 
-The reduced repository has not yet been confirmed pushed. The remaining submission tasks are publication privacy confirmation, the GitHub update, the 15-minute camera-and-screen Zoom demonstration, its accessible link and actual timestamps in `evidence/DEMO.md`, and the genuine agent sessions when the export becomes available. No unrecorded working hours or artificial conversation logs have been added.
+The demonstration navigates the actual implementation and saved experimental evidence. The recording link and timestamped outline are available in [evidence/DEMO.md](evidence/DEMO.md).
+
+The reduced repository was pushed to GitHub after the clean-checkout validation and documentation review. The submission retains the essential source code, experimental results, frozen artifacts, schemas, tests and annotation review evidence.
+
+### AI-assisted development
+
+I used ChatGPT for implementation guidance, code generation, debugging, experiment analysis, visual annotation review and documentation. I executed the commands locally and reviewed the resulting outputs.
+
+The automated extraction pipeline uses local Tesseract OCR and rule-based extraction.
+
+The official ChatGPT conversation export has been requested and is still pending. The export request confirmation and AI usage details are documented in [agent_traces/README.md](agent_traces/README.md). Genuine exported sessions will be included when available, after removing unrelated private information and credentials.
+
+### Remaining limitations
+
+- The original held-out evaluation covers first-page occurrences.
+- Additional-page extraction was completed as a separate post-evaluation extension and remains unscored.
+- Vendor and scan-quality coverage was not independently established.
+- The OCR model parameter count remains unverified.
+- Label Studio review was AI-assisted.
+- Review changes were reconstructed from original proposals and reviewed exports rather than individual click events.
+- Existing screenshots show the review workflow and final annotations, but not every reviewer action individually.
+- Active working hours were not recorded separately.
+- Full fresh-environment inference and historical experiment regeneration have not been independently verified.
+- Invoice-derived text and imagery remain subject to applicable redistribution permissions.
+
+The final system is intended to generate useful extraction suggestions for human verification rather than operate as a fully autonomous financial document processing system.
